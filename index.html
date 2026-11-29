@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rudraksh Agrawal | AI, Data Science & Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Rudraksh Agrawal - B.Tech CSE (AI & Data Science) student, Google Student Ambassador, Full-Stack & AI Developer." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Effects -->
+  <canvas id="particle-canvas"></canvas>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">Rudraksh<span>.dev</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About & Roles</a></li>
+        <li><a href="#skills">Tech Stack</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Let's Connect</a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Open to Internships & Collaborations
+        </div>
+        <h1>Hi, I'm <span class="gradient-text">Rudraksh Agrawal</span></h1>
+        <p class="hero-role">B.Tech CSE (AI & Data Science) • Full-Stack & Agentic AI Developer</p>
+        <p class="hero-desc">
+          Building scalable full-stack applications, voice-enabled AI assistants, and data pipelines. Google Student Ambassador & Class Representative at GLA University, Mathura.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary">
+            <i class="fas fa-rocket"></i> Explore Projects
+          </a>
+          <a href="#contact" class="btn-secondary">
+            <i class="fas fa-paper-plane"></i> Get In Touch
+          </a>
+        </div>
+        <div class="hero-socials">
+          <a href="https://github.com/rudrakshagrawal60-netizen" target="_blank" class="social-icon" title="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/rudraksh-agrawal-463a483b0" target="_blank" class="social-icon" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="mailto:rudrakshagrawal60@gmail.com" class="social-icon" title="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Snapshot Card -->
+      <div class="glass-card hero-card">
+        <div class="profile-header">
+          <div class="avatar-circle">RA</div>
+          <div>
+            <h3 style="font-size: 1.15rem;">Rudraksh Agrawal</h3>
+            <p style="font-size: 0.84rem; color: var(--text-secondary);">GLA University, Mathura (2025–2029)</p>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-num">8+</div>
+            <div class="stat-label">Deployed Projects</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">33+</div>
+            <div class="stat-label">MS Learn Badges</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">Top 32</div>
+            <div class="stat-label">Operation Cipher '26</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">GSA</div>
+            <div class="stat-label">Google Student Amb.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Leadership Roles -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Background & Leadership</span>
+        <h2 class="section-title">About Me & Campus Roles</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="glass-card about-box">
+          <h3 style="margin-bottom: 14px; font-size: 1.25rem;">Who I Am</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;">
+            I am a second-year B.Tech Computer Science student specializing in <strong>Artificial Intelligence & Data Science</strong> at GLA University, Mathura. I love turning ideas into live products—from real-time voice AI assistants to end-to-end e-commerce platforms and predictive ML pipelines.
+          </p>
+          <p style="color: var(--text-secondary); font-size: 0.95rem;">
+            Alongside development, I actively solve algorithmic challenges in Java & Python on LeetCode and HackerRank, participate in national hackathons, and lead student tech initiatives on campus.
+          </p>
+        </div>
+
+        <div class="glass-card about-box">
+          <h3 style="margin-bottom: 10px; font-size: 1.25rem;">Leadership & Experience</h3>
+          <div class="role-item">
+            <div class="role-icon"><i class="fab fa-google"></i></div>
+            <div>
+              <div class="role-title">Google Student Ambassador (GID: 15711)</div>
+              <div class="role-org">Google • Semester 2</div>
+              <div class="role-desc">Organizing campus AI awareness sessions, hands-on Gemini workshops, and student developer campaigns.</div>
+            </div>
+          </div>
+          <div class="role-item">
+            <div class="role-icon"><i class="fas fa-globe"></i></div>
+            <div>
+              <div class="role-title">Campus Ambassador Intern</div>
+              <div class="role-org">International Model United Nations (IMUN)</div>
+              <div class="role-desc">Driving outreach, digital campaigns, and student community engagement.</div>
+            </div>
+          </div>
+          <div class="role-item">
+            <div class="role-icon"><i class="fas fa-users"></i></div>
+            <div>
+              <div class="role-title">Class Representative & SIH Coordinator</div>
+              <div class="role-org">GLA University, Mathura</div>
+              <div class="role-desc">Representing 2nd-Year Section AJ and coordinating Smart India Hackathon (SIH) campus operations.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Capabilities</span>
+        <h2 class="section-title">Technical Stack</h2>
+        <p class="section-subtitle">Technologies, frameworks, and cloud platforms I use to build software and AI solutions.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="glass-card skill-card">
+          <h3><i class="fas fa-code"></i> Languages</h3>
+          <div class="tag-cloud">
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">JavaScript (ES6+)</span>
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">HTML5 / CSS3</span>
+          </div>
+        </div>
+
+        <div class="glass-card skill-card">
+          <h3><i class="fas fa-brain"></i> AI & Data Science</h3>
+          <div class="tag-cloud">
+            <span class="skill-tag">Gemini API</span>
+            <span class="skill-tag">Firebase Genkit (ADK)</span>
+            <span class="skill-tag">NumPy</span>
+            <span class="skill-tag">Pandas</span>
+            <span class="skill-tag">Scikit-Learn</span>
+            <span class="skill-tag">Statsmodels</span>
+            <span class="skill-tag">Matplotlib</span>
+          </div>
+        </div>
+
+        <div class="glass-card skill-card">
+          <h3><i class="fas fa-layer-group"></i> Web & Backend</h3>
+          <div class="tag-cloud">
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Express.js</span>
+            <span class="skill-tag">Streamlit</span>
+            <span class="skill-tag">REST APIs</span>
+            <span class="skill-tag">SQLite</span>
+            <span class="skill-tag">Chart.js</span>
+          </div>
+        </div>
+
+        <div class="glass-card skill-card">
+          <h3><i class="fas fa-cloud"></i> Cloud & DevTools</h3>
+          <div class="tag-cloud">
+            <span class="skill-tag">Google Cloud Run</span>
+            <span class="skill-tag">Firebase</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">Vercel</span>
+            <span class="skill-tag">Render</span>
+            <span class="skill-tag">Git & GitHub</span>
+            <span class="skill-tag">Linux</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Portfolio</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">Real-world applications spanning Generative AI, full-stack web engineering, and data analytics.</p>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="ai">AI & Data Science</button>
+        <button class="filter-btn" data-filter="web">Full-Stack Web</button>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="glass-card project-card" data-category="ai web">
+          <div>
+            <div class="project-top">
+              <div class="project-folder"><i class="fas fa-microphone-lines"></i></div>
+              <div class="project-links">
+                <a href="https://omnivoice-assistant.vercel.app" target="_blank" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://github.com/rudrakshagrawal60-netizen" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">OmniVoice AI Assistant</h3>
+            <p class="project-desc">Real-time voice-enabled AI assistant built with Gemini API featuring conversational intelligence, natural speech synthesis, and responsive glass UI.</p>
+          </div>
+          <div class="project-tech">
+            <span>Gemini API</span>
+            <span>JavaScript</span>
+            <span>Web Speech API</span>
+            <span>Vercel</span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="glass-card project-card" data-category="web">
+          <div>
+            <div class="project-top">
+              <div class="project-folder"><i class="fas fa-shopping-bag"></i></div>
+              <div class="project-links">
+                <a href="https://flipent-store.vercel.app" target="_blank" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                <a href="https://github.com/rudrakshagrawal60-netizen" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">Flipent E-Commerce Store</h3>
+            <p class="project-desc">Full-stack modern e-commerce web application with product search, dynamic cart management, category filtering, and streamlined checkout flow.</p>
+          </div>
+          <div class="project-tech">
+            <span>Full-Stack JS</span>
+            <span>Node.js</span>
+            <span>Express</span>
+            <span>Vercel</span>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="glass-card project-card" data-category="ai">
+          <div>
+            <div class="project-top">
+              <div class="project-folder"><i class="fas fa-shield-halved"></i></div>
+              <div class="project-links">
+                <a href="https://github.com/rudrakshagrawal60-netizen" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">AI-Driven Crime Analytics</h3>
+            <p class="project-desc">Built for Datathon 2026 on Hack2skill. Interactive hotspot visualization and predictive crime pattern analysis platform using machine learning.</p>
+          </div>
+          <div class="project-tech">
+            <span>Python</span>
+            <span>Scikit-Learn</span>
+            <span>Pandas</span>
+            <span>Data Viz</span>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="glass-card project-card" data-category="ai web">
+          <div>
+            <div class="project-top">
+              <div class="project-folder"><i class="fas fa-temperature-low"></i></div>
+              <div class="project-links">
+                <a href="https://github.com/rudrakshagrawal60-netizen" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">Agri-Shield & IoT Cold-Chain</h3>
+            <p class="project-desc">Real-time agricultural cold-chain monitoring dashboard with Chart.js telemetry and Gemini API anomaly alerts to prevent post-harvest spoilage.</p>
+          </div>
+          <div class="project-tech">
+            <span>Gemini API</span>
+            <span>Chart.js</span>
+            <span>IoT Telemetry</span>
+            <span>Predictive ML</span>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="glass-card project-card" data-category="ai">
+          <div>
+            <div class="project-top">
+              <div class="project-folder"><i class="fas fa-database"></i></div>
+              <div class="project-links">
+                <a href="https://github.com/rudrakshagrawal60-netizen" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">250K Telemetry & SLA Predictor</h3>
+            <p class="project-desc">Large-scale data engineering pipeline analyzing 250,000+ system telemetry logs to forecast SLA breaches using statistical and ML models.</p>
+          </div>
+          <div class="project-tech">
+            <span>Python</span>
+            <span>Data Engineering</span>
+            <span>Statsmodels</span>
+            <span>Google Colab</span>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="glass-card project-card" data-category="ai">
+          <div>
+            <div class="project-top">
+              <div class="project-folder"><i class="fas fa-robot"></i></div>
+              <div class="project-links">
+                <a href="https://github.com/rudrakshagrawal60-netizen" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">Cloud Run GenAI Agent</h3>
+            <p class="project-desc">Scalable agentic AI service built with Firebase Genkit (ADK) and containerized on Google Cloud Run for Google Cloud Gen AI Academy.</p>
+          </div>
+          <div class="project-tech">
+            <span>Firebase Genkit</span>
+            <span>Google Cloud Run</span>
+            <span>Docker</span>
+            <span>Gemini</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements & Certifications -->
+  <section id="achievements">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Milestones</span>
+        <h2 class="section-title">Hackathons & Certifications</h2>
+      </div>
+
+      <div class="achievements-grid">
+        <div class="glass-card ach-card">
+          <div class="ach-badge"><i class="fas fa-trophy"></i></div>
+          <div>
+            <h4>Operation Cipher 2026 — Top 32</h4>
+            <p>Qualified for Round 2 (Top 32 teams nationally) in The Innovation Heist hackathon.</p>
+          </div>
+        </div>
+
+        <div class="glass-card ach-card">
+          <div class="ach-badge"><i class="fas fa-robot"></i></div>
+          <div>
+            <h4>Kaggle AI Agent Competitions</h4>
+            <p>Competed in Google's Gemma 4 Developer Agent & Autonomous Agent Prediction challenges.</p>
+          </div>
+        </div>
+
+        <div class="glass-card ach-card">
+          <div class="ach-badge"><i class="fas fa-certificate"></i></div>
+          <div>
+            <h4>HackerRank Certified</h4>
+            <p>Verified certifications in Software Engineer Intern, Advanced SQL, and Problem Solving.</p>
+          </div>
+        </div>
+
+        <div class="glass-card ach-card">
+          <div class="ach-badge"><i class="fab fa-microsoft"></i></div>
+          <div>
+            <h4>Microsoft Learn & Google Cloud</h4>
+            <p>33 Badges & 8 Trophies on MS Learn (Fabric DP-600/700) + Google Gemini Student Certification.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coding Profiles Links -->
+      <div class="profiles-grid">
+        <a href="https://github.com/rudrakshagrawal60-netizen" target="_blank" class="glass-card profile-pill">
+          <span><i class="fab fa-github"></i> GitHub</span>
+          <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8rem; color: var(--text-secondary);"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/rudraksh-agrawal-463a483b0" target="_blank" class="glass-card profile-pill">
+          <span><i class="fab fa-linkedin" style="color: #38bdf8;"></i> LinkedIn</span>
+          <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8rem; color: var(--text-secondary);"></i>
+        </a>
+        <a href="https://leetcode.com" target="_blank" class="glass-card profile-pill">
+          <span><i class="fas fa-code" style="color: #fbbf24;"></i> LeetCode</span>
+          <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8rem; color: var(--text-secondary);"></i>
+        </a>
+        <a href="https://www.hackerrank.com" target="_blank" class="glass-card profile-pill">
+          <span><i class="fab fa-hackerrank" style="color: #4ade80;"></i> HackerRank</span>
+          <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.8rem; color: var(--text-secondary);"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Contact</span>
+        <h2 class="section-title">Let's Build Something Together</h2>
+        <p class="section-subtitle">Have an internship opportunity, hackathon team invite, or project idea? Drop a message.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="glass-card contact-info">
+          <h3 style="margin-bottom: 22px; font-size: 1.25rem;">Direct Contact</h3>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">Email</div>
+              <div style="font-weight: 500; font-size: 0.95rem;" id="emailText">rudrakshagrawal60@gmail.com</div>
+              <button class="copy-email-btn" onclick="copyEmail()">
+                <i class="fas fa-copy"></i> <span id="copyBtnText">Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+            <div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">Location</div>
+              <div style="font-weight: 500; font-size: 0.95rem;">Mathura / Aligarh, Uttar Pradesh, India</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">University</div>
+              <div style="font-weight: 500; font-size: 0.95rem;">GLA University, Mathura</div>
+            </div>
+          </div>
+        </div>
+
+        <form class="glass-card contact-form" onsubmit="handleContactSubmit(event)">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Rudraksh Agrawal. Designed & Built with precision.</p>
+    </div>
+  </footer>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
