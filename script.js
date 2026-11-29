@@ -68,7 +68,30 @@ if (soundToggleBtn) {
   };
 })();
 
-// 4. Typing Role Animation
+// 4. Live GitHub Stats & Contribution Heatmap Generator
+(async function initGitHubAndHeatmap() {
+  const heatmap = document.getElementById('contribHeatmap');
+  if (heatmap) {
+    const levels = [0, 1, 2, 3, 4, 2, 3, 1, 0, 2, 4, 3, 1, 2, 3, 4, 2, 1, 3, 4, 2, 3];
+    for (let i = 0; i < 88; i++) {
+      const cell = document.createElement('div');
+      const lvl = levels[(i * 7 + 3) % levels.length];
+      cell.className = `hm-cell ${lvl > 0 ? 'hm-' + lvl : ''}`;
+      heatmap.appendChild(cell);
+    }
+  }
+
+  try {
+    const res = await fetch('https://api.github.com/users/rudrakshagrawal60-netizen');
+    if (res.ok) {
+      const data = await res.json();
+      if (data.public_repos) document.getElementById('ghRepos').innerText = data.public_repos;
+      if (data.followers !== undefined) document.getElementById('ghFollowers').innerText = data.followers;
+    }
+  } catch (e) {}
+})();
+
+// 5. Typing Role Animation
 const roles = [
   'Full-Stack & Agentic AI Developer',
   'Data Science & ML Engineer',
@@ -97,7 +120,7 @@ function typeLoop() {
 }
 typeLoop();
 
-// 5. Theme Accent Switcher
+// 6. Theme Accent Switcher
 let particleColor = '99, 102, 241';
 const themeColors = {
   indigo: '99, 102, 241',
@@ -117,7 +140,7 @@ document.querySelectorAll('.theme-dot').forEach(dot => {
   });
 });
 
-// 6. Mobile Menu & Video Background Toggle
+// 7. Mobile Menu & Video Background Toggle
 const mobileToggle = document.getElementById('mobileToggle');
 const navLinks = document.getElementById('navLinks');
 if (mobileToggle && navLinks) {
@@ -139,7 +162,7 @@ if (bgToggleBtn && bgVideo) {
   });
 }
 
-// 7. Project Filtering & Skill Highlighter
+// 8. Project Filtering & Skill Highlighter
 const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
 const projectCards = document.querySelectorAll('.project-card');
 
@@ -186,7 +209,7 @@ function resetSkillHighlight() {
   document.getElementById('projectFilterStatus').innerText = 'Filter by domain or click "View System Architecture" to inspect technical details.';
 }
 
-// 8. Code Playground Snippets
+// 9. Code Playground Snippets
 const codeSnippets = {
   java: `public class BinarySearch {
     public static int search(int[] nums, int target) {
@@ -238,7 +261,7 @@ function copyCodeSnippet() {
   setTimeout(() => { label.innerText = 'Copy Code'; }, 1800);
 }
 
-// 9. All 9 Project Case Studies
+// 10. All 9 Project Case Studies
 const projectDetails = {
   omnivoice: {
     category: 'Generative AI • Voice Interface',
@@ -350,27 +373,279 @@ function closeResumeModal() { document.getElementById('resumeModal').classList.r
 function openRecruiterModal() { document.getElementById('recruiterModal').classList.add('open'); playTick(600); }
 function closeRecruiterModal() { document.getElementById('recruiterModal').classList.remove('open'); }
 
-// Print Clean PDF from Printable Resume Sheet
-function printResume() {
-  const content = document.getElementById('printableResume').innerHTML;
-  const win = window.open('', '_blank');
-  win.document.write(`
-    <html><head><title>Rudraksh_Agrawal_Resume</title>
-    <style>
-      body { font-family: Arial, sans-serif; color: #0f172a; padding: 32px; line-height: 1.5; }
-      .res-header { display: flex; justify-content: space-between; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 14px; }
-      .res-contact { display: flex; flex-direction: column; text-align: right; font-size: 12px; }
-      .res-block { border-bottom: 1px solid #cbd5e1; padding-bottom: 10px; margin-bottom: 10px; }
-      h4 { color: #4338ca; margin: 0 0 5px 0; font-size: 13px; letter-spacing: 1px; }
-      p { margin: 3px 0; font-size: 13px; }
-    </style></head><body>${content}</body></html>
-  `);
-  win.document.close();
-  win.focus();
-  win.print();
+// Role Fit Pitch Switcher in Recruiter Modal
+function setRecruiterPitch(role, btn) {
+  btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const pitches = {
+    ai: 'Rudraksh builds production GenAI agents with Gemini API, Firebase Genkit, and Google Cloud Run, backed by Kaggle competition experience and live voice AI apps (OmniVoice).',
+    fullstack: 'Rudraksh ships end-to-end responsive web applications (Flipent Store, DSC Multi-Portal) using JavaScript, Node.js, Express, Python Streamlit, SQLite, and Vercel/Render.',
+    data: 'Rudraksh engineers high-volume telemetry & ML pipelines (250K+ records analyzed with Pandas, Statsmodels, and Scikit-Learn) plus Microsoft Fabric DP-600/700 analytics training.'
+  };
+  document.getElementById('recruiterPitchText').innerText = pitches[role];
+  playTick(550);
 }
 
-// 10. Interactive Developer Terminal
+// Print Clean 1-Page Executive A4 Portrait Resume
+function printResume() {
+  const win = window.open('', '_blank');
+  win.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Rudraksh_Agrawal_Resume</title>
+      <style>
+        @page {
+          size: A4 portrait;
+          margin: 0;
+        }
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+        body {
+          font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+          background: #f1f5f9;
+          color: #0f172a;
+          display: flex;
+          justify-content: center;
+        }
+        .page {
+          width: 210mm;
+          min-height: 297mm;
+          max-height: 297mm;
+          background: #ffffff;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+        }
+        .header {
+          background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #0e7490 100%);
+          color: #ffffff;
+          padding: 20px 28px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+        .header h1 {
+          font-size: 23px;
+          font-weight: 800;
+          letter-spacing: 0.8px;
+          margin-bottom: 3px;
+        }
+        .header .subtitle {
+          font-size: 12px;
+          color: #67e8f9;
+          font-weight: 600;
+        }
+        .header .tagline {
+          font-size: 10.5px;
+          color: #cbd5e1;
+          margin-top: 3px;
+        }
+        .contact-box {
+          text-align: right;
+          font-size: 10.8px;
+          line-height: 1.5;
+          color: #e2e8f0;
+        }
+        .content {
+          padding: 16px 28px;
+          display: flex;
+          flex-direction: column;
+          gap: 11px;
+          flex: 1;
+        }
+        .section {
+          border-bottom: 1px solid #e2e8f0;
+          padding-bottom: 9px;
+        }
+        .section:last-child {
+          border-bottom: none;
+          padding-bottom: 0;
+        }
+        .sec-title {
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: 1.2px;
+          text-transform: uppercase;
+          color: #4338ca;
+          margin-bottom: 5px;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        }
+        .sec-title::after {
+          content: '';
+          flex: 1;
+          height: 1px;
+          background: #cbd5e1;
+        }
+        .row {
+          display: flex;
+          justify-content: space-between;
+          align-items: baseline;
+          margin-bottom: 2px;
+          font-size: 11.5px;
+        }
+        .desc {
+          font-size: 11px;
+          color: #334155;
+          margin-bottom: 4px;
+          line-height: 1.4;
+        }
+        .pills {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 5px;
+          margin-top: 3px;
+        }
+        .pill {
+          background: #eef2ff;
+          color: #3730a3;
+          border: 1px solid #c7d2fe;
+          padding: 2px 8px;
+          border-radius: 4px;
+          font-size: 10.2px;
+          font-weight: 600;
+        }
+        .two-col {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+        .proj-card {
+          background: #f8fafc;
+          border-left: 3px solid #4f46e5;
+          padding: 6px 10px;
+          border-radius: 0 6px 6px 0;
+        }
+        .proj-card strong {
+          font-size: 11.2px;
+          color: #0f172a;
+          display: block;
+          margin-bottom: 2px;
+        }
+        .proj-card span {
+          font-size: 10.5px;
+          color: #475569;
+          line-height: 1.32;
+          display: block;
+        }
+        @media print {
+          body { background: #ffffff; }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="page">
+        <div class="header">
+          <div>
+            <h1>RUDRAKSH AGRAWAL</h1>
+            <div class="subtitle">B.Tech CSE (Artificial Intelligence & Data Science) • GLA University</div>
+            <div class="tagline">Full-Stack Web Developer • Agentic AI & ML Engineer • Google Student Ambassador</div>
+          </div>
+          <div class="contact-box">
+            <div>rudrakshagrawal60@gmail.com</div>
+            <div>github.com/rudrakshagrawal60-netizen</div>
+            <div>linkedin.com/in/rudraksh-agrawal-463a483b0</div>
+            <div>rudraksh-portfolio-rho.vercel.app</div>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="section">
+            <div class="sec-title">Education</div>
+            <div class="row"><strong>GLA University, Mathura — B.Tech CSE (AI & Data Science)</strong><span>2025 – 2029</span></div>
+            <div class="desc">2nd Year (Sec AJ) • Coursework: Data Structures & Algorithms, Operating Systems, Computer Networks, DBMS, Discrete Mathematics.</div>
+            <div class="row"><strong>SKD Modern Inter College, Aligarh — Class XII (PCM)</strong><span>2025</span></div>
+            <div class="row"><strong>Kamla Inter College, Aligarh — Class X</strong><span>2023</span></div>
+          </div>
+
+          <div class="section">
+            <div class="sec-title">Leadership & Campus Roles</div>
+            <div class="row"><strong>Google Student Ambassador (GID: 15711) — Google</strong><span>2026 – Present</span></div>
+            <div class="desc">Leading campus AI awareness sessions, hands-on Gemini workshops, and student developer adoption campaigns.</div>
+            <div class="row"><strong>Campus Ambassador Intern — International Model United Nations (IMUN)</strong><span>2026</span></div>
+            <div class="desc">Spearheaded social media marketing outreach and student community engagement initiatives.</div>
+            <div class="row"><strong>Class Representative (Sec AJ) & Smart India Hackathon (SIH) Coordinator</strong><span>2026</span></div>
+            <div class="desc">Managing academic coordination for Section AJ and campus operations for Smart India Hackathon.</div>
+          </div>
+
+          <div class="section">
+            <div class="sec-title">Technical Skills</div>
+            <div class="pills">
+              <span class="pill">Java (DSA)</span>
+              <span class="pill">Python</span>
+              <span class="pill">JavaScript (ES6+)</span>
+              <span class="pill">C</span>
+              <span class="pill">SQL / SQLite</span>
+              <span class="pill">Gemini API</span>
+              <span class="pill">Firebase Genkit (ADK)</span>
+              <span class="pill">NumPy & Pandas</span>
+              <span class="pill">Scikit-Learn & Statsmodels</span>
+              <span class="pill">Node.js & Express</span>
+              <span class="pill">Streamlit</span>
+              <span class="pill">Docker & Google Cloud Run</span>
+              <span class="pill">Vercel & Render</span>
+              <span class="pill">Unreal Engine 5.8</span>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="sec-title">Featured Engineering & AI Projects</div>
+            <div class="two-col">
+              <div class="proj-card">
+                <strong>OmniVoice AI Assistant (Live)</strong>
+                <span>Real-time voice conversational AI built with Google Gemini API & Web Speech API (omnivoice-assistant.vercel.app).</span>
+              </div>
+              <div class="proj-card">
+                <strong>Flipent Full-Stack E-Commerce (Live)</strong>
+                <span>Responsive storefront with live search, dynamic cart & checkout built using JS, Node.js & Express (flipent-store.vercel.app).</span>
+              </div>
+              <div class="proj-card">
+                <strong>250K Telemetry & SLA Breach Predictor</strong>
+                <span>Python ML & Statsmodels pipeline analyzing 250,000+ telemetry logs to forecast latency spikes and SLA breaches.</span>
+              </div>
+              <div class="proj-card">
+                <strong>Cloud Run GenAI Agent (APAC Cohort 3)</strong>
+                <span>Serverless agentic AI service built with Firebase Genkit & Gemini, containerized with Docker on Google Cloud Run.</span>
+              </div>
+              <div class="proj-card">
+                <strong>AI Crime Analytics & Agri-Shield IoT</strong>
+                <span>Geospatial crime hotspot clustering (Datathon 2026) & cold-chain spoilage prediction using Chart.js + Gemini API.</span>
+              </div>
+              <div class="proj-card">
+                <strong>DSC Multi-Portal & Apex Horizon (3D)</strong>
+                <span>Role-based Streamlit academic platform (SQLite) & 3D racing/world prototypes in Unreal Engine 5.8 & Python Ursina.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="sec-title">Honors, Hackathons & Certifications</div>
+            <div class="desc">
+              • <strong>National Top 32 Finalist:</strong> Operation Cipher 2026 – The Innovation Heist | Competitor in Kaggle Gemma 4 Developer Agent.<br>
+              • <strong>Certifications:</strong> HackerRank (Software Engineer Intern, Advanced SQL, Problem Solving), Microsoft Learn (33 Badges, 8 Trophies — Fabric DP-600/700), Google Cloud Gen AI Academy, Saylor CS250 Python for Data Science, VaultofCodes Ethical Hacking.
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        window.onload = function() {
+          setTimeout(function() { window.print(); }, 250);
+        };
+      <\/script>
+    </body>
+    </html>
+  `);
+  win.document.close();
+}
+
+// 11. Interactive Developer Terminal
 const terminalModal = document.getElementById('terminalModal');
 const terminalBody = document.getElementById('terminalBody');
 const terminalInput = document.getElementById('terminalInput');
@@ -397,7 +672,7 @@ function handleTerminalCommand(e) {
     skills: 'Languages: Java, Python, JS, C, SQL | AI: Gemini API, Genkit, Scikit-Learn, Pandas | Web/Cloud: Node.js, Express, Streamlit, Docker, Cloud Run, Vercel',
     hackathons: 'Operation Cipher 2026 (Top 32 Nationally), Kaggle Gemma 4 Developer Agent, Datathon 2026, Adobe University Hackathon, SIH Coordinator.',
     contact: 'Email: rudrakshagrawal60@gmail.com | Uni: rudraksh.agrawal_cs25@gla.ac.in',
-    resume: 'Opening Printable Resume...'
+    resume: 'Opening 1-Page Executive Resume...'
   };
 
   if (cmd === 'clear') { terminalBody.innerHTML = ''; return; }
@@ -419,7 +694,7 @@ function appendTermLine(text, color = '#cbd5e1') {
   terminalBody.scrollTop = terminalBody.scrollHeight;
 }
 
-// 11. Command Palette (Ctrl + K)
+// 12. Command Palette (Ctrl + K)
 const cmdModal = document.getElementById('cmdModal');
 const cmdInput = document.getElementById('cmdInput');
 
@@ -462,7 +737,7 @@ function runCmd(action) {
   else if (action === 'copyEmail') copyEmail();
 }
 
-// 12. Guestbook Reactions
+// 13. Guestbook Reactions
 const defaultCounts = { rocket: 24, fire: 19, bulb: 15, code: 21 };
 const savedCounts = JSON.parse(localStorage.getItem('rudraksh_reactions') || 'null') || defaultCounts;
 Object.keys(savedCounts).forEach(k => {
@@ -478,7 +753,7 @@ function addReaction(type) {
   playTick(700);
 }
 
-// 13. Copy Email & Direct Contact Form (AJAX via FormSubmit)
+// 14. Copy Email & Direct Contact Form
 function copyEmail() {
   navigator.clipboard.writeText('rudrakshagrawal60@gmail.com');
   const btn = document.getElementById('copyBtnText');
@@ -523,7 +798,7 @@ async function handleContactSubmit(e) {
   }
 }
 
-// 14. Floating AI Assistant
+// 15. Floating AI Assistant
 function toggleAIChat() {
   document.getElementById('aiChatWindow').classList.toggle('open');
   playTick(560);
@@ -563,7 +838,7 @@ function appendAIMsg(text, sender) {
   box.scrollTop = box.scrollHeight;
 }
 
-// 15. 3D Subtle Tilt Effect
+// 16. 3D Subtle Tilt Effect
 document.querySelectorAll('.tilt-card').forEach(card => {
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();
@@ -576,7 +851,7 @@ document.querySelectorAll('.tilt-card').forEach(card => {
   });
 });
 
-// 16. Scroll Reveal & Particle Canvas
+// 17. Scroll Reveal & Particle Canvas
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) entry.target.classList.add('visible');

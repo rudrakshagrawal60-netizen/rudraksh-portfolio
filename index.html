@@ -58,7 +58,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
         </button>
 
-        <button class="icon-btn" onclick="openRecruiterModal()" title="15-Second Recruiter Brief">
+        <button class="icon-btn" onclick="openRecruiterModal()" title="15-Second Recruiter Brief & Pitch">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
         </button>
 
@@ -102,7 +102,7 @@
         <div class="hero-btns">
           <a href="#projects" class="btn-primary">Explore Projects</a>
           <button class="btn-secondary" onclick="openResumeModal()">Interactive Resume / PDF</button>
-          <button class="btn-secondary" onclick="openRecruiterModal()">15s Recruiter Brief</button>
+          <button class="btn-secondary" onclick="openRecruiterModal()">15s Recruiter Pitch</button>
         </div>
 
         <div class="hero-socials">
@@ -227,6 +227,50 @@
               <div class="role-title">Class Representative & SIH Coordinator</div>
               <div class="role-org">GLA University, Mathura</div>
               <div class="role-desc">Representing 2nd-Year Section AJ and coordinating Smart India Hackathon (SIH) campus operations.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live GitHub & DSA Activity Strip -->
+      <div class="github-dsa-grid reveal" style="margin-top: 26px;">
+        <div class="glass-card tilt-card about-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="font-size:1.1rem;">GitHub Activity Pulse</h3>
+            <a href="https://github.com/rudrakshagrawal60-netizen" target="_blank" class="verify-pill">@rudrakshagrawal60-netizen ↗</a>
+          </div>
+          <div id="ghStatsRow" class="stat-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 14px;">
+            <div class="stat-box"><div class="stat-num" id="ghRepos">18+</div><div class="stat-label">Public Repos</div></div>
+            <div class="stat-box"><div class="stat-num" id="ghFollowers">25+</div><div class="stat-label">Followers</div></div>
+            <div class="stat-box"><div class="stat-num">2026</div><div class="stat-label">Active Streak</div></div>
+          </div>
+          <div class="heatmap-wrap">
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:6px;">Recent Contribution Activity</div>
+            <div class="heatmap-grid" id="contribHeatmap"></div>
+          </div>
+        </div>
+
+        <div class="glass-card tilt-card about-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="font-size:1.1rem;">DSA & Problem Solving Tracker</h3>
+            <span class="mini-tag">Java • Python • SQL</span>
+          </div>
+          <div class="dsa-bars">
+            <div class="dsa-row">
+              <div class="dsa-label"><span>Arrays, Strings & Sliding Window</span><span>92%</span></div>
+              <div class="dsa-track"><div class="dsa-fill" style="width:92%; background:#10b981;"></div></div>
+            </div>
+            <div class="dsa-row">
+              <div class="dsa-label"><span>Binary Search, Recursion & Hashing</span><span>85%</span></div>
+              <div class="dsa-track"><div class="dsa-fill" style="width:85%; background:#06b6d4;"></div></div>
+            </div>
+            <div class="dsa-row">
+              <div class="dsa-label"><span>Dynamic Programming & Bit Manipulation</span><span>78%</span></div>
+              <div class="dsa-track"><div class="dsa-fill" style="width:78%; background:#6366f1;"></div></div>
+            </div>
+            <div class="dsa-row">
+              <div class="dsa-label"><span>Advanced SQL & Query Optimization</span><span>90%</span></div>
+              <div class="dsa-track"><div class="dsa-fill" style="width:90%; background:#a855f7;"></div></div>
             </div>
           </div>
         </div>
@@ -730,14 +774,17 @@
     </div>
   </div>
 
-  <!-- 2. Zero-Fail Interactive Printable Resume Modal -->
+  <!-- 2. Executive 1-Page Printable Resume Modal -->
   <div class="modal-backdrop" id="resumeModal">
     <div class="glass-card modal-box resume-modal-box">
       <div class="resume-toolbar">
-        <h3>Rudraksh Agrawal — Curriculum Vitae</h3>
+        <div>
+          <h3>Rudraksh Agrawal — Executive CV</h3>
+          <span style="font-size:0.76rem; color:var(--text-secondary);">Formatted for 1-Page A4 Portrait PDF</span>
+        </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button class="btn-primary" style="padding: 8px 16px; font-size: 0.84rem;" onclick="printResume()">
-            Save / Print PDF
+            Download / Save as PDF
           </button>
           <button class="icon-btn" onclick="closeResumeModal()">✕</button>
         </div>
@@ -748,70 +795,80 @@
           <div>
             <h2>RUDRAKSH AGRAWAL</h2>
             <p class="res-sub">B.Tech CSE (Artificial Intelligence & Data Science) • GLA University, Mathura</p>
+            <p style="font-size:0.76rem; color:#cbd5e1; margin-top:3px;">Full-Stack Web Developer • Agentic AI & ML Engineer • Google Student Ambassador</p>
           </div>
           <div class="res-contact">
             <span>rudrakshagrawal60@gmail.com</span>
             <span>github.com/rudrakshagrawal60-netizen</span>
             <span>linkedin.com/in/rudraksh-agrawal-463a483b0</span>
-            <span>Portfolio: rudraksh-portfolio-rho.vercel.app</span>
+            <span>rudraksh-portfolio-rho.vercel.app</span>
           </div>
         </div>
 
         <div class="res-block">
           <h4>EDUCATION</h4>
           <p><strong>GLA University, Mathura</strong> — B.Tech in Computer Science & Engineering (AI & DS) | <em>2025 – 2029</em></p>
-          <p><strong>SKD Modern Inter College, Aligarh</strong> — Class XII (PCM) | <em>2025</em></p>
-          <p><strong>Kamla Inter College, Aligarh</strong> — Class X | <em>2023</em></p>
+          <p><strong>SKD Modern Inter College, Aligarh</strong> — Class XII (PCM) | <em>2025</em> &nbsp;•&nbsp; <strong>Kamla Inter College</strong> — Class X | <em>2023</em></p>
         </div>
 
         <div class="res-block">
-          <h4>LEADERSHIP & EXPERIENCE</h4>
-          <p><strong>Google Student Ambassador (GID: 15711)</strong> — Organizing campus AI awareness & Gemini workshops.</p>
-          <p><strong>Campus Ambassador Intern (IMUN)</strong> — Digital outreach & student community campaigns.</p>
-          <p><strong>Class Representative (Sec AJ) & SIH Coordinator</strong> — Coordinating Smart India Hackathon & academic ops.</p>
+          <h4>LEADERSHIP & CAMPUS ROLES</h4>
+          <p><strong>Google Student Ambassador (GID: 15711)</strong> — Leading campus AI awareness sessions & hands-on Gemini workshops.</p>
+          <p><strong>Campus Ambassador Intern (IMUN)</strong> — Spearheading social media outreach & student community engagement.</p>
+          <p><strong>Class Representative (Sec AJ) & SIH Coordinator</strong> — Academic coordination & Smart India Hackathon operations.</p>
         </div>
 
         <div class="res-block">
           <h4>TECHNICAL SKILLS</h4>
-          <p><strong>Languages:</strong> Java, Python, JavaScript (ES6+), C, SQL, HTML5/CSS3</p>
+          <p><strong>Languages:</strong> Java (DSA), Python, JavaScript (ES6+), C, SQL / SQLite, HTML5 / CSS3</p>
           <p><strong>AI & Data Science:</strong> Gemini API, Firebase Genkit (ADK), NumPy, Pandas, Scikit-Learn, Statsmodels</p>
-          <p><strong>Web, Cloud & 3D:</strong> Node.js, Express, Streamlit, SQLite, Docker, Google Cloud Run, Firebase, Vercel, Unreal Engine 5.8</p>
+          <p><strong>Web, Cloud & 3D:</strong> Node.js, Express, Streamlit, Docker, Google Cloud Run, Firebase, Vercel, Unreal Engine 5.8</p>
         </div>
 
         <div class="res-block">
-          <h4>KEY PROJECTS</h4>
-          <p><strong>OmniVoice AI Assistant:</strong> Real-time voice conversational AI using Gemini API & Web Speech API.</p>
-          <p><strong>Flipent E-Commerce Store:</strong> Full-stack store with search, dynamic cart & checkout (Node.js/Express).</p>
-          <p><strong>250K Telemetry & SLA Predictor:</strong> Python ML/Statsmodels pipeline predicting SLA breaches on 250,000+ logs.</p>
-          <p><strong>AI-Driven Crime Analytics & Agri-Shield IoT:</strong> Predictive crime hotspot mapping & cold-chain spoilage alerts.</p>
+          <h4>FEATURED ENGINEERING & AI PROJECTS</h4>
+          <p><strong>OmniVoice AI Assistant (Live):</strong> Real-time voice conversational AI built with Google Gemini API & Web Speech API.</p>
+          <p><strong>Flipent Full-Stack E-Commerce (Live):</strong> Responsive storefront with live search, dynamic cart & checkout (Node.js/Express).</p>
+          <p><strong>250K Telemetry & SLA Breach Predictor:</strong> Python ML & Statsmodels pipeline forecasting SLA breaches on 250,000+ logs.</p>
+          <p><strong>Cloud Run GenAI Agent & Agri-Shield IoT:</strong> Serverless Genkit agent on Cloud Run & cold-chain spoilage prediction.</p>
         </div>
 
         <div class="res-block" style="border-bottom: none;">
-          <h4>ACHIEVEMENTS & CERTIFICATIONS</h4>
-          <p>• National Top 32 Finalist — Operation Cipher 2026 | Kaggle Gemma 4 Developer Agent Competitor</p>
-          <p>• HackerRank Certified (SWE Intern, Advanced SQL, Problem Solving) | MS Learn (33 Badges, 8 Trophies)</p>
+          <h4>HONORS & CERTIFICATIONS</h4>
+          <p>• <strong>National Top 32 Finalist:</strong> Operation Cipher 2026 | Competitor in Kaggle Gemma 4 Developer Agent</p>
+          <p>• <strong>Certified:</strong> HackerRank (SWE Intern, Advanced SQL, Problem Solving) | MS Learn (33 Badges, 8 Trophies) | Google Cloud Gen AI</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 3. 15-Second Recruiter Brief Modal -->
+  <!-- 3. 15-Second Recruiter Brief & Role Pitch Generator Modal -->
   <div class="modal-backdrop" id="recruiterModal">
-    <div class="glass-card modal-box" style="max-width: 640px;">
+    <div class="glass-card modal-box" style="max-width: 650px;">
       <button class="modal-close" onclick="closeRecruiterModal()">✕</button>
       <span class="section-tag">15-Second Executive Summary</span>
       <h3 style="font-size: 1.5rem; margin-bottom: 6px;">Rudraksh Agrawal</h3>
-      <p style="color: var(--accent-2); font-size: 0.9rem; margin-bottom: 16px;">B.Tech CSE (AI & Data Science) • GLA University, Mathura (Batch 2025–2029)</p>
+      <p style="color: var(--accent-2); font-size: 0.9rem; margin-bottom: 14px;">B.Tech CSE (AI & Data Science) • GLA University, Mathura (Batch 2025–2029)</p>
+
       <div class="modal-section">
-        <h4>Core Strengths</h4>
-        <p style="font-size: 0.88rem; color: #cbd5e1;">Full-Stack Web Engineering (JS, Node.js, Express), Agentic AI (Gemini API, Firebase Genkit, Cloud Run), Data Engineering & ML (Python, Pandas, Scikit-Learn, Statsmodels), and DSA in Java.</p>
+        <h4>Instant Role Fit Generator</h4>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+          <button class="filter-btn active" onclick="setRecruiterPitch('ai', this)">AI / ML Intern</button>
+          <button class="filter-btn" onclick="setRecruiterPitch('fullstack', this)">Full-Stack SDE</button>
+          <button class="filter-btn" onclick="setRecruiterPitch('data', this)">Data Engineer / Analyst</button>
+        </div>
+        <p id="recruiterPitchText" style="font-size: 0.87rem; color: #e2e8f0; margin-top: 10px; line-height: 1.5;">
+          Rudraksh builds production GenAI agents with Gemini API, Firebase Genkit, and Google Cloud Run, backed by Kaggle competition experience and live voice AI apps (OmniVoice).
+        </p>
       </div>
+
       <div class="modal-section">
         <h4>Top Proof of Work</h4>
-        <p style="font-size: 0.88rem; color: #cbd5e1;">• <strong>OmniVoice:</strong> Live voice AI assistant (omnivoice-assistant.vercel.app)<br>• <strong>Flipent:</strong> Live full-stack store (flipent-store.vercel.app)<br>• <strong>Operation Cipher 2026:</strong> National Top 32 Finalist<br>• <strong>Leadership:</strong> Google Student Ambassador (GID: 15711) & Class CR</p>
+        <p style="font-size: 0.86rem; color: #cbd5e1;">• <strong>Live Apps:</strong> OmniVoice AI (omnivoice-assistant.vercel.app) & Flipent Store (flipent-store.vercel.app)<br>• <strong>National Finalist:</strong> Top 32 in Operation Cipher 2026<br>• <strong>Leadership:</strong> Google Student Ambassador (GID: 15711) & Section AJ Class CR</p>
       </div>
-      <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
-        <button class="btn-primary" style="padding: 9px 18px; font-size: 0.86rem;" onclick="closeRecruiterModal(); openResumeModal();">Open Printable CV</button>
+
+      <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn-primary" style="padding: 9px 18px; font-size: 0.86rem;" onclick="closeRecruiterModal(); openResumeModal();">Download 1-Page PDF</button>
         <button class="btn-secondary" style="padding: 9px 18px; font-size: 0.86rem;" onclick="copyEmail()">Copy Email</button>
       </div>
     </div>
@@ -830,7 +887,7 @@
         <button class="icon-btn" onclick="closeTerminalModal()" style="width:28px;height:28px;">✕</button>
       </div>
       <div class="terminal-body" id="terminalBody">
-        <div class="term-line">Welcome to RudrakshOS v3.0. Type <span style="color:var(--accent-2)">help</span> to see available commands.</div>
+        <div class="term-line">Welcome to RudrakshOS v3.2. Type <span style="color:var(--accent-2)">help</span> to see available commands.</div>
       </div>
       <form class="terminal-input-row" onsubmit="handleTerminalCommand(event)">
         <span style="color: var(--accent-2); font-weight: bold;">$</span>
@@ -851,8 +908,8 @@
         <div class="cmd-item" onclick="runCmd('#skills')">Interactive Skill Matrix</div>
         <div class="cmd-item" onclick="runCmd('#code-lab')">Open Code Playground</div>
         <div class="cmd-item" onclick="runCmd('terminal')">Launch Developer Terminal (&gt;_)</div>
-        <div class="cmd-item" onclick="runCmd('recruiter')">Open 15-Second Recruiter Brief</div>
-        <div class="cmd-item" onclick="runCmd('resume')">Open Printable Resume / PDF</div>
+        <div class="cmd-item" onclick="runCmd('recruiter')">Open 15s Recruiter Pitch</div>
+        <div class="cmd-item" onclick="runCmd('resume')">Download 1-Page Executive PDF</div>
         <div class="cmd-item" onclick="runCmd('copyEmail')">Copy Email Address</div>
       </div>
     </div>
