@@ -3,13 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6366f1" />
   <meta name="description" content="Portfolio of Rudraksh Agrawal — B.Tech CSE (AI & Data Science) at GLA University, Full-Stack Developer, Agentic AI Engineer & Google Student Ambassador." />
   <title>Rudraksh Agrawal | AI, Data Science & Full-Stack Portfolio</title>
+  <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <!-- Top Reading Progress Line -->
   <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Matrix Easter Egg Canvas -->
+  <canvas id="matrix-canvas"></canvas>
 
   <!-- Optional Live Background Video -->
   <video id="bg-video" autoplay muted loop playsinline>
@@ -25,20 +30,25 @@
   <!-- Navbar -->
   <nav>
     <div class="container nav-inner">
-      <a href="#" class="logo">Rudraksh<span>.dev</span></a>
+      <a href="#" class="brand-logo" aria-label="RudrakshAI Home">
+        <span class="brand-badge">&lt;RA/&gt;</span>
+        <span class="brand-name">Rudraksh<span class="brand-accent">AI</span></span>
+      </a>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#ai-sandbox">AI Lab</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#code-lab">Code Lab</a></li>
         <li><a href="#creative-lab">Creative</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="terminalOpenBtn" title="Developer Terminal" onclick="openTerminalModal()">
+        <div class="xp-pill" id="xpPill" title="Portfolio Exploration Progress">XP: 15%</div>
+
+        <button class="icon-btn" id="terminalOpenBtn" title="Developer Terminal (Try: matrix, cyberpunk, sudo hire rudraksh)" onclick="openTerminalModal()">
           <span style="font-family: monospace; font-weight: bold; font-size: 0.85rem;">&gt;_</span>
         </button>
 
@@ -67,7 +77,7 @@
   </nav>
 
   <!-- Hero Section -->
-  <section class="hero">
+  <section class="hero" id="home">
     <div class="container hero-grid">
       <div class="reveal visible">
         <div class="status-badge">
@@ -102,6 +112,9 @@
           <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com" target="_blank" class="social-icon" aria-label="Gmail" title="Send Gmail">
             <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </a>
+          <button onclick="openVCardModal()" class="social-icon" aria-label="QR vCard" title="Scan Contact QR vCard">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/></svg>
+          </button>
         </div>
       </div>
 
@@ -172,10 +185,10 @@
           <div class="lang-breakdown">
             <div style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 600;">CODEBASE & STACK FOCUS</div>
             <div class="lang-bar">
-              <span style="width: 36%; background: #3b82f6;" title="Python 36%"></span>
-              <span style="width: 28%; background: #f59e0b;" title="JavaScript 28%"></span>
-              <span style="width: 22%; background: #ef4444;" title="Java 22%"></span>
-              <span style="width: 14%; background: #10b981;" title="SQL & Cloud 14%"></span>
+              <span style="width: 36%; background: #3b82f6;"></span>
+              <span style="width: 28%; background: #f59e0b;"></span>
+              <span style="width: 22%; background: #ef4444;"></span>
+              <span style="width: 14%; background: #10b981;"></span>
             </div>
             <div class="lang-legend">
               <span><i style="background:#3b82f6"></i>Python 36%</span>
@@ -536,6 +549,70 @@
     </div>
   </section>
 
+  <!-- Interactive AI Sandbox & Live ML Telemetry Simulator (Points 1 & 2) -->
+  <section id="ai-sandbox">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Interactive Live Sandboxes</span>
+        <h2 class="section-title">AI Role-Fit Analyzer & Live ML Telemetry Simulator</h2>
+        <p class="section-subtitle">Test Rudraksh's AI matching engine or adjust real-time sensor/server metrics to see ML anomaly scoring in action.</p>
+      </div>
+
+      <div class="about-grid">
+        <!-- 1. AI Job-Description Fit Analyzer -->
+        <div class="glass-card about-box reveal">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="font-size: 1.15rem;">AI Job-Description Fit Analyzer</h3>
+            <span class="mini-tag">TRY BEFORE YOU HIRE</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+            Paste any internship/job description below to compute Rudraksh's skill match score and tailored pitch:
+          </p>
+          <textarea id="jdInput" rows="3" class="sandbox-textarea" placeholder="e.g., Looking for an AI/ML & Full-Stack intern skilled in Python, Gemini API, JavaScript, SQL, and Cloud deployment..."></textarea>
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <button class="btn-primary" style="padding: 8px 16px; font-size: 0.84rem;" onclick="analyzeJobFit()">Analyze Match Score</button>
+            <button class="copy-email-btn" style="margin-top:0;" onclick="fillSampleJD()">Load Sample AI/SDE JD</button>
+          </div>
+
+          <div id="jdResultBox" class="jd-result-box" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="color:#fff; font-size:0.95rem;">Role Match Score</strong>
+              <span class="gradient-text" id="jdScoreBadge" style="font-size:1.35rem; font-weight:800;">94%</span>
+            </div>
+            <p id="jdMatchedSkills" style="font-size:0.8rem; color:var(--accent-2); margin-bottom:6px;"></p>
+            <p id="jdCustomPitch" style="font-size:0.82rem; color:#cbd5e1; line-height:1.45;"></p>
+          </div>
+        </div>
+
+        <!-- 2. Interactive ML & IoT Live Telemetry Simulator -->
+        <div class="glass-card about-box reveal">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="font-size: 1.15rem;">Live ML SLA & Cold-Chain Simulator</h3>
+            <span class="mini-tag" id="mlStatusBadge">NORMAL</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+            Inspired by my <strong>250K Telemetry Predictor</strong> & <strong>Agri-Shield IoT</strong>. Move sliders to simulate live inference:
+          </p>
+
+          <div class="sim-controls">
+            <label>Server Latency: <strong id="latVal" style="color:var(--accent-2);">120 ms</strong>
+              <input type="range" id="latSlider" min="20" max="500" value="120" oninput="updateMLSimulator()" />
+            </label>
+            <label>Cold-Chain Temp: <strong id="tempVal" style="color:var(--accent-2);">4.0 °C</strong>
+              <input type="range" id="tempSlider" min="0" max="20" step="0.5" value="4" oninput="updateMLSimulator()" />
+            </label>
+          </div>
+
+          <canvas id="mlSimCanvas" width="460" height="120" style="width:100%; height:115px; margin-top:10px; border-radius:10px; background:rgba(0,0,0,0.28); border:1px solid var(--glass-border);"></canvas>
+          <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:0.82rem;">
+            <span>Predicted Anomaly / Breach Risk:</span>
+            <strong id="mlRiskScore" style="color:#34d399;">18% (Low Risk)</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Virtual Job Simulations & Technical Writing -->
   <section id="experience">
     <div class="container">
@@ -651,12 +728,51 @@
     </div>
   </section>
 
-  <!-- Education, Hackathons & Verified Credentials -->
+  <!-- Verified Trophy & Badge Carousel + Timeline (Point 3) -->
   <section id="timeline">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag">Milestones</span>
-        <h2 class="section-title">Education, Hackathons & Credentials</h2>
+        <span class="section-tag">Verified Credentials & Trophies</span>
+        <h2 class="section-title">Education, Hackathons & Badge Vault</h2>
+      </div>
+
+      <!-- Visual Badge Showcase Strip -->
+      <div class="badge-carousel reveal" style="margin-bottom: 30px;">
+        <div class="glass-card badge-showcase-card" onclick="openBadgeModal('mslearn')">
+          <div class="badge-emblem" style="background:linear-gradient(135deg,#2563eb,#06b6d4);">MS</div>
+          <div>
+            <div style="font-size:0.72rem; color:var(--accent-2); font-weight:700;">MICROSOFT LEARN</div>
+            <strong style="font-size:0.95rem;">33 Badges & 8 Trophies</strong>
+            <p style="font-size:0.78rem; color:var(--text-secondary);">Fabric DP-600/700 & Admin Path</p>
+          </div>
+        </div>
+
+        <div class="glass-card badge-showcase-card" onclick="openBadgeModal('gcloud')">
+          <div class="badge-emblem" style="background:linear-gradient(135deg,#10b981,#3b82f6);">GC</div>
+          <div>
+            <div style="font-size:0.72rem; color:var(--accent-2); font-weight:700;">GOOGLE CLOUD & GEMINI</div>
+            <strong style="font-size:0.95rem;">Gen AI Academy & Gemini Cert</strong>
+            <p style="font-size:0.78rem; color:var(--text-secondary);">Arcade Facilitator & NotebookLM</p>
+          </div>
+        </div>
+
+        <div class="glass-card badge-showcase-card" onclick="openBadgeModal('hackerrank')">
+          <div class="badge-emblem" style="background:linear-gradient(135deg,#059669,#34d399);">HR</div>
+          <div>
+            <div style="font-size:0.72rem; color:var(--accent-2); font-weight:700;">HACKERRANK VERIFIED</div>
+            <strong style="font-size:0.95rem;">SWE Intern & Advanced SQL</strong>
+            <p style="font-size:0.78rem; color:var(--text-secondary);">Problem Solving (Basic) Certified</p>
+          </div>
+        </div>
+
+        <div class="glass-card badge-showcase-card" onclick="openBadgeModal('cipher')">
+          <div class="badge-emblem" style="background:linear-gradient(135deg,#a855f7,#ec4899);">32</div>
+          <div>
+            <div style="font-size:0.72rem; color:var(--accent-2); font-weight:700;">NATIONAL FINALIST</div>
+            <strong style="font-size:0.95rem;">Top 32 — Operation Cipher '26</strong>
+            <p style="font-size:0.78rem; color:var(--text-secondary);">The Innovation Heist Round 2</p>
+          </div>
+        </div>
       </div>
 
       <div class="about-grid">
@@ -692,7 +808,6 @@
           </div>
         </div>
 
-        <!-- Certification Verification Vault -->
         <div style="display: flex; flex-direction: column; gap: 14px;">
           <div class="glass-card ach-card reveal">
             <div class="ach-badge">HR</div>
@@ -768,18 +883,18 @@
     </div>
   </section>
 
-  <!-- Contact Section -->
+  <!-- Contact Section + Scan-to-Save QR vCard (Point 5) -->
   <section id="contact">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag">Contact</span>
+        <span class="section-tag">Contact & Digital vCard</span>
         <h2 class="section-title">Let's Build Something Together</h2>
-        <p class="section-subtitle">Send a message directly from the browser, use the Collaboration Wizard, or open Gmail.</p>
+        <p class="section-subtitle">Send a message directly, use the Collaboration Wizard, or scan the QR vCard to save my contact on your phone.</p>
       </div>
 
       <div class="contact-grid">
         <div class="glass-card contact-info reveal">
-          <h3 style="margin-bottom: 20px; font-size: 1.25rem;">Direct Contact</h3>
+          <h3 style="margin-bottom: 18px; font-size: 1.25rem;">Direct Contact & QR vCard</h3>
 
           <div class="contact-item">
             <div class="contact-icon">@</div>
@@ -800,15 +915,16 @@
             </div>
           </div>
 
-          <div class="contact-item">
-            <div class="contact-icon">IN</div>
+          <div class="vcard-box">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=BEGIN%3AVCARD%0AVERSION%3A3.0%0AN%3AAgrawal%3BRudraksh%0AFN%3ARudraksh%20Agrawal%0AORG%3AGLA%20University%20Mathura%0ATITLE%3AAI%20%26%20Full-Stack%20Developer%0AEMAIL%3Arudrakshagrawal60%40gmail.com%0AURL%3Ahttps%3A%2F%2Frudraksh-portfolio-rho.vercel.app%0AEND%3AVCARD" alt="Rudraksh Agrawal vCard QR Code" class="qr-img" />
             <div>
-              <div style="font-size: 0.8rem; color: var(--text-secondary);">Location</div>
-              <div style="font-weight: 500; font-size: 0.95rem;">Mathura / Aligarh, Uttar Pradesh, India</div>
+              <strong style="font-size:0.9rem; color:#fff;">Scan-to-Save vCard</strong>
+              <p style="font-size:0.78rem; color:var(--text-secondary); margin:4px 0 8px;">Scan with your phone camera to save Rudraksh's contact & portfolio link.</p>
+              <button class="copy-email-btn" style="margin-top:0;" onclick="downloadVCard()">Download .vcf Contact</button>
             </div>
           </div>
 
-          <button class="btn-secondary" style="width: 100%; justify-content: center; margin-top: 8px;" onclick="openHireWizardModal()">
+          <button class="btn-secondary" style="width: 100%; justify-content: center; margin-top: 14px;" onclick="openHireWizardModal()">
             Open 3-Step Collaboration / Hire Wizard
           </button>
         </div>
@@ -840,7 +956,7 @@
     <div class="container">
       <div class="audit-pill">
         <span class="pulse-dot-sm"></span>
-        <span>System Audit: 99/100 Performance • Zero-Dependency Vanilla Stack • Vercel Edge Cached</span>
+        <span>System Audit: 99/100 Performance • PWA Ready • Vercel Edge Cached</span>
       </div>
       <p>© 2026 Rudraksh Agrawal • Press <kbd>Ctrl + K</kbd> for Quick Search or click <kbd>&gt;_</kbd> for Terminal Mode</p>
     </div>
@@ -853,10 +969,7 @@
       <span class="section-tag" id="modalCategory">Project Architecture</span>
       <h3 id="modalTitle" style="font-size: 1.5rem; margin-bottom: 8px;">Project Title</h3>
       <p id="modalProblem" style="color: var(--text-secondary); margin-bottom: 12px; font-size: 0.9rem;"></p>
-
-      <!-- Visual Data Flow Diagram -->
       <div class="arch-flow-box" id="modalArchFlow"></div>
-
       <div class="modal-section">
         <h4>Implementation Details</h4>
         <p id="modalArch" style="color: #cbd5e1; font-size: 0.87rem;"></p>
@@ -980,7 +1093,7 @@
 
       <div class="modal-section">
         <h4>Step 1: Opportunity Type</h4>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;" id="wizTypeGroup">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
           <button class="filter-btn active" onclick="selectWizardOpt('type', 'AI / ML Internship', this)">AI / ML Internship</button>
           <button class="filter-btn" onclick="selectWizardOpt('type', 'Full-Stack SDE Role', this)">Full-Stack SDE Role</button>
           <button class="filter-btn" onclick="selectWizardOpt('type', 'Freelance Web / AI Build', this)">Freelance Build</button>
@@ -990,7 +1103,7 @@
 
       <div class="modal-section">
         <h4>Step 2: Primary Tech Focus</h4>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;" id="wizStackGroup">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
           <button class="filter-btn active" onclick="selectWizardOpt('stack', 'Gemini AI / Genkit / Python', this)">Gemini AI / Python</button>
           <button class="filter-btn" onclick="selectWizardOpt('stack', 'Full-Stack JS / Node / Vercel', this)">JS / Node.js / Web</button>
           <button class="filter-btn" onclick="selectWizardOpt('stack', 'Java DSA / Backend Systems', this)">Java / Backend</button>
@@ -1010,7 +1123,30 @@
     </div>
   </div>
 
-  <!-- 5. Article / Essay Reader Modal -->
+  <!-- 5. Badge & Certificate Preview Modal -->
+  <div class="modal-backdrop" id="badgeModal">
+    <div class="glass-card modal-box" style="max-width: 540px;">
+      <button class="modal-close" onclick="closeBadgeModal()">✕</button>
+      <span class="section-tag" id="badgeTag">Verified Credential</span>
+      <h3 id="badgeTitle" style="font-size: 1.4rem; margin-bottom: 8px;">Title</h3>
+      <p id="badgeDesc" style="color: #cbd5e1; font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px;"></p>
+      <a id="badgeVerifyLink" href="#" target="_blank" class="btn-primary" style="padding: 9px 18px; font-size: 0.85rem;">Verify Official Credential ↗</a>
+    </div>
+  </div>
+
+  <!-- 6. QR vCard Modal -->
+  <div class="modal-backdrop" id="vcardModal">
+    <div class="glass-card modal-box" style="max-width: 400px; text-align: center;">
+      <button class="modal-close" onclick="closeVCardModal()">✕</button>
+      <span class="section-tag">Instant Contact Share</span>
+      <h3 style="font-size: 1.35rem; margin-bottom: 12px;">Rudraksh Agrawal</h3>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=BEGIN%3AVCARD%0AVERSION%3A3.0%0AN%3AAgrawal%3BRudraksh%0AFN%3ARudraksh%20Agrawal%0AORG%3AGLA%20University%20Mathura%0ATITLE%3AAI%20%26%20Full-Stack%20Developer%0AEMAIL%3Arudrakshagrawal60%40gmail.com%0AURL%3Ahttps%3A%2F%2Frudraksh-portfolio-rho.vercel.app%0AEND%3AVCARD" alt="QR Code" style="border-radius:12px; padding:8px; background:#fff; margin-bottom:12px;" />
+      <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:14px;">Scan with any smartphone camera to add Rudraksh directly to your contacts.</p>
+      <button class="btn-primary" style="width:100%; justify-content:center;" onclick="downloadVCard()">Download .vcf Contact File</button>
+    </div>
+  </div>
+
+  <!-- 7. Article / Essay Reader Modal -->
   <div class="modal-backdrop" id="articleModal">
     <div class="glass-card modal-box" style="max-width: 640px;">
       <button class="modal-close" onclick="closeArticleModal()">✕</button>
@@ -1025,7 +1161,7 @@
     </div>
   </div>
 
-  <!-- 6. Interactive Developer Terminal Modal -->
+  <!-- 8. Interactive Developer Terminal Modal (with Easter Eggs) -->
   <div class="modal-backdrop" id="terminalModal">
     <div class="glass-card terminal-box">
       <div class="terminal-header">
@@ -1038,16 +1174,16 @@
         <button class="icon-btn" onclick="closeTerminalModal()" style="width:28px;height:28px;">✕</button>
       </div>
       <div class="terminal-body" id="terminalBody">
-        <div class="term-line">Welcome to RudrakshOS v4.0. Type <span style="color:var(--accent-2)">help</span> to see available commands.</div>
+        <div class="term-line">Welcome to RudrakshOS v5.0. Type <span style="color:var(--accent-2)">help</span> or try <span style="color:#34d399">matrix</span>, <span style="color:#f472b6">cyberpunk</span>, <span style="color:#fbbf24">sudo hire rudraksh</span>.</div>
       </div>
       <form class="terminal-input-row" onsubmit="handleTerminalCommand(event)">
         <span style="color: var(--accent-2); font-weight: bold;">$</span>
-        <input type="text" id="terminalInput" placeholder="Type help, whoami, projects, skills, simulations, resume..." autocomplete="off" />
+        <input type="text" id="terminalInput" placeholder="Type help, matrix, cyberpunk, sudo hire rudraksh, projects, resume..." autocomplete="off" />
       </form>
     </div>
   </div>
 
-  <!-- 7. Command Palette (Ctrl + K) -->
+  <!-- 9. Command Palette (Ctrl + K) -->
   <div class="modal-backdrop" id="cmdModal">
     <div class="glass-card cmd-box">
       <div class="cmd-input-wrap">
@@ -1055,14 +1191,14 @@
         <button class="icon-btn" onclick="closeCmdModal()" style="width: 30px; height: 30px;">✕</button>
       </div>
       <div class="cmd-list">
+        <div class="cmd-item" onclick="runCmd('#ai-sandbox')">Open AI Job-Fit Analyzer & ML Simulator</div>
         <div class="cmd-item" onclick="runCmd('#projects')">Explore All 9 Projects & Architectures</div>
         <div class="cmd-item" onclick="runCmd('#experience')">Forage Virtual Simulations & Writing</div>
         <div class="cmd-item" onclick="runCmd('#creative-lab')">Open 8D Spatial Audio & 3D Lab</div>
         <div class="cmd-item" onclick="runCmd('hire')">Open 3-Step Hire / Collaborate Wizard</div>
+        <div class="cmd-item" onclick="runCmd('vcard')">Scan Contact QR vCard</div>
         <div class="cmd-item" onclick="runCmd('terminal')">Launch Developer Terminal (&gt;_)</div>
-        <div class="cmd-item" onclick="runCmd('recruiter')">Open 15s Recruiter Pitch</div>
         <div class="cmd-item" onclick="runCmd('resume')">Download 1-Page Executive PDF</div>
-        <div class="cmd-item" onclick="runCmd('copyEmail')">Copy Email Address</div>
       </div>
     </div>
   </div>
@@ -1074,7 +1210,7 @@
         <div style="display: flex; align-items: center; gap: 10px;">
           <div class="ai-avatar">AI</div>
           <div>
-            <div style="font-weight: 600; font-size: 0.9rem;">Rudraksh's AI</div>
+            <div style="font-weight: 600; font-size: 0.9rem;">RudrakshAI</div>
             <div style="font-size: 0.72rem; color: var(--accent-2);">Gemini-Powered Portfolio Assistant</div>
           </div>
         </div>

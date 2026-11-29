@@ -1,4 +1,13 @@
-// 1. Scroll Progress Bar & Active Section Spy
+// Register PWA Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+
+// 1. Scroll Progress Bar, Active Section Spy & Recruiter XP Tracker
+const visitedSections = new Set(['home']);
+
 window.addEventListener('scroll', () => {
   const scrollTop = window.scrollY;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -8,14 +17,20 @@ window.addEventListener('scroll', () => {
 
   const sections = document.querySelectorAll('section[id]');
   sections.forEach(sec => {
-    const top = sec.offsetTop - 130;
+    const top = sec.offsetTop - 140;
     const height = sec.offsetHeight;
     const id = sec.getAttribute('id');
     const link = document.querySelector(`.nav-links a[href="#${id}"]`);
-    if (link) {
-      link.classList.toggle('active', scrollTop >= top && scrollTop < top + height);
-    }
+    const isCurrent = scrollTop >= top && scrollTop < top + height;
+    if (link) link.classList.toggle('active', isCurrent);
+    if (isCurrent) visitedSections.add(id);
   });
+
+  const xpPill = document.getElementById('xpPill');
+  if (xpPill && sections.length > 0) {
+    const pct = Math.min(100, Math.round((visitedSections.size / sections.length) * 100));
+    xpPill.innerText = pct === 100 ? 'XP: 100% ★' : `XP: ${pct}%`;
+  }
 });
 
 // 2. Subtle Web Audio UI Click Synthesizer
@@ -63,8 +78,8 @@ if (soundToggleBtn) {
 
   try {
     const [userRes, reposRes] = await Promise.all([
-      fetch('https://api.github.com/users/rudrakshagrawal60-netizen'),
-      fetch('https://api.github.com/users/rudrakshagrawal60-netizen/repos?sort=updated&per_page=4')
+      fetch('[https://api.github.com/users/rudrakshagrawal60-netizen](https://api.github.com/users/rudrakshagrawal60-netizen)'),
+      fetch('[https://api.github.com/users/rudrakshagrawal60-netizen/repos?sort=updated&per_page=4](https://api.github.com/users/rudrakshagrawal60-netizen/repos?sort=updated&per_page=4)')
     ]);
 
     if (userRes.ok) {
@@ -119,6 +134,7 @@ typeLoop();
 
 // 5. Automatic Multi-Color Background & Accent Cycling
 let particleColor = '99, 102, 241';
+let autoCyclePaused = false;
 const autoPalette = [
   { a1: '#6366f1', a2: '#06b6d4', a3: '#a855f7', rgb: '99, 102, 241' },
   { a1: '#06b6d4', a2: '#10b981', a3: '#3b82f6', rgb: '6, 182, 212' },
@@ -129,6 +145,7 @@ const autoPalette = [
 
 let paletteIndex = 0;
 setInterval(() => {
+  if (autoCyclePaused) return;
   paletteIndex = (paletteIndex + 1) % autoPalette.length;
   const c = autoPalette[paletteIndex];
   document.documentElement.style.setProperty('--accent-1', c.a1);
@@ -159,7 +176,104 @@ if (bgToggleBtn && bgVideo) {
   });
 }
 
-// 7. Project Filtering & Skill Highlighter
+// 7. AI Job-Description Fit Analyzer Sandbox
+function fillSampleJD() {
+  document.getElementById('jdInput').value =
+    'Seeking an AI/ML & Full-Stack Intern with hands-on experience in Python, Gemini API, JavaScript, Node.js, SQL, data pipelines, and cloud deployment on Vercel or Google Cloud.';
+  analyzeJobFit();
+}
+
+function analyzeJobFit() {
+  const text = (document.getElementById('jdInput').value || '').toLowerCase();
+  if (!text.trim()) return;
+
+  const skillMap = [
+    { key: 'python', label: 'Python' },
+    { key: 'java', label: 'Java (DSA)' },
+    { key: 'javascript', label: 'JavaScript' },
+    { key: 'node', label: 'Node.js & Express' },
+    { key: 'gemini', label: 'Gemini API' },
+    { key: 'ai', label: 'Agentic AI & Genkit' },
+    { key: 'ml', label: 'Scikit-Learn & ML' },
+    { key: 'data', label: '250K Data Pipelines' },
+    { key: 'sql', label: 'SQL / SQLite' },
+    { key: 'cloud', label: 'Google Cloud Run & Docker' },
+    { key: 'vercel', label: 'Vercel Deployment' },
+    { key: 'streamlit', label: 'Streamlit' }
+  ];
+
+  const matched = skillMap.filter(s => text.includes(s.key)).map(s => s.label);
+  const score = Math.min(98, 76 + matched.length * 4);
+
+  document.getElementById('jdResultBox').style.display = 'block';
+  document.getElementById('jdScoreBadge').innerText = `${score}% Match`;
+  document.getElementById('jdMatchedSkills').innerText =
+    matched.length > 0
+      ? `Matched Strengths: ${matched.join(' • ')}`
+      : 'Matched Core Strengths: Full-Stack Web Dev • Gemini AI • Python Data Science';
+  document.getElementById('jdCustomPitch').innerText =
+    `Rudraksh brings direct proof-of-work via live apps (OmniVoice AI, Flipent Store), a 250K-record SLA ML pipeline, and national Top-32 hackathon execution—ready to ship from Day 1.`;
+  playTick(640);
+}
+
+// 8. Interactive ML & IoT Live Telemetry Simulator
+function updateMLSimulator() {
+  const lat = Number(document.getElementById('latSlider')?.value || 120);
+  const temp = Number(document.getElementById('tempSlider')?.value || 4);
+
+  document.getElementById('latVal').innerText = `${lat} ms`;
+  document.getElementById('tempVal').innerText = `${temp.toFixed(1)} °C`;
+
+  const latRisk = Math.max(0, (lat - 80) / 420) * 55;
+  const tempRisk = Math.max(0, (temp - 4) / 16) * 45;
+  const totalRisk = Math.min(99, Math.round(latRisk + tempRisk));
+
+  const badge = document.getElementById('mlStatusBadge');
+  const riskLabel = document.getElementById('mlRiskScore');
+
+  if (totalRisk >= 65) {
+    badge.innerText = 'CRITICAL ALERT';
+    badge.style.color = '#f87171';
+    riskLabel.style.color = '#f87171';
+    riskLabel.innerText = `${totalRisk}% (High Breach / Spoilage Risk)`;
+  } else if (totalRisk >= 35) {
+    badge.innerText = 'ELEVATED';
+    badge.style.color = '#fbbf24';
+    riskLabel.style.color = '#fbbf24';
+    riskLabel.innerText = `${totalRisk}% (Moderate Warning)`;
+  } else {
+    badge.innerText = 'OPTIMAL';
+    badge.style.color = '#34d399';
+    riskLabel.style.color = '#34d399';
+    riskLabel.innerText = `${totalRisk}% (Low Risk)`;
+  }
+
+  drawMLWave(lat, temp, totalRisk);
+}
+
+function drawMLWave(lat, temp, risk) {
+  const c = document.getElementById('mlSimCanvas');
+  if (!c) return;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, c.width, c.height);
+
+  g.strokeStyle = risk >= 65 ? '#f87171' : risk >= 35 ? '#fbbf24' : '#06b6d4';
+  g.lineWidth = 2.4;
+  g.beginPath();
+
+  const freq = 0.03 + (lat / 500) * 0.08;
+  const amp = 14 + (temp / 20) * 34;
+
+  for (let x = 0; x <= c.width; x += 4) {
+    const y = c.height / 2 + Math.sin(x * freq) * amp * Math.cos(x * 0.01);
+    if (x === 0) g.moveTo(x, y);
+    else g.lineTo(x, y);
+  }
+  g.stroke();
+}
+updateMLSimulator();
+
+// 9. Project Filtering & Skill Highlighter
 const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
 const projectCards = document.querySelectorAll('.project-card');
 
@@ -206,7 +320,7 @@ function resetSkillHighlight() {
   document.getElementById('projectFilterStatus').innerText = 'Filter by domain or click "View System Architecture" to inspect visual data flows.';
 }
 
-// 8. Code Playground Snippets
+// 10. Code Playground Snippets
 const codeSnippets = {
   java: `public class BinarySearch {
     public static int search(int[] nums, int target) {
@@ -231,7 +345,7 @@ def predict_sla_breach(telemetry_df):
     model.fit(X, y)
     return model.predict_proba(X)[:, 1]`,
   gemini: `async function askOmniVoice(prompt, apiKey) {
-  const res = await fetch(\`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=\${apiKey}\`, {
+  const res = await fetch(\`[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=)\${apiKey}\`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
@@ -258,7 +372,7 @@ function copyCodeSnippet() {
   setTimeout(() => { label.innerText = 'Copy Code'; }, 1800);
 }
 
-// 9. All 9 Project Case Studies + Visual Architecture Flow Nodes
+// 11. All 9 Project Case Studies + Visual Architecture Flow Nodes
 const projectDetails = {
   omnivoice: {
     category: 'Generative AI • Voice Interface',
@@ -268,8 +382,8 @@ const projectDetails = {
     arch: 'Connected Google Gemini API with browser-native Web Speech Recognition and Speech Synthesis APIs inside a low-latency glass UI.',
     impact: 'Enables instant conversational voice queries and spoken AI responses directly in the browser.',
     tags: ['Gemini API', 'JavaScript', 'Web Speech API', 'Vercel'],
-    live: 'https://omnivoice-assistant.vercel.app',
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    live: '[https://omnivoice-assistant.vercel.app](https://omnivoice-assistant.vercel.app)',
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   flipent: {
     category: 'Full-Stack Web Engineering',
@@ -279,8 +393,8 @@ const projectDetails = {
     arch: 'Modular frontend product grid and state-managed shopping cart paired with Node.js and Express REST endpoints.',
     impact: 'Smooth multi-device shopping flow deployed on Vercel.',
     tags: ['JavaScript', 'Node.js', 'Express', 'Vercel'],
-    live: 'https://flipent-store.vercel.app',
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    live: '[https://flipent-store.vercel.app](https://flipent-store.vercel.app)',
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   cloudagent: {
     category: 'Agentic AI • Cloud Run Deployment',
@@ -290,7 +404,7 @@ const projectDetails = {
     arch: 'Built with Firebase Genkit (ADK) and Gemini models, packaged as a Docker container and deployed serverless on Google Cloud Run.',
     impact: 'Auto-scaling cloud agent architecture built during Google Cloud Gen AI Academy APAC Cohort 3.',
     tags: ['Firebase Genkit', 'Google Cloud Run', 'Docker', 'Gemini API'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   crime: {
     category: 'Machine Learning • Datathon 2026',
@@ -300,7 +414,7 @@ const projectDetails = {
     arch: 'Processed geospatial and temporal datasets with Pandas and Scikit-Learn clustering models to surface high-risk hotspots.',
     impact: 'Created for Datathon 2026 on Hack2skill to visualize predictive crime trends.',
     tags: ['Python', 'Scikit-Learn', 'Pandas', 'NumPy'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   agrishield: {
     category: 'IoT Telemetry & Predictive AI',
@@ -310,7 +424,7 @@ const projectDetails = {
     arch: 'Real-time Chart.js sensor telemetry combined with Gemini API anomaly reasoning for early spoilage alerts.',
     impact: 'Submitted under team CodeAlpha for CII Post-Harvest Hackathon.',
     tags: ['Gemini API', 'Chart.js', 'Python', 'IoT Telemetry'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   telemetry: {
     category: 'Data Engineering & Forecasting',
@@ -320,7 +434,7 @@ const projectDetails = {
     arch: 'Built an ETL and statistical/ML pipeline in Python (Pandas, Statsmodels) processing 250,000+ telemetry records.',
     impact: 'Accurately flags latency spikes and forecasts potential SLA breaches.',
     tags: ['Python', 'Statsmodels', 'Pandas', 'SQL'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   dscportal: {
     category: 'Academic Web Platform • Python',
@@ -330,7 +444,7 @@ const projectDetails = {
     arch: 'Architected a multi-portal web interface in Python Streamlit backed by SQLite and Pandas analytics.',
     impact: 'Centralized role-based dashboard for academic data and performance visualization.',
     tags: ['Python', 'Streamlit', 'SQLite', 'Pandas'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   aurasync: {
     category: 'AI Experience & Personal Finance',
@@ -340,7 +454,7 @@ const projectDetails = {
     arch: 'Built interactive browser apps combining Gemini API mood mapping (AuraSync) with Chart.js budget analytics.',
     impact: 'Clean, zero-friction daily utility web apps with responsive dark UI.',
     tags: ['JavaScript', 'HTML5', 'Chart.js', 'Gemini API'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   gamedev: {
     category: '3D Game Development Lab',
@@ -350,7 +464,7 @@ const projectDetails = {
     arch: 'Built racing physics and dynamic lighting in Unreal Engine 5.8 (Apex Horizon) and a 3D world prototype in Python Ursina (the_Wilds).',
     impact: 'Hands-on mastery of 3D environments, shaders, and interactive physics.',
     tags: ['Unreal Engine 5.8', 'Python Ursina', '3D Physics'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   }
 };
 
@@ -387,6 +501,72 @@ function openRecruiterModal() { document.getElementById('recruiterModal').classL
 function closeRecruiterModal() { document.getElementById('recruiterModal').classList.remove('open'); }
 function openArticleModal() { document.getElementById('articleModal').classList.add('open'); playTick(600); }
 function closeArticleModal() { document.getElementById('articleModal').classList.remove('open'); }
+function openVCardModal() { document.getElementById('vcardModal').classList.add('open'); playTick(600); }
+function closeVCardModal() { document.getElementById('vcardModal').classList.remove('open'); }
+
+// Badge Showcase Modal
+const badgeDetails = {
+  mslearn: {
+    tag: 'Microsoft Learn Verified',
+    title: '33 Badges & 8 Trophies Earned',
+    desc: 'Completed the Microsoft Administrator Career Path alongside Microsoft Fabric Analytics Engineering (DP-600) and Data Engineering (DP-700) modules.',
+    link: '[https://learn.microsoft.com](https://learn.microsoft.com)'
+  },
+  gcloud: {
+    tag: 'Google Cloud & Gemini',
+    title: 'Gen AI Academy & Gemini Student Certified',
+    desc: 'Earned Google for Education Gemini Certification for Students, Introduction to Google NotebookLM badge, and deployed Cloud Run agents in Gen AI Academy APAC Cohort 3.',
+    link: '[https://www.cloudskillsboost.google](https://www.cloudskillsboost.google)'
+  },
+  hackerrank: {
+    tag: 'HackerRank Skill Certifications',
+    title: 'Software Engineer Intern, Advanced SQL & Problem Solving',
+    desc: 'Verified proficiency in algorithmic problem solving, relational database joins/window functions, and software engineering fundamentals.',
+    link: '[https://www.hackerrank.com](https://www.hackerrank.com)'
+  },
+  cipher: {
+    tag: 'National Hackathon Honor',
+    title: 'Top 32 National Finalist — Operation Cipher 2026',
+    desc: 'Advanced to Round 2 (Top 32 teams nationally) in Operation Cipher 2026 – The Innovation Heist.',
+    link: '[https://www.linkedin.com/in/rudraksh-agrawal-463a483b0](https://www.linkedin.com/in/rudraksh-agrawal-463a483b0)'
+  }
+};
+
+function openBadgeModal(key) {
+  const b = badgeDetails[key];
+  if (!b) return;
+  document.getElementById('badgeTag').innerText = b.tag;
+  document.getElementById('badgeTitle').innerText = b.title;
+  document.getElementById('badgeDesc').innerText = b.desc;
+  document.getElementById('badgeVerifyLink').href = b.link;
+  document.getElementById('badgeModal').classList.add('open');
+  playTick(600);
+}
+function closeBadgeModal() { document.getElementById('badgeModal').classList.remove('open'); }
+
+// Download .vcf Contact File
+function downloadVCard() {
+  const vcard = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:Agrawal;Rudraksh;;;',
+    'FN:Rudraksh Agrawal',
+    'ORG:GLA University, Mathura',
+    'TITLE:AI, Data Science & Full-Stack Developer',
+    'EMAIL;TYPE=INTERNET:rudrakshagrawal60@gmail.com',
+    'URL:[https://rudraksh-portfolio-rho.vercel.app](https://rudraksh-portfolio-rho.vercel.app)',
+    'END:VCARD'
+  ].join('\n');
+
+  const blob = new Blob([vcard], { type: 'text/vcard' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Rudraksh_Agrawal.vcf';
+  a.click();
+  URL.revokeObjectURL(url);
+  playTick(680);
+}
 
 function setRecruiterPitch(role, btn) {
   btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -410,7 +590,7 @@ function printResume() {
   }, 150);
 }
 
-// 10. 3-Step Hire Me / Collaboration Wizard
+// 12. 3-Step Hire Me / Collaboration Wizard
 const wizardState = {
   type: 'AI / ML Internship',
   stack: 'Gemini AI / Genkit / Python'
@@ -422,7 +602,7 @@ function updateWizardPreview() {
   const gmailBtn = document.getElementById('wizGmailLink');
   if (preview) preview.innerText = text;
   if (gmailBtn) {
-    gmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=${encodeURIComponent(wizardState.type + ' Inquiry')}&body=${encodeURIComponent(text)}`;
+    gmailBtn.href = `[https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=$](https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=$){encodeURIComponent(wizardState.type + ' Inquiry')}&body=${encodeURIComponent(text)}`;
   }
 }
 
@@ -448,7 +628,7 @@ function applyWizardToForm() {
   document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
 }
 
-// 11. 8D Spatial Audio Synthesizer (Web Audio StereoPanner)
+// 13. 8D Spatial Audio Synthesizer
 let spatialPlaying = false;
 let spatialCtx = null;
 let spatialTimer = null;
@@ -481,7 +661,7 @@ function toggleSpatialAudio() {
   panner.connect(masterGain);
   masterGain.connect(spatialCtx.destination);
 
-  const freqs = [220, 277.18, 329.63, 415.30]; // Warm A-major7 ambient pad
+  const freqs = [220, 277.18, 329.63, 415.30];
   spatialNodes = freqs.map(f => {
     const osc = spatialCtx.createOscillator();
     osc.type = 'sine';
@@ -500,7 +680,38 @@ function toggleSpatialAudio() {
   }, 60);
 }
 
-// 12. Interactive Developer Terminal
+// 14. Matrix Easter Egg Controller
+let matrixInterval = null;
+function toggleMatrixRain(enable) {
+  const mCanvas = document.getElementById('matrix-canvas');
+  if (!mCanvas) return;
+  if (!enable) {
+    mCanvas.style.display = 'none';
+    clearInterval(matrixInterval);
+    return;
+  }
+  mCanvas.style.display = 'block';
+  mCanvas.width = window.innerWidth;
+  mCanvas.height = window.innerHeight;
+  const mCtx = mCanvas.getContext('2d');
+  const cols = Math.floor(mCanvas.width / 16);
+  const drops = Array(cols).fill(1);
+  clearInterval(matrixInterval);
+  matrixInterval = setInterval(() => {
+    mCtx.fillStyle = 'rgba(6, 8, 15, 0.08)';
+    mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
+    mCtx.fillStyle = '#10b981';
+    mCtx.font = '14px monospace';
+    drops.forEach((y, i) => {
+      const char = String.fromCharCode(0x30A0 + Math.random() * 96);
+      mCtx.fillText(char, i * 16, y * 16);
+      if (y * 16 > mCanvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    });
+  }, 45);
+}
+
+// 15. Interactive Developer Terminal + Easter Eggs
 const terminalModal = document.getElementById('terminalModal');
 const terminalBody = document.getElementById('terminalBody');
 const terminalInput = document.getElementById('terminalInput');
@@ -521,9 +732,9 @@ function handleTerminalCommand(e) {
   terminalInput.value = '';
 
   const responses = {
-    help: 'Available commands: whoami, projects, simulations, skills, hackathons, contact, resume, clear',
+    help: 'Commands: whoami, projects, simulations, skills, hackathons, contact, resume, matrix, cyberpunk, sudo hire rudraksh, clear',
     whoami: 'Rudraksh Agrawal — B.Tech CSE (AI & DS) @ GLA University | Google Student Ambassador (GID: 15711) | Class CR (Sec AJ)',
-    projects: '1. OmniVoice AI (omnivoice-assistant.vercel.app)\n2. Flipent Store (flipent-store.vercel.app)\n3. Cloud Run GenAI Agent\n4. AI Crime Analytics\n5. Agri-Shield IoT Cold-Chain\n6. 250K Telemetry SLA Predictor\n7. DSC Portal\n8. AuraSync & Budget App\n9. Apex Horizon (UE 5.8)',
+    projects: '1. OmniVoice AI\n2. Flipent Store\n3. Cloud Run GenAI Agent\n4. AI Crime Analytics\n5. Agri-Shield IoT\n6. 250K Telemetry SLA Predictor\n7. DSC Portal\n8. AuraSync & Budget App\n9. Apex Horizon (UE 5.8)',
     simulations: 'Forage Virtual Simulations: Tata iQ EDA & Delinquency Risk Profiling | Cyber Security Log Analysis | Python Financial Data Reconciliation',
     skills: 'Languages: Java, Python, JS, C, SQL | AI: Gemini API, Genkit, Scikit-Learn, Pandas | Web/Cloud: Node.js, Express, Streamlit, Docker, Cloud Run, Vercel',
     hackathons: 'Operation Cipher 2026 (Top 32 Nationally), Kaggle Gemma 4 Developer Agent, Datathon 2026, Adobe University Hackathon, SIH Coordinator.',
@@ -532,6 +743,35 @@ function handleTerminalCommand(e) {
   };
 
   if (cmd === 'clear') { terminalBody.innerHTML = ''; return; }
+  if (cmd === 'matrix') {
+    toggleMatrixRain(true);
+    appendTermLine('Matrix rain activated! Type "matrix off" to stop.', '#34d399');
+    return;
+  }
+  if (cmd === 'matrix off') {
+    toggleMatrixRain(false);
+    appendTermLine('Matrix rain stopped.');
+    return;
+  }
+  if (cmd === 'cyberpunk') {
+    autoCyclePaused = true;
+    document.documentElement.style.setProperty('--accent-1', '#ec4899');
+    document.documentElement.style.setProperty('--accent-2', '#06b6d4');
+    document.documentElement.style.setProperty('--accent-3', '#f59e0b');
+    particleColor = '236, 72, 153';
+    appendTermLine('Cyberpunk Neon Theme locked! Type "auto" to resume multi-color cycle.', '#f472b6');
+    return;
+  }
+  if (cmd === 'auto') {
+    autoCyclePaused = false;
+    appendTermLine('Automatic multi-color cycle resumed.');
+    return;
+  }
+  if (cmd === 'sudo hire rudraksh') {
+    appendTermLine('Access Granted! Launching Hire / Collaboration Wizard...', '#fbbf24');
+    setTimeout(() => { closeTerminalModal(); openHireWizardModal(); }, 500);
+    return;
+  }
   if (cmd === 'resume') {
     appendTermLine(responses.resume);
     setTimeout(() => { closeTerminalModal(); openResumeModal(); }, 400);
@@ -550,7 +790,7 @@ function appendTermLine(text, color = '#cbd5e1') {
   terminalBody.scrollTop = terminalBody.scrollHeight;
 }
 
-// 13. Command Palette (Ctrl + K)
+// 16. Command Palette (Ctrl + K)
 const cmdModal = document.getElementById('cmdModal');
 const cmdInput = document.getElementById('cmdInput');
 
@@ -572,6 +812,8 @@ document.addEventListener('keydown', (e) => {
     closeResumeModal();
     closeRecruiterModal();
     closeHireWizardModal();
+    closeBadgeModal();
+    closeVCardModal();
     closeArticleModal();
     closeTerminalModal();
   }
@@ -590,13 +832,13 @@ function runCmd(action) {
   closeCmdModal();
   if (action.startsWith('#')) document.querySelector(action)?.scrollIntoView({ behavior: 'smooth' });
   else if (action === 'hire') openHireWizardModal();
+  else if (action === 'vcard') openVCardModal();
   else if (action === 'terminal') openTerminalModal();
   else if (action === 'recruiter') openRecruiterModal();
   else if (action === 'resume') openResumeModal();
-  else if (action === 'copyEmail') copyEmail();
 }
 
-// 14. Guestbook Reactions
+// 17. Guestbook Reactions
 const defaultCounts = { rocket: 24, fire: 19, bulb: 15, code: 21 };
 const savedCounts = JSON.parse(localStorage.getItem('rudraksh_reactions') || 'null') || defaultCounts;
 Object.keys(savedCounts).forEach(k => {
@@ -612,7 +854,7 @@ function addReaction(type) {
   playTick(700);
 }
 
-// 15. Copy Email & Reliable Direct Contact Form
+// 18. Copy Email & Reliable Direct Contact Form
 function copyEmail() {
   navigator.clipboard.writeText('rudrakshagrawal60@gmail.com');
   const btn = document.getElementById('copyBtnText');
@@ -631,7 +873,7 @@ async function handleContactSubmit(e) {
   const email = document.getElementById('email').value.trim();
   const message = document.getElementById('message').value.trim();
 
-  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=${encodeURIComponent('Portfolio Inquiry from ' + name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message)}`;
+  const gmailUrl = `[https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=$](https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=$){encodeURIComponent('Portfolio Inquiry from ' + name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message)}`;
 
   btn.innerText = 'Sending...';
   btn.disabled = true;
@@ -640,7 +882,7 @@ async function handleContactSubmit(e) {
   status.innerHTML = 'Sending message...';
 
   try {
-    const res = await fetch('https://formsubmit.co/ajax/rudrakshagrawal60@gmail.com', {
+    const res = await fetch('[https://formsubmit.co/ajax/rudrakshagrawal60@gmail.com](https://formsubmit.co/ajax/rudrakshagrawal60@gmail.com)', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -675,7 +917,7 @@ async function handleContactSubmit(e) {
   }
 }
 
-// 16. Gemini Serverless AI Assistant + Smart Local Fallback
+// 19. Gemini Serverless AI Assistant + Smart Local Fallback
 function toggleAIChat() {
   document.getElementById('aiChatWindow').classList.toggle('open');
   playTick(560);
@@ -689,7 +931,7 @@ function askQuickQuestion(q) {
 function getLocalAIReply(text) {
   const q = text.toLowerCase();
   if (/^(hi|hello|hey|namaste|hii|yo)\b/.test(q)) {
-    return "Hello! 👋 I'm Rudraksh's portfolio AI. Ask me about his 9+ projects, Forage simulations, tech stack, hackathons, or how to hire him!";
+    return "Hello! 👋 I'm RudrakshAI. Ask me about his 9+ projects, Forage simulations, tech stack, hackathons, or how to hire him!";
   } else if (q.includes('how are you') || q.includes('kaise ho') || q.includes('kya haal')) {
     return "I'm doing great and running smoothly! 🚀 Ready to help you explore Rudraksh Agrawal's AI, Full-Stack, and Data Science work. What would you like to check out?";
   } else if (q.includes('forage') || q.includes('simulation') || q.includes('tata')) {
@@ -703,7 +945,7 @@ function getLocalAIReply(text) {
   } else if (q.includes('hackathon') || q.includes('award') || q.includes('kaggle')) {
     return "Highlights: Top 32 National Finalist in Operation Cipher 2026, Kaggle Gemma 4 Developer Agent competitor, Datathon 2026 builder, and SIH campus coordinator.";
   } else if (q.includes('intern') || q.includes('hire') || q.includes('job') || q.includes('contact')) {
-    return "Yes! Rudraksh is open to AI/ML, Data Science, and Full-Stack SDE internships. Click 'Hire / Collaborate' or email rudrakshagrawal60@gmail.com.";
+    return "Yes! Rudraksh is open to AI/ML, Data Science, and Full-Stack SDE internships. Try the AI Job-Fit Analyzer on this page or email rudrakshagrawal60@gmail.com.";
   }
   return `Rudraksh specializes in Full-Stack Web Dev, Gemini/Genkit AI Agents, and Python Data Pipelines at GLA University. Try asking about his "projects", "Forage simulations", "skills", or "contact"!`;
 }
@@ -747,7 +989,7 @@ function appendAIMsg(text, sender) {
   return div;
 }
 
-// 17. 3D Subtle Tilt Effect
+// 20. 3D Subtle Tilt Effect
 document.querySelectorAll('.tilt-card').forEach(card => {
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();
@@ -760,7 +1002,7 @@ document.querySelectorAll('.tilt-card').forEach(card => {
   });
 });
 
-// 18. Scroll Reveal & Particle Canvas
+// 21. Scroll Reveal & Particle Canvas
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) entry.target.classList.add('visible');

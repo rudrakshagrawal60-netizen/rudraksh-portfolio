@@ -1,6 +1,6 @@
 :root {
   --bg-primary: #06080f;
-  --glass-bg: rgba(15, 21, 36, 0.7);
+  --glass-bg: rgba(15, 21, 36, 0.72);
   --glass-border: rgba(255, 255, 255, 0.09);
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
@@ -33,6 +33,17 @@ body {
   background: var(--gradient-main);
   z-index: 2500;
   transition: width 0.1s ease-out;
+}
+
+#matrix-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  display: none;
+  opacity: 0.35;
 }
 
 #bg-video {
@@ -89,7 +100,7 @@ body {
   padding: 0 24px;
 }
 
-/* Navbar */
+/* Navbar & New Brand Logo (<RA/> RudrakshAI) */
 nav {
   position: fixed;
   top: 0;
@@ -108,23 +119,39 @@ nav {
   height: 70px;
 }
 
-.logo {
-  font-size: 1.45rem;
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-badge {
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--gradient-main);
+  color: #ffffff;
+  font-family: monospace;
+  font-weight: 800;
+  font-size: 0.86rem;
+  letter-spacing: -0.5px;
+  box-shadow: 0 0 14px rgba(99, 102, 241, 0.45);
+}
+
+.brand-name {
+  font-size: 1.32rem;
   font-weight: 800;
   letter-spacing: -0.5px;
   color: #ffffff;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
 }
 
-.logo span {
+.brand-accent {
   background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc, #34d399, #38bdf8);
   background-size: 250% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: logoShimmer 5s linear infinite;
+  animation: logoShimmer 4.5s linear infinite;
 }
 
 @keyframes logoShimmer {
@@ -134,14 +161,14 @@ nav {
 
 .nav-links {
   display: flex;
-  gap: 20px;
+  gap: 18px;
   list-style: none;
 }
 
 .nav-links a {
   color: var(--text-secondary);
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 500;
   transition: color 0.2s;
 }
@@ -154,6 +181,17 @@ nav {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.xp-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-family: monospace;
 }
 
 .icon-btn {
@@ -415,6 +453,7 @@ section {
   border: 1px solid var(--glass-border);
   color: var(--text-secondary);
   text-decoration: none;
+  cursor: pointer;
   transition: all 0.2s;
 }
 
@@ -678,6 +717,78 @@ section {
 .role-desc {
   font-size: 0.85rem;
   color: var(--text-secondary);
+}
+
+/* AI Sandbox & ML Simulator */
+.sandbox-textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  font-size: 0.86rem;
+  outline: none;
+  resize: vertical;
+}
+
+.sandbox-textarea:focus {
+  border-color: var(--accent-2);
+}
+
+.jd-result-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--accent-2);
+}
+
+.sim-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sim-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.sim-controls input[type="range"] {
+  accent-color: var(--accent-2);
+  cursor: pointer;
+}
+
+/* Badge Showcase Carousel */
+.badge-carousel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.badge-showcase-card {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.badge-emblem {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #fff;
+  font-size: 1rem;
+  flex-shrink: 0;
 }
 
 /* Skills */
@@ -1090,7 +1201,7 @@ section {
   border-color: var(--accent-2);
 }
 
-/* Contact */
+/* Contact & QR vCard */
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -1105,7 +1216,7 @@ section {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .contact-icon {
@@ -1118,6 +1229,26 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+}
+
+.vcard-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  margin-top: 8px;
+}
+
+.qr-img {
+  width: 96px;
+  height: 96px;
+  border-radius: 8px;
+  background: #fff;
+  padding: 4px;
   flex-shrink: 0;
 }
 
@@ -1546,7 +1677,7 @@ footer kbd {
   .hero-grid, .about-grid, .github-dsa-grid, .contact-grid {
     grid-template-columns: 1fr;
   }
-  .nav-links, .cmd-btn {
+  .nav-links, .cmd-btn, .xp-pill {
     display: none;
   }
   .nav-links.open {
