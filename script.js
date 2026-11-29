@@ -78,8 +78,8 @@ if (soundToggleBtn) {
 
   try {
     const [userRes, reposRes] = await Promise.all([
-      fetch('[https://api.github.com/users/rudrakshagrawal60-netizen](https://api.github.com/users/rudrakshagrawal60-netizen)'),
-      fetch('[https://api.github.com/users/rudrakshagrawal60-netizen/repos?sort=updated&per_page=4](https://api.github.com/users/rudrakshagrawal60-netizen/repos?sort=updated&per_page=4)')
+      fetch('https://api.github.com/users/rudrakshagrawal60-netizen'),
+      fetch('https://api.github.com/users/rudrakshagrawal60-netizen/repos?sort=updated&per_page=4')
     ]);
 
     if (userRes.ok) {
@@ -345,7 +345,7 @@ def predict_sla_breach(telemetry_df):
     model.fit(X, y)
     return model.predict_proba(X)[:, 1]`,
   gemini: `async function askOmniVoice(prompt, apiKey) {
-  const res = await fetch(\`[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=)\${apiKey}\`, {
+  const res = await fetch(\`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=\${apiKey}\`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
@@ -382,8 +382,8 @@ const projectDetails = {
     arch: 'Connected Google Gemini API with browser-native Web Speech Recognition and Speech Synthesis APIs inside a low-latency glass UI.',
     impact: 'Enables instant conversational voice queries and spoken AI responses directly in the browser.',
     tags: ['Gemini API', 'JavaScript', 'Web Speech API', 'Vercel'],
-    live: '[https://omnivoice-assistant.vercel.app](https://omnivoice-assistant.vercel.app)',
-    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
+    live: 'https://omnivoice-assistant.vercel.app',
+    github: 'https://github.com/rudrakshagrawal60-netizen'
   },
   flipent: {
     category: 'Full-Stack Web Engineering',
@@ -393,8 +393,8 @@ const projectDetails = {
     arch: 'Modular frontend product grid and state-managed shopping cart paired with Node.js and Express REST endpoints.',
     impact: 'Smooth multi-device shopping flow deployed on Vercel.',
     tags: ['JavaScript', 'Node.js', 'Express', 'Vercel'],
-    live: '[https://flipent-store.vercel.app](https://flipent-store.vercel.app)',
-    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
+    live: 'https://flipent-store.vercel.app',
+    github: 'https://github.com/rudrakshagrawal60-netizen'
   },
   cloudagent: {
     category: 'Agentic AI • Cloud Run Deployment',
@@ -404,7 +404,7 @@ const projectDetails = {
     arch: 'Built with Firebase Genkit (ADK) and Gemini models, packaged as a Docker container and deployed serverless on Google Cloud Run.',
     impact: 'Auto-scaling cloud agent architecture built during Google Cloud Gen AI Academy APAC Cohort 3.',
     tags: ['Firebase Genkit', 'Google Cloud Run', 'Docker', 'Gemini API'],
-    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
+    github: 'https://github.com/rudrakshagrawal60-netizen'
   },
   crime: {
     category: 'Machine Learning • Datathon 2026',
@@ -414,7 +414,7 @@ const projectDetails = {
     arch: 'Processed geospatial and temporal datasets with Pandas and Scikit-Learn clustering models to surface high-risk hotspots.',
     impact: 'Created for Datathon 2026 on Hack2skill to visualize predictive crime trends.',
     tags: ['Python', 'Scikit-Learn', 'Pandas', 'NumPy'],
-    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
+    github: 'https://github.com/rudrakshagrawal60-netizen'
   },
   agrishield: {
     category: 'IoT Telemetry & Predictive AI',
@@ -424,7 +424,7 @@ const projectDetails = {
     arch: 'Real-time Chart.js sensor telemetry combined with Gemini API anomaly reasoning for early spoilage alerts.',
     impact: 'Submitted under team CodeAlpha for CII Post-Harvest Hackathon.',
     tags: ['Gemini API', 'Chart.js', 'Python', 'IoT Telemetry'],
-    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
+    github: 'https://github.com/rudrakshagrawal60-netizen'
   },
   telemetry: {
     category: 'Data Engineering & Forecasting',
@@ -434,7 +434,7 @@ const projectDetails = {
     arch: 'Built an ETL and statistical/ML pipeline in Python (Pandas, Statsmodels) processing 250,000+ telemetry records.',
     impact: 'Accurately flags latency spikes and forecasts potential SLA breaches.',
     tags: ['Python', 'Statsmodels', 'Pandas', 'SQL'],
-    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
+    github: 'https://github.com/rudrakshagrawal60-netizen'
   },
   dscportal: {
     category: 'Academic Web Platform • Python',
@@ -444,7 +444,7 @@ const projectDetails = {
     arch: 'Architected a multi-portal web interface in Python Streamlit backed by SQLite and Pandas analytics.',
     impact: 'Centralized role-based dashboard for academic data and performance visualization.',
     tags: ['Python', 'Streamlit', 'SQLite', 'Pandas'],
-    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
+    github: 'https://github.com/rudrakshagrawal60-netizen'
   },
   aurasync: {
     category: 'AI Experience & Personal Finance',
@@ -454,7 +454,7 @@ const projectDetails = {
     arch: 'Built interactive browser apps combining Gemini API mood mapping (AuraSync) with Chart.js budget analytics.',
     impact: 'Clean, zero-friction daily utility web apps with responsive dark UI.',
     tags: ['JavaScript', 'HTML5', 'Chart.js', 'Gemini API'],
-    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
+    github: 'https://github.com/rudrakshagrawal60-netizen'
   },
   gamedev: {
     category: '3D Game Development Lab',
@@ -464,7 +464,7 @@ const projectDetails = {
     arch: 'Built racing physics and dynamic lighting in Unreal Engine 5.8 (Apex Horizon) and a 3D world prototype in Python Ursina (the_Wilds).',
     impact: 'Hands-on mastery of 3D environments, shaders, and interactive physics.',
     tags: ['Unreal Engine 5.8', 'Python Ursina', '3D Physics'],
-    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
+    github: 'https://github.com/rudrakshagrawal60-netizen'
   }
 };
 
@@ -510,25 +510,25 @@ const badgeDetails = {
     tag: 'Microsoft Learn Verified',
     title: '33 Badges & 8 Trophies Earned',
     desc: 'Completed the Microsoft Administrator Career Path alongside Microsoft Fabric Analytics Engineering (DP-600) and Data Engineering (DP-700) modules.',
-    link: '[https://learn.microsoft.com](https://learn.microsoft.com)'
+    link: 'https://learn.microsoft.com'
   },
   gcloud: {
     tag: 'Google Cloud & Gemini',
     title: 'Gen AI Academy & Gemini Student Certified',
     desc: 'Earned Google for Education Gemini Certification for Students, Introduction to Google NotebookLM badge, and deployed Cloud Run agents in Gen AI Academy APAC Cohort 3.',
-    link: '[https://www.cloudskillsboost.google](https://www.cloudskillsboost.google)'
+    link: 'https://www.cloudskillsboost.google'
   },
   hackerrank: {
     tag: 'HackerRank Skill Certifications',
     title: 'Software Engineer Intern, Advanced SQL & Problem Solving',
     desc: 'Verified proficiency in algorithmic problem solving, relational database joins/window functions, and software engineering fundamentals.',
-    link: '[https://www.hackerrank.com](https://www.hackerrank.com)'
+    link: 'https://www.hackerrank.com'
   },
   cipher: {
     tag: 'National Hackathon Honor',
     title: 'Top 32 National Finalist — Operation Cipher 2026',
     desc: 'Advanced to Round 2 (Top 32 teams nationally) in Operation Cipher 2026 – The Innovation Heist.',
-    link: '[https://www.linkedin.com/in/rudraksh-agrawal-463a483b0](https://www.linkedin.com/in/rudraksh-agrawal-463a483b0)'
+    link: 'https://www.linkedin.com/in/rudraksh-agrawal-463a483b0'
   }
 };
 
@@ -554,7 +554,7 @@ function downloadVCard() {
     'ORG:GLA University, Mathura',
     'TITLE:AI, Data Science & Full-Stack Developer',
     'EMAIL;TYPE=INTERNET:rudrakshagrawal60@gmail.com',
-    'URL:[https://rudraksh-portfolio-rho.vercel.app](https://rudraksh-portfolio-rho.vercel.app)',
+    'URL:https://rudraksh-portfolio-rho.vercel.app',
     'END:VCARD'
   ].join('\n');
 
@@ -602,7 +602,7 @@ function updateWizardPreview() {
   const gmailBtn = document.getElementById('wizGmailLink');
   if (preview) preview.innerText = text;
   if (gmailBtn) {
-    gmailBtn.href = `[https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=$](https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=$){encodeURIComponent(wizardState.type + ' Inquiry')}&body=${encodeURIComponent(text)}`;
+    gmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=${encodeURIComponent(wizardState.type + ' Inquiry')}&body=${encodeURIComponent(text)}`;
   }
 }
 
@@ -854,7 +854,7 @@ function addReaction(type) {
   playTick(700);
 }
 
-// 18. Copy Email & Reliable Direct Contact Form
+// 18. Copy Email & Contact Form with Visitor Auto-Reply Preview Receipt
 function copyEmail() {
   navigator.clipboard.writeText('rudrakshagrawal60@gmail.com');
   const btn = document.getElementById('copyBtnText');
@@ -873,16 +873,36 @@ async function handleContactSubmit(e) {
   const email = document.getElementById('email').value.trim();
   const message = document.getElementById('message').value.trim();
 
-  const gmailUrl = `[https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=$](https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=$){encodeURIComponent('Portfolio Inquiry from ' + name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message)}`;
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=${encodeURIComponent('Portfolio Inquiry from ' + name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message)}`;
 
   btn.innerText = 'Sending...';
   btn.disabled = true;
   status.style.display = 'block';
   status.style.color = '#38bdf8';
-  status.innerHTML = 'Sending message...';
+  status.innerHTML = 'Sending your query & generating preview receipt...';
+
+  const autoReplyPreview = [
+    `Hi ${name},`,
+    ``,
+    `Thank you for reaching out via RudrakshAI Portfolio! We have received your inquiry. Here is a preview copy of your submitted query:`,
+    ``,
+    `----------------------------------------`,
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Your Question / Message:`,
+    `"${message}"`,
+    `----------------------------------------`,
+    ``,
+    `Rudraksh Agrawal will review your message and get back to you shortly.`,
+    ``,
+    `Best regards,`,
+    `Rudraksh Agrawal`,
+    `B.Tech CSE (AI & DS) | GLA University, Mathura`,
+    `Portfolio: https://rudraksh-portfolio-rho.vercel.app`
+  ].join('\n');
 
   try {
-    const res = await fetch('[https://formsubmit.co/ajax/rudrakshagrawal60@gmail.com](https://formsubmit.co/ajax/rudrakshagrawal60@gmail.com)', {
+    const res = await fetch('https://formsubmit.co/ajax/rudrakshagrawal60@gmail.com', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -892,7 +912,9 @@ async function handleContactSubmit(e) {
         name: name,
         email: email,
         message: message,
-        _subject: `Portfolio Inquiry from ${name}`,
+        _replyto: email,
+        _subject: `New Portfolio Query from ${name}`,
+        _autoresponse: autoReplyPreview,
         _captcha: 'false',
         _template: 'table'
       })
@@ -902,15 +924,14 @@ async function handleContactSubmit(e) {
 
     if (res.ok && (data.success === 'true' || data.success === true)) {
       status.style.color = '#34d399';
-      status.innerHTML = `✓ Sent! If this is your first test, check <b>rudrakshagrawal60@gmail.com</b> (including Spam) and click <b>Activate Form</b> once. Or <a href="${gmailUrl}" target="_blank" style="color:#38bdf8;text-decoration:underline;">send directly via Gmail ↗</a>`;
+      status.innerHTML = `✓ Query sent! A preview confirmation copy has been sent to <b>${email}</b>.`;
       document.getElementById('contactForm').reset();
     } else {
-      throw new Error('Activation pending');
+      throw new Error('Submission failed');
     }
   } catch (err) {
     status.style.color = '#fbbf24';
-    status.innerHTML = `Direct server activation pending — <a href="${gmailUrl}" target="_blank" style="color:#38bdf8;font-weight:700;text-decoration:underline;">Click here to send immediately via Gmail ↗</a>`;
-    window.open(gmailUrl, '_blank');
+    status.innerHTML = `Could not send automatically — <a href="${gmailUrl}" target="_blank" style="color:#38bdf8;font-weight:700;text-decoration:underline;">Click here to send via Gmail ↗</a>`;
   } finally {
     btn.innerText = 'Send Direct Message';
     btn.disabled = false;
