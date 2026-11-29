@@ -544,21 +544,32 @@ function openBadgeModal(key) {
 }
 function closeBadgeModal() { document.getElementById('badgeModal').classList.remove('open'); }
 
-// Download .vcf Contact File
-function downloadVCard() {
-  const vcard = [
+// QR Code Builder + .vcf Contact File with Phone 9634350854
+function buildVCardData() {
+  return [
     'BEGIN:VCARD',
     'VERSION:3.0',
     'N:Agrawal;Rudraksh;;;',
     'FN:Rudraksh Agrawal',
     'ORG:GLA University, Mathura',
     'TITLE:AI, Data Science & Full-Stack Developer',
+    'TEL;TYPE=CELL:+919634350854',
     'EMAIL;TYPE=INTERNET:rudrakshagrawal60@gmail.com',
     'URL:https://rudraksh-portfolio-rho.vercel.app',
     'END:VCARD'
   ].join('\n');
+}
 
-  const blob = new Blob([vcard], { type: 'text/vcard' });
+(function syncVCardQRCodes() {
+  const encoded = encodeURIComponent(buildVCardData());
+  const boxImg = document.getElementById('vcardQrImg');
+  const modalImg = document.getElementById('modalVcardQrImg');
+  if (boxImg) boxImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encoded}`;
+  if (modalImg) modalImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encoded}`;
+})();
+
+function downloadVCard() {
+  const blob = new Blob([buildVCardData()], { type: 'text/vcard' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -733,12 +744,12 @@ function handleTerminalCommand(e) {
 
   const responses = {
     help: 'Commands: whoami, projects, simulations, skills, hackathons, contact, resume, matrix, cyberpunk, sudo hire rudraksh, clear',
-    whoami: 'Rudraksh Agrawal — B.Tech CSE (AI & DS) @ GLA University | Google Student Ambassador (GID: 15711) | Class CR (Sec AJ)',
+    whoami: 'Rudraksh Agrawal — B.Tech CSE (AI & DS) @ GLA University | Google Student Ambassador (GID: 15711)',
     projects: '1. OmniVoice AI\n2. Flipent Store\n3. Cloud Run GenAI Agent\n4. AI Crime Analytics\n5. Agri-Shield IoT\n6. 250K Telemetry SLA Predictor\n7. DSC Portal\n8. AuraSync & Budget App\n9. Apex Horizon (UE 5.8)',
     simulations: 'Forage Virtual Simulations: Tata iQ EDA & Delinquency Risk Profiling | Cyber Security Log Analysis | Python Financial Data Reconciliation',
     skills: 'Languages: Java, Python, JS, C, SQL | AI: Gemini API, Genkit, Scikit-Learn, Pandas | Web/Cloud: Node.js, Express, Streamlit, Docker, Cloud Run, Vercel',
     hackathons: 'Operation Cipher 2026 (Top 32 Nationally), Kaggle Gemma 4 Developer Agent, Datathon 2026, Adobe University Hackathon, SIH Coordinator.',
-    contact: 'Email: rudrakshagrawal60@gmail.com | Uni: rudraksh.agrawal_cs25@gla.ac.in',
+    contact: 'Phone: +91 9634350854 | Email: rudrakshagrawal60@gmail.com | Uni: rudraksh.agrawal_cs25@gla.ac.in',
     resume: 'Opening 1-Page Executive Resume...'
   };
 
@@ -854,7 +865,7 @@ function addReaction(type) {
   playTick(700);
 }
 
-// 18. Copy Email & Contact Form with Visitor Auto-Reply Preview Receipt
+// 18. Copy Email & Contact Form with Visitor Confirmation Email
 function copyEmail() {
   navigator.clipboard.writeText('rudrakshagrawal60@gmail.com');
   const btn = document.getElementById('copyBtnText');
@@ -879,55 +890,26 @@ async function handleContactSubmit(e) {
   btn.disabled = true;
   status.style.display = 'block';
   status.style.color = '#38bdf8';
-  status.innerHTML = 'Sending your query & generating preview receipt...';
-
-  const autoReplyPreview = [
-    `Hi ${name},`,
-    ``,
-    `Thank you for reaching out via RudrakshAI Portfolio! We have received your inquiry. Here is a preview copy of your submitted query:`,
-    ``,
-    `----------------------------------------`,
-    `Name: ${name}`,
-    `Email: ${email}`,
-    `Your Question / Message:`,
-    `"${message}"`,
-    `----------------------------------------`,
-    ``,
-    `Rudraksh Agrawal will review your message and get back to you shortly.`,
-    ``,
-    `Best regards,`,
-    `Rudraksh Agrawal`,
-    `B.Tech CSE (AI & DS) | GLA University, Mathura`,
-    `Portfolio: https://rudraksh-portfolio-rho.vercel.app`
-  ].join('\n');
+  status.innerHTML = 'Sending your query & confirmation mail...';
 
   try {
-    const res = await fetch('https://formsubmit.co/ajax/rudrakshagrawal60@gmail.com', {
+    const res = await fetch('/api/contact', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
       },
-      body: JSON.stringify({
-        name: name,
-        email: email,
-        message: message,
-        _replyto: email,
-        _subject: `New Portfolio Query from ${name}`,
-        _autoresponse: autoReplyPreview,
-        _captcha: 'false',
-        _template: 'table'
-      })
+      body: JSON.stringify({ name, email, message })
     });
 
     const data = await res.json();
 
-    if (res.ok && (data.success === 'true' || data.success === true)) {
+    if (res.ok && data.success) {
       status.style.color = '#34d399';
-      status.innerHTML = `✓ Query sent! A preview confirmation copy has been sent to <b>${email}</b>.`;
+      status.innerHTML = `✓ Aapka mail Rudraksh ko receive ho gaya hai! Confirmation mail <b>${email}</b> par bhej diya gaya hai.`;
       document.getElementById('contactForm').reset();
     } else {
-      throw new Error('Submission failed');
+      throw new Error(data.error || 'Delivery failed');
     }
   } catch (err) {
     status.style.color = '#fbbf24';
@@ -966,7 +948,7 @@ function getLocalAIReply(text) {
   } else if (q.includes('hackathon') || q.includes('award') || q.includes('kaggle')) {
     return "Highlights: Top 32 National Finalist in Operation Cipher 2026, Kaggle Gemma 4 Developer Agent competitor, Datathon 2026 builder, and SIH campus coordinator.";
   } else if (q.includes('intern') || q.includes('hire') || q.includes('job') || q.includes('contact')) {
-    return "Yes! Rudraksh is open to AI/ML, Data Science, and Full-Stack SDE internships. Try the AI Job-Fit Analyzer on this page or email rudrakshagrawal60@gmail.com.";
+    return "Yes! Rudraksh is open to AI/ML, Data Science, and Full-Stack SDE internships. Reach out at +91 9634350854, rudrakshagrawal60@gmail.com, or try the AI Job-Fit Analyzer on this page.";
   }
   return `Rudraksh specializes in Full-Stack Web Dev, Gemini/Genkit AI Agents, and Python Data Pipelines at GLA University. Try asking about his "projects", "Forage simulations", "skills", or "contact"!`;
 }
