@@ -10,24 +10,6 @@
   --gradient-main: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
 }
 
-body[data-theme="emerald"] {
-  --accent-1: #10b981;
-  --accent-2: #34d399;
-  --accent-3: #059669;
-}
-
-body[data-theme="amber"] {
-  --accent-1: #f59e0b;
-  --accent-2: #fbbf24;
-  --accent-3: #ea580c;
-}
-
-body[data-theme="crimson"] {
-  --accent-1: #f43f5e;
-  --accent-2: #fb7185;
-  --accent-3: #e11d48;
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -94,9 +76,10 @@ body {
   height: 500px;
   border-radius: 50%;
   filter: blur(135px);
-  opacity: 0.16;
+  opacity: 0.18;
   z-index: -1;
   pointer-events: none;
+  transition: background 1.8s ease;
 }
 
 .glow-1 { top: -100px; left: -100px; background: var(--accent-1); }
@@ -128,18 +111,27 @@ nav {
 }
 
 .logo {
-  font-size: 1.38rem;
+  font-size: 1.45rem;
   font-weight: 800;
   letter-spacing: -0.5px;
-  color: var(--text-primary);
+  color: #ffffff;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
 }
 
 .logo span {
-  background: var(--gradient-main);
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc, #34d399, #38bdf8);
+  background-size: 250% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: logoShimmer 5s linear infinite;
+}
+
+@keyframes logoShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 250% center; }
 }
 
 .nav-links {
@@ -164,30 +156,6 @@ nav {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.theme-switcher {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--glass-border);
-}
-
-.theme-dot {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  cursor: pointer;
-  transition: transform 0.2s;
-}
-
-.theme-dot.active, .theme-dot:hover {
-  transform: scale(1.25);
-  border-color: #fff;
 }
 
 .icon-btn {
@@ -498,6 +466,7 @@ section {
   font-size: 1.5rem;
   font-weight: 800;
   color: #fff;
+  flex-shrink: 0;
 }
 
 .mini-tag {
@@ -1480,7 +1449,7 @@ footer kbd {
   .hero-grid, .about-grid, .github-dsa-grid, .contact-grid {
     grid-template-columns: 1fr;
   }
-  .nav-links, .cmd-btn, .theme-switcher {
+  .nav-links, .cmd-btn {
     display: none;
   }
   .nav-links.open {

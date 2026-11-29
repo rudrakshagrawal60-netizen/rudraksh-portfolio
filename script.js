@@ -48,27 +48,7 @@ if (soundToggleBtn) {
   });
 }
 
-// 3. Smart Profile Photo Auto-Loader
-(function loadProfilePhoto() {
-  const img = document.getElementById('profilePhoto');
-  const fallback = document.getElementById('avatarFallback');
-  if (!img) return;
-
-  const candidates = ['assets/profile.jpg', 'assets/profile.jpeg', 'assets/profile.png', 'assets/profile.webp', 'profile.jpg'];
-  let idx = 0;
-
-  img.onerror = function () {
-    idx++;
-    if (idx < candidates.length) {
-      img.src = candidates[idx];
-    } else {
-      img.style.display = 'none';
-      if (fallback) fallback.style.display = 'flex';
-    }
-  };
-})();
-
-// 4. Live GitHub Stats & Contribution Heatmap Generator
+// 3. Live GitHub Stats & Contribution Heatmap Generator
 (async function initGitHubAndHeatmap() {
   const heatmap = document.getElementById('contribHeatmap');
   if (heatmap) {
@@ -82,7 +62,7 @@ if (soundToggleBtn) {
   }
 
   try {
-    const res = await fetch('https://api.github.com/users/rudrakshagrawal60-netizen');
+    const res = await fetch('[https://api.github.com/users/rudrakshagrawal60-netizen](https://api.github.com/users/rudrakshagrawal60-netizen)');
     if (res.ok) {
       const data = await res.json();
       if (data.public_repos) document.getElementById('ghRepos').innerText = data.public_repos;
@@ -91,7 +71,7 @@ if (soundToggleBtn) {
   } catch (e) {}
 })();
 
-// 5. Typing Role Animation
+// 4. Typing Role Animation
 const roles = [
   'Full-Stack & Agentic AI Developer',
   'Data Science & ML Engineer',
@@ -120,27 +100,27 @@ function typeLoop() {
 }
 typeLoop();
 
-// 6. Theme Accent Switcher
+// 5. Automatic Multi-Color Background & Accent Cycling
 let particleColor = '99, 102, 241';
-const themeColors = {
-  indigo: '99, 102, 241',
-  emerald: '16, 185, 129',
-  amber: '245, 158, 11',
-  crimson: '244, 63, 94'
-};
+const autoPalette = [
+  { a1: '#6366f1', a2: '#06b6d4', a3: '#a855f7', rgb: '99, 102, 241' },
+  { a1: '#06b6d4', a2: '#10b981', a3: '#3b82f6', rgb: '6, 182, 212' },
+  { a1: '#a855f7', a2: '#ec4899', a3: '#6366f1', rgb: '168, 85, 247' },
+  { a1: '#10b981', a2: '#34d399', a3: '#06b6d4', rgb: '16, 185, 129' },
+  { a1: '#f59e0b', a2: '#f43f5e', a3: '#a855f7', rgb: '245, 158, 11' }
+];
 
-document.querySelectorAll('.theme-dot').forEach(dot => {
-  dot.addEventListener('click', () => {
-    document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
-    dot.classList.add('active');
-    const theme = dot.dataset.theme;
-    document.body.setAttribute('data-theme', theme);
-    particleColor = themeColors[theme] || '99, 102, 241';
-    playTick(580);
-  });
-});
+let paletteIndex = 0;
+setInterval(() => {
+  paletteIndex = (paletteIndex + 1) % autoPalette.length;
+  const c = autoPalette[paletteIndex];
+  document.documentElement.style.setProperty('--accent-1', c.a1);
+  document.documentElement.style.setProperty('--accent-2', c.a2);
+  document.documentElement.style.setProperty('--accent-3', c.a3);
+  particleColor = c.rgb;
+}, 3500);
 
-// 7. Mobile Menu & Video Background Toggle
+// 6. Mobile Menu & Video Background Toggle
 const mobileToggle = document.getElementById('mobileToggle');
 const navLinks = document.getElementById('navLinks');
 if (mobileToggle && navLinks) {
@@ -162,7 +142,7 @@ if (bgToggleBtn && bgVideo) {
   });
 }
 
-// 8. Project Filtering & Skill Highlighter
+// 7. Project Filtering & Skill Highlighter
 const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
 const projectCards = document.querySelectorAll('.project-card');
 
@@ -209,7 +189,7 @@ function resetSkillHighlight() {
   document.getElementById('projectFilterStatus').innerText = 'Filter by domain or click "View System Architecture" to inspect technical details.';
 }
 
-// 9. Code Playground Snippets
+// 8. Code Playground Snippets
 const codeSnippets = {
   java: `public class BinarySearch {
     public static int search(int[] nums, int target) {
@@ -234,7 +214,7 @@ def predict_sla_breach(telemetry_df):
     model.fit(X, y)
     return model.predict_proba(X)[:, 1]`,
   gemini: `async function askOmniVoice(prompt, apiKey) {
-  const res = await fetch(\`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=\${apiKey}\`, {
+  const res = await fetch(\`[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=)\${apiKey}\`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
@@ -261,7 +241,7 @@ function copyCodeSnippet() {
   setTimeout(() => { label.innerText = 'Copy Code'; }, 1800);
 }
 
-// 10. All 9 Project Case Studies
+// 9. All 9 Project Case Studies
 const projectDetails = {
   omnivoice: {
     category: 'Generative AI • Voice Interface',
@@ -270,8 +250,8 @@ const projectDetails = {
     arch: 'Connected Google Gemini API with browser-native Web Speech Recognition and Speech Synthesis APIs inside a low-latency glass UI.',
     impact: 'Enables instant conversational voice queries and spoken AI responses directly in the browser.',
     tags: ['Gemini API', 'JavaScript', 'Web Speech API', 'Vercel'],
-    live: 'https://omnivoice-assistant.vercel.app',
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    live: '[https://omnivoice-assistant.vercel.app](https://omnivoice-assistant.vercel.app)',
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   flipent: {
     category: 'Full-Stack Web Engineering',
@@ -280,8 +260,8 @@ const projectDetails = {
     arch: 'Modular frontend product grid and state-managed shopping cart paired with Node.js and Express REST endpoints.',
     impact: 'Smooth multi-device shopping flow deployed on Vercel.',
     tags: ['JavaScript', 'Node.js', 'Express', 'Vercel'],
-    live: 'https://flipent-store.vercel.app',
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    live: '[https://flipent-store.vercel.app](https://flipent-store.vercel.app)',
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   cloudagent: {
     category: 'Agentic AI • Cloud Run Deployment',
@@ -290,7 +270,7 @@ const projectDetails = {
     arch: 'Built with Firebase Genkit (ADK) and Gemini models, packaged as a Docker container and deployed serverless on Google Cloud Run.',
     impact: 'Auto-scaling cloud agent architecture built during Google Cloud Gen AI Academy APAC Cohort 3.',
     tags: ['Firebase Genkit', 'Google Cloud Run', 'Docker', 'Gemini API'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   crime: {
     category: 'Machine Learning • Datathon 2026',
@@ -299,7 +279,7 @@ const projectDetails = {
     arch: 'Processed geospatial and temporal datasets with Pandas and Scikit-Learn clustering models to surface high-risk hotspots.',
     impact: 'Created for Datathon 2026 on Hack2skill to visualize predictive crime trends.',
     tags: ['Python', 'Scikit-Learn', 'Pandas', 'NumPy'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   agrishield: {
     category: 'IoT Telemetry & Predictive AI',
@@ -308,7 +288,7 @@ const projectDetails = {
     arch: 'Real-time Chart.js sensor telemetry combined with Gemini API anomaly reasoning for early spoilage alerts.',
     impact: 'Submitted under team CodeAlpha for CII Post-Harvest Hackathon.',
     tags: ['Gemini API', 'Chart.js', 'Python', 'IoT Telemetry'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   telemetry: {
     category: 'Data Engineering & Forecasting',
@@ -317,7 +297,7 @@ const projectDetails = {
     arch: 'Built an ETL and statistical/ML pipeline in Python (Pandas, Statsmodels) processing 250,000+ telemetry records.',
     impact: 'Accurately flags latency spikes and forecasts potential SLA breaches.',
     tags: ['Python', 'Statsmodels', 'Pandas', 'SQL'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   dscportal: {
     category: 'Academic Web Platform • Python',
@@ -326,7 +306,7 @@ const projectDetails = {
     arch: 'Architected a multi-portal web interface in Python Streamlit backed by SQLite and Pandas analytics.',
     impact: 'Centralized role-based dashboard for academic data and performance visualization.',
     tags: ['Python', 'Streamlit', 'SQLite', 'Pandas'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   aurasync: {
     category: 'AI Experience & Personal Finance',
@@ -335,7 +315,7 @@ const projectDetails = {
     arch: 'Built interactive browser apps combining Gemini API mood mapping (AuraSync) with Chart.js budget analytics.',
     impact: 'Clean, zero-friction daily utility web apps with responsive dark UI.',
     tags: ['JavaScript', 'HTML5', 'Chart.js', 'Gemini API'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   },
   gamedev: {
     category: '3D Game Development Lab',
@@ -344,7 +324,7 @@ const projectDetails = {
     arch: 'Built racing physics and dynamic lighting in Unreal Engine 5.8 (Apex Horizon) and a 3D world prototype in Python Ursina (the_Wilds).',
     impact: 'Hands-on mastery of 3D environments, shaders, and interactive physics.',
     tags: ['Unreal Engine 5.8', 'Python Ursina', '3D Physics'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: '[https://github.com/rudrakshagrawal60-netizen](https://github.com/rudrakshagrawal60-netizen)'
   }
 };
 
@@ -373,7 +353,6 @@ function closeResumeModal() { document.getElementById('resumeModal').classList.r
 function openRecruiterModal() { document.getElementById('recruiterModal').classList.add('open'); playTick(600); }
 function closeRecruiterModal() { document.getElementById('recruiterModal').classList.remove('open'); }
 
-// Role Fit Pitch Switcher in Recruiter Modal
 function setRecruiterPitch(role, btn) {
   btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
@@ -386,7 +365,7 @@ function setRecruiterPitch(role, btn) {
   playTick(550);
 }
 
-// Clean In-Page 1-Page A4 PDF Print (No Pop-up Blocker / No about:blank)
+// Clean In-Page 1-Page A4 PDF Print
 function printResume() {
   const modal = document.getElementById('resumeModal');
   if (modal && !modal.classList.contains('open')) {
@@ -397,7 +376,7 @@ function printResume() {
   }, 150);
 }
 
-// 11. Interactive Developer Terminal
+// 10. Interactive Developer Terminal
 const terminalModal = document.getElementById('terminalModal');
 const terminalBody = document.getElementById('terminalBody');
 const terminalInput = document.getElementById('terminalInput');
@@ -446,7 +425,7 @@ function appendTermLine(text, color = '#cbd5e1') {
   terminalBody.scrollTop = terminalBody.scrollHeight;
 }
 
-// 12. Command Palette (Ctrl + K)
+// 11. Command Palette (Ctrl + K)
 const cmdModal = document.getElementById('cmdModal');
 const cmdInput = document.getElementById('cmdInput');
 
@@ -489,7 +468,7 @@ function runCmd(action) {
   else if (action === 'copyEmail') copyEmail();
 }
 
-// 13. Guestbook Reactions
+// 12. Guestbook Reactions
 const defaultCounts = { rocket: 24, fire: 19, bulb: 15, code: 21 };
 const savedCounts = JSON.parse(localStorage.getItem('rudraksh_reactions') || 'null') || defaultCounts;
 Object.keys(savedCounts).forEach(k => {
@@ -505,7 +484,7 @@ function addReaction(type) {
   playTick(700);
 }
 
-// 14. Copy Email & Reliable Direct Contact Form (FormSubmit + Instant Gmail Compose Link)
+// 13. Copy Email & Reliable Direct Contact Form
 function copyEmail() {
   navigator.clipboard.writeText('rudrakshagrawal60@gmail.com');
   const btn = document.getElementById('copyBtnText');
@@ -524,7 +503,7 @@ async function handleContactSubmit(e) {
   const email = document.getElementById('email').value.trim();
   const message = document.getElementById('message').value.trim();
 
-  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=${encodeURIComponent('Portfolio Inquiry from ' + name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message)}`;
+  const gmailUrl = `[https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=$](https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=$){encodeURIComponent('Portfolio Inquiry from ' + name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message)}`;
 
   btn.innerText = 'Sending...';
   btn.disabled = true;
@@ -533,7 +512,7 @@ async function handleContactSubmit(e) {
   status.innerHTML = 'Sending message...';
 
   try {
-    const res = await fetch('https://formsubmit.co/ajax/rudrakshagrawal60@gmail.com', {
+    const res = await fetch('[https://formsubmit.co/ajax/rudrakshagrawal60@gmail.com](https://formsubmit.co/ajax/rudrakshagrawal60@gmail.com)', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -568,7 +547,7 @@ async function handleContactSubmit(e) {
   }
 }
 
-// 15. Floating AI Assistant
+// 14. Smart Context-Aware Floating AI Assistant
 function toggleAIChat() {
   document.getElementById('aiChatWindow').classList.toggle('open');
   playTick(560);
@@ -590,13 +569,41 @@ function sendAIMessage(e) {
 
   setTimeout(() => {
     const q = text.toLowerCase();
-    let reply = "Rudraksh is a B.Tech CSE (AI & DS) student at GLA University, Google Student Ambassador (GID: 15711), and Top-32 finalist in Operation Cipher 2026.";
-    if (q.includes('project')) reply = "He has built 9+ projects including OmniVoice AI Assistant, Flipent Store, Cloud Run GenAI Agent, AI Crime Analytics, Agri-Shield IoT Cold-Chain, 250K Telemetry Predictor, DSC Portal, and Apex Horizon (UE 5.8).";
-    else if (q.includes('skill') || q.includes('stack')) reply = "Skills: Java, Python, JavaScript, SQL, Gemini API, Firebase Genkit, Scikit-Learn, Pandas, Node.js, Express, Streamlit, Docker, Google Cloud Run, and Unreal Engine 5.8.";
-    else if (q.includes('intern') || q.includes('hire')) reply = "Yes! Rudraksh is open to SDE, Full-Stack, and AI/Data Science internships. You can message him directly via the Contact section or email rudrakshagrawal60@gmail.com.";
+    let reply = '';
+
+    if (/^(hi|hello|hey|namaste|hii|yo)\b/.test(q)) {
+      reply = "Hello! 👋 I'm Rudraksh's portfolio AI. Ask me about his 9+ projects, tech stack, hackathons, education, or how to hire him!";
+    } else if (q.includes('how are you') || q.includes('kaise ho') || q.includes('kya haal')) {
+      reply = "I'm doing great and running smoothly! 🚀 Ready to help you explore Rudraksh Agrawal's AI, Full-Stack, and Data Science work. What would you like to check out?";
+    } else if (q.includes('who are you') || q.includes('tum kaun') || q.includes('what are you')) {
+      reply = "I'm Rudraksh's interactive portfolio assistant — trained on his projects, skills, GLA University journey, and achievements.";
+    } else if (q.includes('project') || q.includes('work') || q.includes('built') || q.includes('app')) {
+      reply = "Rudraksh has built 9+ projects: OmniVoice AI Assistant, Flipent E-Commerce Store, Cloud Run GenAI Agent, AI Crime Analytics, Agri-Shield IoT Cold-Chain, 250K Telemetry SLA Predictor, DSC Academic Multi-Portal, AuraSync, and Apex Horizon (UE 5.8).";
+    } else if (q.includes('omnivoice') || q.includes('voice')) {
+      reply = "OmniVoice (omnivoice-assistant.vercel.app) is a real-time voice-enabled AI assistant built with Google Gemini API and browser Web Speech APIs.";
+    } else if (q.includes('flipent') || q.includes('ecommerce') || q.includes('store')) {
+      reply = "Flipent (flipent-store.vercel.app) is a full-stack e-commerce web app featuring instant search, dynamic cart management, and Node.js/Express backend.";
+    } else if (q.includes('skill') || q.includes('stack') || q.includes('tech') || q.includes('language')) {
+      reply = "Languages: Java (DSA), Python, JavaScript (ES6+), C, SQL. AI/Data: Gemini API, Firebase Genkit, NumPy, Pandas, Scikit-Learn, Statsmodels. Web/Cloud/3D: Node.js, Express, Streamlit, Docker, Google Cloud Run, Vercel, Unreal Engine 5.8.";
+    } else if (q.includes('education') || q.includes('college') || q.includes('gla') || q.includes('study') || q.includes('school')) {
+      reply = "Rudraksh is pursuing B.Tech CSE (AI & Data Science) at GLA University, Mathura (2025–2029). He completed Class 12 from SKD Modern Inter College and Class 10 from Kamla Inter College, Aligarh.";
+    } else if (q.includes('hackathon') || q.includes('achievement') || q.includes('award') || q.includes('kaggle')) {
+      reply = "Highlights: Top 32 National Finalist in Operation Cipher 2026, Kaggle Gemma 4 Developer Agent competitor, Datathon 2026 builder, and Smart India Hackathon (SIH) campus coordinator.";
+    } else if (q.includes('certif') || q.includes('badge') || q.includes('hackerrank') || q.includes('microsoft')) {
+      reply = "Certifications: 33+ Badges & 8 Trophies on Microsoft Learn (Fabric DP-600/700), HackerRank (SWE Intern, Advanced SQL, Problem Solving), Google Cloud Gen AI, and Saylor CS250.";
+    } else if (q.includes('role') || q.includes('ambassador') || q.includes('cr') || q.includes('leader')) {
+      reply = "Rudraksh serves as a Google Student Ambassador (GID: 15711), Campus Ambassador Intern at IMUN, and Class Representative (CR) for 2nd-Year Section AJ at GLA University.";
+    } else if (q.includes('intern') || q.includes('hire') || q.includes('job') || q.includes('contact') || q.includes('email')) {
+      reply = "Yes! Rudraksh is actively open to AI/ML, Data Science, and Full-Stack SDE internships. Reach him via the Contact form below or email rudrakshagrawal60@gmail.com.";
+    } else if (q.includes('thank')) {
+      reply = "You're welcome! Let me know if you want to check his 1-Page Executive Resume or any specific project.";
+    } else {
+      reply = `Great question about "${text}"! Rudraksh specializes in Full-Stack Web Dev, Gemini/Genkit AI Agents, and Python Data Pipelines at GLA University. Try asking about his "projects", "skills", "hackathons", or "contact".`;
+    }
+
     appendAIMsg(reply, 'bot');
     playTick(520);
-  }, 300);
+  }, 260);
 }
 
 function appendAIMsg(text, sender) {
@@ -608,7 +615,7 @@ function appendAIMsg(text, sender) {
   box.scrollTop = box.scrollHeight;
 }
 
-// 16. 3D Subtle Tilt Effect
+// 15. 3D Subtle Tilt Effect
 document.querySelectorAll('.tilt-card').forEach(card => {
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();
@@ -621,7 +628,7 @@ document.querySelectorAll('.tilt-card').forEach(card => {
   });
 });
 
-// 17. Scroll Reveal & Particle Canvas
+// 16. Scroll Reveal & Particle Canvas
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) entry.target.classList.add('visible');

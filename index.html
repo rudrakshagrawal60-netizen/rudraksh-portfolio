@@ -47,13 +47,6 @@
       </ul>
 
       <div class="nav-actions">
-        <div class="theme-switcher" title="Switch Accent Theme">
-          <button class="theme-dot active" data-theme="indigo" style="background:#6366f1" aria-label="Indigo"></button>
-          <button class="theme-dot" data-theme="emerald" style="background:#10b981" aria-label="Emerald"></button>
-          <button class="theme-dot" data-theme="amber" style="background:#f59e0b" aria-label="Amber"></button>
-          <button class="theme-dot" data-theme="crimson" style="background:#f43f5e" aria-label="Crimson"></button>
-        </div>
-
         <button class="icon-btn" onclick="openTerminalModal()" title="Developer Terminal (~)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
         </button>
@@ -122,8 +115,8 @@
       <div class="glass-card tilt-card hero-card reveal">
         <div class="profile-header">
           <div class="photo-wrap">
-            <img id="profilePhoto" src="assets/profile.jpg" alt="Rudraksh Agrawal" class="profile-img" />
-            <div class="avatar-circle" id="avatarFallback" style="display: none;">RA</div>
+            <img id="profilePhoto" src="assets/profile.jpg" alt="" class="profile-img" style="display:none;" onload="this.style.display='block'; document.getElementById('avatarFallback').style.display='none';" onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';" />
+            <div class="avatar-circle" id="avatarFallback" style="display:flex;">RA</div>
           </div>
           <div>
             <h3 style="font-size: 1.2rem;">Rudraksh Agrawal</h3>
@@ -887,7 +880,7 @@
         <button class="icon-btn" onclick="closeTerminalModal()" style="width:28px;height:28px;">✕</button>
       </div>
       <div class="terminal-body" id="terminalBody">
-        <div class="term-line">Welcome to RudrakshOS v3.3. Type <span style="color:var(--accent-2)">help</span> to see available commands.</div>
+        <div class="term-line">Welcome to RudrakshOS v3.5. Type <span style="color:var(--accent-2)">help</span> to see available commands.</div>
       </div>
       <form class="terminal-input-row" onsubmit="handleTerminalCommand(event)">
         <span style="color: var(--accent-2); font-weight: bold;">$</span>
@@ -929,7 +922,7 @@
         <button class="icon-btn" onclick="toggleAIChat()" style="width: 28px; height: 28px;">✕</button>
       </div>
       <div class="ai-messages" id="aiMessages">
-        <div class="ai-msg bot">Hi! Ask me anything about Rudraksh's 9 projects, tech stack, hackathons, or internship availability.</div>
+        <div class="ai-msg bot">Hi! 👋 Ask me anything about Rudraksh's 9 projects, tech stack, hackathons, or internship availability.</div>
       </div>
       <div class="ai-quick-chips">
         <button onclick="askQuickQuestion('Top projects?')">Projects</button>
