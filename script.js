@@ -386,263 +386,15 @@ function setRecruiterPitch(role, btn) {
   playTick(550);
 }
 
-// Print Clean 1-Page Executive A4 Portrait Resume
+// Clean In-Page 1-Page A4 PDF Print (No Pop-up Blocker / No about:blank)
 function printResume() {
-  const win = window.open('', '_blank');
-  win.document.write(`
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <title>Rudraksh_Agrawal_Resume</title>
-      <style>
-        @page {
-          size: A4 portrait;
-          margin: 0;
-        }
-        * {
-          box-sizing: border-box;
-          margin: 0;
-          padding: 0;
-          -webkit-print-color-adjust: exact !important;
-          print-color-adjust: exact !important;
-        }
-        body {
-          font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-          background: #f1f5f9;
-          color: #0f172a;
-          display: flex;
-          justify-content: center;
-        }
-        .page {
-          width: 210mm;
-          min-height: 297mm;
-          max-height: 297mm;
-          background: #ffffff;
-          overflow: hidden;
-          display: flex;
-          flex-direction: column;
-        }
-        .header {
-          background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #0e7490 100%);
-          color: #ffffff;
-          padding: 20px 28px;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-        }
-        .header h1 {
-          font-size: 23px;
-          font-weight: 800;
-          letter-spacing: 0.8px;
-          margin-bottom: 3px;
-        }
-        .header .subtitle {
-          font-size: 12px;
-          color: #67e8f9;
-          font-weight: 600;
-        }
-        .header .tagline {
-          font-size: 10.5px;
-          color: #cbd5e1;
-          margin-top: 3px;
-        }
-        .contact-box {
-          text-align: right;
-          font-size: 10.8px;
-          line-height: 1.5;
-          color: #e2e8f0;
-        }
-        .content {
-          padding: 16px 28px;
-          display: flex;
-          flex-direction: column;
-          gap: 11px;
-          flex: 1;
-        }
-        .section {
-          border-bottom: 1px solid #e2e8f0;
-          padding-bottom: 9px;
-        }
-        .section:last-child {
-          border-bottom: none;
-          padding-bottom: 0;
-        }
-        .sec-title {
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: 1.2px;
-          text-transform: uppercase;
-          color: #4338ca;
-          margin-bottom: 5px;
-          display: flex;
-          align-items: center;
-          gap: 6px;
-        }
-        .sec-title::after {
-          content: '';
-          flex: 1;
-          height: 1px;
-          background: #cbd5e1;
-        }
-        .row {
-          display: flex;
-          justify-content: space-between;
-          align-items: baseline;
-          margin-bottom: 2px;
-          font-size: 11.5px;
-        }
-        .desc {
-          font-size: 11px;
-          color: #334155;
-          margin-bottom: 4px;
-          line-height: 1.4;
-        }
-        .pills {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 5px;
-          margin-top: 3px;
-        }
-        .pill {
-          background: #eef2ff;
-          color: #3730a3;
-          border: 1px solid #c7d2fe;
-          padding: 2px 8px;
-          border-radius: 4px;
-          font-size: 10.2px;
-          font-weight: 600;
-        }
-        .two-col {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 10px;
-        }
-        .proj-card {
-          background: #f8fafc;
-          border-left: 3px solid #4f46e5;
-          padding: 6px 10px;
-          border-radius: 0 6px 6px 0;
-        }
-        .proj-card strong {
-          font-size: 11.2px;
-          color: #0f172a;
-          display: block;
-          margin-bottom: 2px;
-        }
-        .proj-card span {
-          font-size: 10.5px;
-          color: #475569;
-          line-height: 1.32;
-          display: block;
-        }
-        @media print {
-          body { background: #ffffff; }
-        }
-      </style>
-    </head>
-    <body>
-      <div class="page">
-        <div class="header">
-          <div>
-            <h1>RUDRAKSH AGRAWAL</h1>
-            <div class="subtitle">B.Tech CSE (Artificial Intelligence & Data Science) • GLA University</div>
-            <div class="tagline">Full-Stack Web Developer • Agentic AI & ML Engineer • Google Student Ambassador</div>
-          </div>
-          <div class="contact-box">
-            <div>rudrakshagrawal60@gmail.com</div>
-            <div>github.com/rudrakshagrawal60-netizen</div>
-            <div>linkedin.com/in/rudraksh-agrawal-463a483b0</div>
-            <div>rudraksh-portfolio-rho.vercel.app</div>
-          </div>
-        </div>
-
-        <div class="content">
-          <div class="section">
-            <div class="sec-title">Education</div>
-            <div class="row"><strong>GLA University, Mathura — B.Tech CSE (AI & Data Science)</strong><span>2025 – 2029</span></div>
-            <div class="desc">2nd Year (Sec AJ) • Coursework: Data Structures & Algorithms, Operating Systems, Computer Networks, DBMS, Discrete Mathematics.</div>
-            <div class="row"><strong>SKD Modern Inter College, Aligarh — Class XII (PCM)</strong><span>2025</span></div>
-            <div class="row"><strong>Kamla Inter College, Aligarh — Class X</strong><span>2023</span></div>
-          </div>
-
-          <div class="section">
-            <div class="sec-title">Leadership & Campus Roles</div>
-            <div class="row"><strong>Google Student Ambassador (GID: 15711) — Google</strong><span>2026 – Present</span></div>
-            <div class="desc">Leading campus AI awareness sessions, hands-on Gemini workshops, and student developer adoption campaigns.</div>
-            <div class="row"><strong>Campus Ambassador Intern — International Model United Nations (IMUN)</strong><span>2026</span></div>
-            <div class="desc">Spearheaded social media marketing outreach and student community engagement initiatives.</div>
-            <div class="row"><strong>Class Representative (Sec AJ) & Smart India Hackathon (SIH) Coordinator</strong><span>2026</span></div>
-            <div class="desc">Managing academic coordination for Section AJ and campus operations for Smart India Hackathon.</div>
-          </div>
-
-          <div class="section">
-            <div class="sec-title">Technical Skills</div>
-            <div class="pills">
-              <span class="pill">Java (DSA)</span>
-              <span class="pill">Python</span>
-              <span class="pill">JavaScript (ES6+)</span>
-              <span class="pill">C</span>
-              <span class="pill">SQL / SQLite</span>
-              <span class="pill">Gemini API</span>
-              <span class="pill">Firebase Genkit (ADK)</span>
-              <span class="pill">NumPy & Pandas</span>
-              <span class="pill">Scikit-Learn & Statsmodels</span>
-              <span class="pill">Node.js & Express</span>
-              <span class="pill">Streamlit</span>
-              <span class="pill">Docker & Google Cloud Run</span>
-              <span class="pill">Vercel & Render</span>
-              <span class="pill">Unreal Engine 5.8</span>
-            </div>
-          </div>
-
-          <div class="section">
-            <div class="sec-title">Featured Engineering & AI Projects</div>
-            <div class="two-col">
-              <div class="proj-card">
-                <strong>OmniVoice AI Assistant (Live)</strong>
-                <span>Real-time voice conversational AI built with Google Gemini API & Web Speech API (omnivoice-assistant.vercel.app).</span>
-              </div>
-              <div class="proj-card">
-                <strong>Flipent Full-Stack E-Commerce (Live)</strong>
-                <span>Responsive storefront with live search, dynamic cart & checkout built using JS, Node.js & Express (flipent-store.vercel.app).</span>
-              </div>
-              <div class="proj-card">
-                <strong>250K Telemetry & SLA Breach Predictor</strong>
-                <span>Python ML & Statsmodels pipeline analyzing 250,000+ telemetry logs to forecast latency spikes and SLA breaches.</span>
-              </div>
-              <div class="proj-card">
-                <strong>Cloud Run GenAI Agent (APAC Cohort 3)</strong>
-                <span>Serverless agentic AI service built with Firebase Genkit & Gemini, containerized with Docker on Google Cloud Run.</span>
-              </div>
-              <div class="proj-card">
-                <strong>AI Crime Analytics & Agri-Shield IoT</strong>
-                <span>Geospatial crime hotspot clustering (Datathon 2026) & cold-chain spoilage prediction using Chart.js + Gemini API.</span>
-              </div>
-              <div class="proj-card">
-                <strong>DSC Multi-Portal & Apex Horizon (3D)</strong>
-                <span>Role-based Streamlit academic platform (SQLite) & 3D racing/world prototypes in Unreal Engine 5.8 & Python Ursina.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="section">
-            <div class="sec-title">Honors, Hackathons & Certifications</div>
-            <div class="desc">
-              • <strong>National Top 32 Finalist:</strong> Operation Cipher 2026 – The Innovation Heist | Competitor in Kaggle Gemma 4 Developer Agent.<br>
-              • <strong>Certifications:</strong> HackerRank (Software Engineer Intern, Advanced SQL, Problem Solving), Microsoft Learn (33 Badges, 8 Trophies — Fabric DP-600/700), Google Cloud Gen AI Academy, Saylor CS250 Python for Data Science, VaultofCodes Ethical Hacking.
-            </div>
-          </div>
-        </div>
-      </div>
-      <script>
-        window.onload = function() {
-          setTimeout(function() { window.print(); }, 250);
-        };
-      <\/script>
-    </body>
-    </html>
-  `);
-  win.document.close();
+  const modal = document.getElementById('resumeModal');
+  if (modal && !modal.classList.contains('open')) {
+    modal.classList.add('open');
+  }
+  setTimeout(() => {
+    window.print();
+  }, 150);
 }
 
 // 11. Interactive Developer Terminal
@@ -753,7 +505,7 @@ function addReaction(type) {
   playTick(700);
 }
 
-// 14. Copy Email & Direct Contact Form
+// 14. Copy Email & Reliable Direct Contact Form (FormSubmit + Instant Gmail Compose Link)
 function copyEmail() {
   navigator.clipboard.writeText('rudrakshagrawal60@gmail.com');
   const btn = document.getElementById('copyBtnText');
@@ -768,30 +520,48 @@ async function handleContactSubmit(e) {
   e.preventDefault();
   const btn = document.getElementById('submitBtn');
   const status = document.getElementById('formStatus');
-  const name = document.getElementById('name').value;
-  const email = document.getElementById('email').value;
-  const message = document.getElementById('message').value;
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=${encodeURIComponent('Portfolio Inquiry from ' + name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message)}`;
 
   btn.innerText = 'Sending...';
   btn.disabled = true;
+  status.style.display = 'block';
+  status.style.color = '#38bdf8';
+  status.innerHTML = 'Sending message...';
 
   try {
     const res = await fetch('https://formsubmit.co/ajax/rudrakshagrawal60@gmail.com', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ name, email, message, _subject: `Portfolio Message from ${name}` })
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        message: message,
+        _subject: `Portfolio Inquiry from ${name}`,
+        _captcha: 'false',
+        _template: 'table'
+      })
     });
-    if (res.ok) {
-      status.style.display = 'block';
-      status.innerText = '✓ Message sent directly to Rudraksh! Thank you for reaching out.';
+
+    const data = await res.json();
+
+    if (res.ok && (data.success === 'true' || data.success === true)) {
+      status.style.color = '#34d399';
+      status.innerHTML = `✓ Sent! If this is your first test, check <b>rudrakshagrawal60@gmail.com</b> (including Spam) and click <b>Activate Form</b> once. Or <a href="${gmailUrl}" target="_blank" style="color:#38bdf8;text-decoration:underline;">send directly via Gmail ↗</a>`;
       document.getElementById('contactForm').reset();
     } else {
-      throw new Error('Fallback');
+      throw new Error('Activation pending');
     }
   } catch (err) {
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-    window.location.href = `mailto:rudrakshagrawal60@gmail.com?subject=${subject}&body=${body}`;
+    status.style.color = '#fbbf24';
+    status.innerHTML = `Direct server activation pending — <a href="${gmailUrl}" target="_blank" style="color:#38bdf8;font-weight:700;text-decoration:underline;">Click here to send immediately via Gmail ↗</a>`;
+    window.open(gmailUrl, '_blank');
   } finally {
     btn.innerText = 'Send Direct Message';
     btn.disabled = false;
