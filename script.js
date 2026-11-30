@@ -33,9 +33,22 @@ window.addEventListener('scroll', () => {
   }
 });
 
-// 2. Subtle Web Audio UI Click Synthesizer
+// 2. Popover & Subtle Web Audio UI Click Synthesizer
 let soundEnabled = false;
 let audioCtx = null;
+
+function toggleFxPopover(e) {
+  e.stopPropagation();
+  document.getElementById('fxPopover')?.classList.toggle('open');
+}
+
+document.addEventListener('click', (e) => {
+  const pop = document.getElementById('fxPopover');
+  const btn = document.getElementById('fxPopoverBtn');
+  if (pop && pop.classList.contains('open') && !pop.contains(e.target) && !btn?.contains(e.target)) {
+    pop.classList.remove('open');
+  }
+});
 
 function playTick(freq = 520) {
   if (!soundEnabled) return;
@@ -59,6 +72,7 @@ if (soundToggleBtn) {
   soundToggleBtn.addEventListener('click', () => {
     soundEnabled = !soundEnabled;
     soundToggleBtn.classList.toggle('active', soundEnabled);
+    soundToggleBtn.innerText = soundEnabled ? 'ON' : 'OFF';
     if (soundEnabled) playTick(660);
   });
 }
@@ -105,12 +119,12 @@ if (soundToggleBtn) {
 
 // 4. Typing Role Animation
 const roles = [
-  'Full-Stack & Agentic AI Developer',
-  'Data Science & ML Engineer',
-  'Google Student Ambassador (GID: 15711)',
-  'Unreal Engine 5.8 & 3D Creator'
+  'Full-Stack & AI Developer',
+  'Data Science & ML Builder',
+  'Google Student Ambassador',
+  'Unreal Engine 5.8 Creator'
 ];
-let roleIdx = 0, charIdx = 0, deleting = false;
+let roleIdx = 0, charIdx = roles[0].length, deleting = true;
 const typingEl = document.getElementById('typingRole');
 
 function typeLoop() {
@@ -120,17 +134,17 @@ function typeLoop() {
 
   if (!deleting && charIdx < current.length) {
     charIdx++;
-    setTimeout(typeLoop, 65);
+    setTimeout(typeLoop, 70);
   } else if (deleting && charIdx > 0) {
     charIdx--;
-    setTimeout(typeLoop, 35);
+    setTimeout(typeLoop, 38);
   } else {
     deleting = !deleting;
     if (!deleting) roleIdx = (roleIdx + 1) % roles.length;
-    setTimeout(typeLoop, deleting ? 1500 : 300);
+    setTimeout(typeLoop, deleting ? 1600 : 280);
   }
 }
-typeLoop();
+setTimeout(typeLoop, 1400);
 
 // 5. Automatic Multi-Color Background & Accent Cycling
 let particleColor = '99, 102, 241';
@@ -172,6 +186,7 @@ if (bgToggleBtn && bgVideo) {
     videoEnabled = !videoEnabled;
     bgVideo.classList.toggle('active', videoEnabled);
     bgToggleBtn.classList.toggle('active', videoEnabled);
+    bgToggleBtn.innerText = videoEnabled ? 'ON' : 'OFF';
     playTick(500);
   });
 }
@@ -372,7 +387,7 @@ function copyCodeSnippet() {
   setTimeout(() => { label.innerText = 'Copy Code'; }, 1800);
 }
 
-// 11. All 9 Project Case Studies + Visual Architecture Flow Nodes
+// 11. All 9 Project Case Studies + Visual Architecture Flow + Copy Architecture
 const projectDetails = {
   omnivoice: {
     category: 'Generative AI • Voice Interface',
@@ -383,7 +398,7 @@ const projectDetails = {
     impact: 'Enables instant conversational voice queries and spoken AI responses directly in the browser.',
     tags: ['Gemini API', 'JavaScript', 'Web Speech API', 'Vercel'],
     live: 'https://omnivoice-assistant.vercel.app',
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: 'https://github.com/rudrakshagrawal60-netizen?tab=repositories&q=omnivoice'
   },
   flipent: {
     category: 'Full-Stack Web Engineering',
@@ -394,7 +409,7 @@ const projectDetails = {
     impact: 'Smooth multi-device shopping flow deployed on Vercel.',
     tags: ['JavaScript', 'Node.js', 'Express', 'Vercel'],
     live: 'https://flipent-store.vercel.app',
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: 'https://github.com/rudrakshagrawal60-netizen?tab=repositories&q=flipent'
   },
   cloudagent: {
     category: 'Agentic AI • Cloud Run Deployment',
@@ -404,7 +419,7 @@ const projectDetails = {
     arch: 'Built with Firebase Genkit (ADK) and Gemini models, packaged as a Docker container and deployed serverless on Google Cloud Run.',
     impact: 'Auto-scaling cloud agent architecture built during Google Cloud Gen AI Academy APAC Cohort 3.',
     tags: ['Firebase Genkit', 'Google Cloud Run', 'Docker', 'Gemini API'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: 'https://github.com/rudrakshagrawal60-netizen?tab=repositories&q=agent'
   },
   crime: {
     category: 'Machine Learning • Datathon 2026',
@@ -414,7 +429,7 @@ const projectDetails = {
     arch: 'Processed geospatial and temporal datasets with Pandas and Scikit-Learn clustering models to surface high-risk hotspots.',
     impact: 'Created for Datathon 2026 on Hack2skill to visualize predictive crime trends.',
     tags: ['Python', 'Scikit-Learn', 'Pandas', 'NumPy'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: 'https://github.com/rudrakshagrawal60-netizen?tab=repositories&q=crime'
   },
   agrishield: {
     category: 'IoT Telemetry & Predictive AI',
@@ -424,7 +439,7 @@ const projectDetails = {
     arch: 'Real-time Chart.js sensor telemetry combined with Gemini API anomaly reasoning for early spoilage alerts.',
     impact: 'Submitted under team CodeAlpha for CII Post-Harvest Hackathon.',
     tags: ['Gemini API', 'Chart.js', 'Python', 'IoT Telemetry'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: 'https://github.com/rudrakshagrawal60-netizen?tab=repositories&q=agri'
   },
   telemetry: {
     category: 'Data Engineering & Forecasting',
@@ -434,7 +449,7 @@ const projectDetails = {
     arch: 'Built an ETL and statistical/ML pipeline in Python (Pandas, Statsmodels) processing 250,000+ telemetry records.',
     impact: 'Accurately flags latency spikes and forecasts potential SLA breaches.',
     tags: ['Python', 'Statsmodels', 'Pandas', 'SQL'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: 'https://github.com/rudrakshagrawal60-netizen?tab=repositories&q=telemetry'
   },
   dscportal: {
     category: 'Academic Web Platform • Python',
@@ -444,7 +459,7 @@ const projectDetails = {
     arch: 'Architected a multi-portal web interface in Python Streamlit backed by SQLite and Pandas analytics.',
     impact: 'Centralized role-based dashboard for academic data and performance visualization.',
     tags: ['Python', 'Streamlit', 'SQLite', 'Pandas'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: 'https://github.com/rudrakshagrawal60-netizen?tab=repositories&q=dsc'
   },
   aurasync: {
     category: 'AI Experience & Personal Finance',
@@ -454,7 +469,7 @@ const projectDetails = {
     arch: 'Built interactive browser apps combining Gemini API mood mapping (AuraSync) with Chart.js budget analytics.',
     impact: 'Clean, zero-friction daily utility web apps with responsive dark UI.',
     tags: ['JavaScript', 'HTML5', 'Chart.js', 'Gemini API'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: 'https://github.com/rudrakshagrawal60-netizen?tab=repositories&q=aura'
   },
   gamedev: {
     category: '3D Game Development Lab',
@@ -464,9 +479,21 @@ const projectDetails = {
     arch: 'Built racing physics and dynamic lighting in Unreal Engine 5.8 (Apex Horizon) and a 3D world prototype in Python Ursina (the_Wilds).',
     impact: 'Hands-on mastery of 3D environments, shaders, and interactive physics.',
     tags: ['Unreal Engine 5.8', 'Python Ursina', '3D Physics'],
-    github: 'https://github.com/rudrakshagrawal60-netizen'
+    github: 'https://github.com/rudrakshagrawal60-netizen?tab=repositories&q=wilds'
   }
 };
+
+let activeArchSummary = '';
+
+function copyArchSummary() {
+  if (!activeArchSummary) return;
+  navigator.clipboard.writeText(activeArchSummary);
+  const btn = document.getElementById('copyArchBtn');
+  if (btn) {
+    btn.innerText = 'Copied!';
+    setTimeout(() => { btn.innerText = 'Copy Architecture'; }, 1800);
+  }
+}
 
 function openProjectModal(key) {
   const data = projectDetails[key];
@@ -478,6 +505,8 @@ function openProjectModal(key) {
   document.getElementById('modalImpact').innerText = data.impact;
   document.getElementById('modalTags').innerHTML = data.tags.map(t => `<span>${t}</span>`).join('');
 
+  activeArchSummary = `${data.title} (${data.category})\nFlow: ${data.flow.join(' -> ')}\nArchitecture: ${data.arch}\nImpact: ${data.impact}`;
+
   const flowEl = document.getElementById('modalArchFlow');
   if (flowEl && data.flow) {
     flowEl.innerHTML = data.flow.map((step, i) =>
@@ -488,7 +517,8 @@ function openProjectModal(key) {
   const linksEl = document.getElementById('modalLinks');
   linksEl.innerHTML = '';
   if (data.live) linksEl.innerHTML += `<a href="${data.live}" target="_blank" class="btn-primary" style="padding:8px 16px;font-size:0.85rem;">Live Demo ↗</a>`;
-  if (data.github) linksEl.innerHTML += `<a href="${data.github}" target="_blank" class="btn-secondary" style="padding:8px 16px;font-size:0.85rem;">GitHub Code ↗</a>`;
+  if (data.github) linksEl.innerHTML += `<a href="${data.github}" target="_blank" class="btn-secondary" style="padding:8px 16px;font-size:0.85rem;">GitHub Repo ↗</a>`;
+  linksEl.innerHTML += `<button type="button" id="copyArchBtn" class="btn-secondary" style="padding:8px 16px;font-size:0.85rem;" onclick="copyArchSummary()">Copy Architecture</button>`;
 
   document.getElementById('projectModal').classList.add('open');
   playTick(600);
@@ -499,12 +529,41 @@ function openResumeModal() { document.getElementById('resumeModal').classList.ad
 function closeResumeModal() { document.getElementById('resumeModal').classList.remove('open'); }
 function openRecruiterModal() { document.getElementById('recruiterModal').classList.add('open'); playTick(600); }
 function closeRecruiterModal() { document.getElementById('recruiterModal').classList.remove('open'); }
-function openArticleModal() { document.getElementById('articleModal').classList.add('open'); playTick(600); }
 function closeArticleModal() { document.getElementById('articleModal').classList.remove('open'); }
 function openVCardModal() { document.getElementById('vcardModal').classList.add('open'); playTick(600); }
 function closeVCardModal() { document.getElementById('vcardModal').classList.remove('open'); }
 
-// Badge Showcase Modal
+const articleNotes = {
+  vbyld: {
+    tag: 'Viksit Bharat Young Leaders Dialogue 2027',
+    title: 'Demographic Dividend & Human Capital Development',
+    p1: "India stands at a historic demographic inflection point with the world's largest youth population. Converting this demographic bulge into a sustainable economic dividend requires shifting from rote degree attainment to applied AI literacy, industry-aligned technical apprenticeships, and grassroots digital infrastructure.",
+    p2: "By integrating cloud-native AI tools, vernacular digital learning platforms, and hands-on engineering labs across Tier-2 and Tier-3 institutions, India's youth can lead global innovation in FinTech, AgriTech, and enterprise software."
+  },
+  sla: {
+    tag: 'Data Engineering & ML Case Note',
+    title: '250K-Record Telemetry Analysis & SLA Breach Forecasting',
+    p1: 'Processed over 250,000 infrastructure telemetry logs using Python (Pandas, NumPy, Statsmodels, and Scikit-Learn) to isolate latency spikes, queue saturation, and error-rate drift prior to service-level agreement breaches.',
+    p2: 'Engineered rolling-window latency features and time-series diagnostics that flag anomalous degradation windows early, enabling proactive infrastructure scaling.'
+  }
+};
+
+function switchArticleTab(key) {
+  const note = articleNotes[key] || articleNotes.vbyld;
+  document.getElementById('noteTabVbyld')?.classList.toggle('active', key === 'vbyld');
+  document.getElementById('noteTabSla')?.classList.toggle('active', key === 'sla');
+  document.getElementById('articleTag').innerText = note.tag;
+  document.getElementById('articleTitle').innerText = note.title;
+  document.getElementById('articleBody1').innerText = note.p1;
+  document.getElementById('articleBody2').innerText = note.p2;
+}
+
+function openArticleModal(key = 'vbyld') {
+  switchArticleTab(key);
+  document.getElementById('articleModal').classList.add('open');
+  playTick(600);
+}
+
 const badgeDetails = {
   mslearn: {
     tag: 'Microsoft Learn Verified',
@@ -544,7 +603,6 @@ function openBadgeModal(key) {
 }
 function closeBadgeModal() { document.getElementById('badgeModal').classList.remove('open'); }
 
-// QR Code Builder + .vcf Contact File with Phone 9634350854
 function buildVCardData() {
   return [
     'BEGIN:VCARD',
@@ -639,11 +697,78 @@ function applyWizardToForm() {
   document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
 }
 
-// 13. 8D Spatial Audio Synthesizer
+// 13. Interactive 3D Wireframe Terrain & 8D Spatial Audio Lab
+(function init3DScene() {
+  const c3 = document.getElementById('scene3dCanvas');
+  if (!c3) return;
+  const g3 = c3.getContext('2d');
+  let rotY = 0.4;
+  let targetRotY = 0.4;
+
+  c3.addEventListener('mousemove', (e) => {
+    const r = c3.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    targetRotY = nx * 1.8;
+  });
+
+  function render3D() {
+    rotY += (targetRotY - rotY) * 0.08 + 0.004;
+    g3.clearRect(0, 0, c3.width, c3.height);
+
+    const rows = 9, cols = 14;
+    const spacingX = 24, spacingZ = 18;
+    const cx = c3.width / 2, cy = c3.height * 0.62;
+
+    const project = (x, y, z) => {
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const rx = x * cosY - z * sinY;
+      const rz = x * sinY + z * cosY + 260;
+      const scale = 240 / rz;
+      return { px: cx + rx * scale, py: cy + y * scale };
+    };
+
+    g3.strokeStyle = 'rgba(6, 182, 212, 0.55)';
+    g3.lineWidth = 1;
+
+    for (let r = 0; r < rows; r++) {
+      g3.beginPath();
+      for (let col = 0; col < cols; col++) {
+        const x = (col - cols / 2) * spacingX;
+        const z = (r - rows / 2) * spacingZ;
+        const y = -Math.sin(col * 0.5 + rotY * 2) * Math.cos(r * 0.5) * 18 - 6;
+        const pt = project(x, y, z);
+        if (col === 0) g3.moveTo(pt.px, pt.py);
+        else g3.lineTo(pt.px, pt.py);
+      }
+      g3.stroke();
+    }
+
+    requestAnimationFrame(render3D);
+  }
+  render3D();
+})();
+
 let spatialPlaying = false;
 let spatialCtx = null;
 let spatialTimer = null;
 let spatialNodes = [];
+let spatialPreset = 'ambient';
+
+const spatialPresets = {
+  ambient: { freqs: [220, 277.18, 329.63, 415.30], speed: 0.07 },
+  energetic: { freqs: [261.63, 329.63, 392.00, 523.25], speed: 0.16 },
+  bass: { freqs: [110, 146.83, 164.81, 220], speed: 0.11 }
+};
+
+function setSpatialPreset(name, btn) {
+  spatialPreset = name;
+  btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (spatialPlaying) {
+    toggleSpatialAudio();
+    toggleSpatialAudio();
+  }
+}
 
 function toggleSpatialAudio() {
   const btn = document.getElementById('spatialPlayBtn');
@@ -672,8 +797,8 @@ function toggleSpatialAudio() {
   panner.connect(masterGain);
   masterGain.connect(spatialCtx.destination);
 
-  const freqs = [220, 277.18, 329.63, 415.30];
-  spatialNodes = freqs.map(f => {
+  const cfg = spatialPresets[spatialPreset] || spatialPresets.ambient;
+  spatialNodes = cfg.freqs.map(f => {
     const osc = spatialCtx.createOscillator();
     osc.type = 'sine';
     osc.frequency.value = f;
@@ -684,7 +809,7 @@ function toggleSpatialAudio() {
 
   let angle = 0;
   spatialTimer = setInterval(() => {
-    angle += 0.08;
+    angle += cfg.speed;
     const panVal = Math.sin(angle);
     panner.pan.setValueAtTime(panVal, spatialCtx.currentTime);
     readout.innerText = `Pan: ${panVal < -0.15 ? 'Left' : panVal > 0.15 ? 'Right' : 'Center'} (${panVal.toFixed(2)})`;
@@ -884,13 +1009,17 @@ async function handleContactSubmit(e) {
   const email = document.getElementById('email').value.trim();
   const message = document.getElementById('message').value.trim();
 
-  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=rudrakshagrawal60@gmail.com&su=${encodeURIComponent('Portfolio Inquiry from ' + name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message)}`;
+  const subjectText = encodeURIComponent('Confirmation: Aapka mail Rudraksh Agrawal ko receive ho chuka hai');
+  const bodyText = encodeURIComponent(
+    `Hi ${name},\n\nHaan, aapka message Rudraksh Agrawal ko receive ho chuka hai.\n\n--- Query Preview ---\nName: ${name}\nEmail: ${email}\nMessage:\n${message}\n\nRegards,\nRudraksh Agrawal (+91 9634350854)`
+  );
+  const visitorMailto = `mailto:${encodeURIComponent(email)}?subject=${subjectText}&body=${bodyText}`;
 
   btn.innerText = 'Sending...';
   btn.disabled = true;
   status.style.display = 'block';
   status.style.color = '#38bdf8';
-  status.innerHTML = 'Sending your query & confirmation mail...';
+  status.innerHTML = 'Sending message to Rudraksh & preparing visitor confirmation...';
 
   try {
     const res = await fetch('/api/contact', {
@@ -905,22 +1034,39 @@ async function handleContactSubmit(e) {
     const data = await res.json();
 
     if (res.ok && data.success) {
-      status.style.color = '#34d399';
-      status.innerHTML = `✓ Aapka mail Rudraksh ko receive ho gaya hai! Confirmation mail <b>${email}</b> par bhej diya gaya hai.`;
+      if (data.visitorConfirmationDelivered) {
+        status.style.color = '#34d399';
+        status.innerHTML = `✓ Mail Rudraksh ko receive ho gaya hai aur confirmation mail <b>${email}</b> par bhej diya gaya hai!`;
+      } else {
+        status.style.color = '#34d399';
+        status.innerHTML = `✓ Mail Rudraksh ko bhej diya gaya hai! <a href="${visitorMailto}" style="color:#38bdf8;font-weight:700;text-decoration:underline;">Send Confirmation Mail to ${email} ↗</a>`;
+      }
       document.getElementById('contactForm').reset();
     } else {
       throw new Error(data.error || 'Delivery failed');
     }
   } catch (err) {
     status.style.color = '#fbbf24';
-    status.innerHTML = `Could not send automatically — <a href="${gmailUrl}" target="_blank" style="color:#38bdf8;font-weight:700;text-decoration:underline;">Click here to send via Gmail ↗</a>`;
+    status.innerHTML = `Server unavailable — <a href="${visitorMailto}" style="color:#38bdf8;font-weight:700;text-decoration:underline;">Open Confirmation Mail for ${email} ↗</a>`;
   } finally {
     btn.innerText = 'Send Direct Message';
     btn.disabled = false;
   }
 }
 
-// 19. Gemini Serverless AI Assistant + Smart Local Fallback
+// 19. Gemini Serverless AI Assistant + Recruiter Mode + Smart Fallback
+let recruiterMode = false;
+
+function toggleRecruiterMode() {
+  recruiterMode = !recruiterMode;
+  const btn = document.getElementById('recruiterModeBtn');
+  if (btn) {
+    btn.classList.toggle('active', recruiterMode);
+    btn.innerText = recruiterMode ? 'Recruiter: ON' : 'Recruiter: OFF';
+  }
+  playTick(620);
+}
+
 function toggleAIChat() {
   document.getElementById('aiChatWindow').classList.toggle('open');
   playTick(560);
@@ -933,24 +1079,26 @@ function askQuickQuestion(q) {
 
 function getLocalAIReply(text) {
   const q = text.toLowerCase();
+  const prefix = recruiterMode ? '[Recruiter Summary] ' : '';
+
   if (/^(hi|hello|hey|namaste|hii|yo)\b/.test(q)) {
-    return "Hello! 👋 I'm RudrakshAI. Ask me about his 9+ projects, Forage simulations, tech stack, hackathons, or how to hire him!";
+    return `${prefix}Hello! Ask me about Rudraksh's projects, Forage simulations, tech stack, or internship readiness.`;
   } else if (q.includes('how are you') || q.includes('kaise ho') || q.includes('kya haal')) {
-    return "I'm doing great and running smoothly! 🚀 Ready to help you explore Rudraksh Agrawal's AI, Full-Stack, and Data Science work. What would you like to check out?";
+    return `${prefix}Running smoothly! Ready to help evaluate Rudraksh Agrawal's AI, Full-Stack, and Data Science portfolio.`;
   } else if (q.includes('forage') || q.includes('simulation') || q.includes('tata')) {
-    return "Rudraksh completed 3 industry simulations on Forage: Tata iQ (EDA & Delinquency Risk Profiling), Cyber Security Log Analysis, and Python Financial Data Reconciliation.";
+    return `${prefix}Completed 3 Forage simulations: Tata iQ (EDA & Delinquency Risk Profiling), Cyber Security Log Analysis, and Python Financial Data Reconciliation.`;
   } else if (q.includes('project') || q.includes('work') || q.includes('built') || q.includes('app')) {
-    return "Rudraksh built 9+ projects: OmniVoice AI Assistant, Flipent Store, Cloud Run GenAI Agent, AI Crime Analytics, Agri-Shield IoT Cold-Chain, 250K Telemetry SLA Predictor, DSC Multi-Portal, AuraSync, and Apex Horizon (UE 5.8).";
+    return `${prefix}9+ builds including OmniVoice AI Assistant, Flipent Store, Cloud Run GenAI Agent, AI Crime Analytics, Agri-Shield IoT, 250K Telemetry SLA Predictor, DSC Multi-Portal, AuraSync, and Apex Horizon (UE 5.8).`;
   } else if (q.includes('skill') || q.includes('stack') || q.includes('tech')) {
-    return "Languages: Java (DSA), Python, JS, C, SQL. AI/Data: Gemini API, Firebase Genkit, Pandas, Scikit-Learn, Statsmodels. Web/Cloud/3D: Node.js, Express, Streamlit, Docker, Cloud Run, Vercel, Unreal Engine 5.8.";
+    return `${prefix}Core stack: Java (DSA), Python, JS, C, SQL; Gemini API & Genkit; Pandas, Scikit-Learn, Statsmodels; Node.js, Express, Streamlit, Docker, Cloud Run, Vercel, Unreal Engine 5.8.`;
   } else if (q.includes('education') || q.includes('college') || q.includes('gla')) {
-    return "Rudraksh is pursuing B.Tech CSE (AI & Data Science) at GLA University, Mathura (2025–2029), after Class 12 at SKD Modern Inter College and Class 10 at Kamla Inter College, Aligarh.";
+    return `${prefix}B.Tech CSE (AI & Data Science) at GLA University, Mathura (2025–2029); Class 12 at SKD Modern Inter College & Class 10 at Kamla Inter College, Aligarh.`;
   } else if (q.includes('hackathon') || q.includes('award') || q.includes('kaggle')) {
-    return "Highlights: Top 32 National Finalist in Operation Cipher 2026, Kaggle Gemma 4 Developer Agent competitor, Datathon 2026 builder, and SIH campus coordinator.";
+    return `${prefix}Top 32 National Finalist in Operation Cipher 2026, Kaggle Gemma 4 Developer Agent competitor, Datathon 2026 builder, and SIH coordinator.`;
   } else if (q.includes('intern') || q.includes('hire') || q.includes('job') || q.includes('contact')) {
-    return "Yes! Rudraksh is open to AI/ML, Data Science, and Full-Stack SDE internships. Reach out at +91 9634350854, rudrakshagrawal60@gmail.com, or try the AI Job-Fit Analyzer on this page.";
+    return `${prefix}Available for AI/ML, Data Science, and Full-Stack SDE internships. Contact: +91 9634350854 | rudrakshagrawal60@gmail.com.`;
   }
-  return `Rudraksh specializes in Full-Stack Web Dev, Gemini/Genkit AI Agents, and Python Data Pipelines at GLA University. Try asking about his "projects", "Forage simulations", "skills", or "contact"!`;
+  return `${prefix}B.Tech CSE (AI & DS) builder at GLA University focusing on Full-Stack Web, Gemini/Genkit AI Agents, and Data Pipelines.`;
 }
 
 async function sendAIMessage(e) {
@@ -968,7 +1116,7 @@ async function sendAIMessage(e) {
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: text })
+      body: JSON.stringify({ message: recruiterMode ? `[Recruiter Mode] ${text}` : text })
     });
     const data = await res.json();
     if (res.ok && data.reply) {
@@ -1005,14 +1153,26 @@ document.querySelectorAll('.tilt-card').forEach(card => {
   });
 });
 
-// 21. Scroll Reveal & Particle Canvas
+// 21. Scroll Reveal (Guaranteed Visible on Scroll) & Particle Canvas
+const revealItems = document.querySelectorAll('.reveal');
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) entry.target.classList.add('visible');
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.01 });
 
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+revealItems.forEach(el => revealObserver.observe(el));
+
+function sweepVisibleReveals() {
+  revealItems.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 120) {
+      el.classList.add('visible');
+    }
+  });
+}
+window.addEventListener('scroll', sweepVisibleReveals, { passive: true });
+setTimeout(sweepVisibleReveals, 250);
 
 const canvas = document.getElementById('particle-canvas');
 const ctx = canvas.getContext('2d');
