@@ -792,7 +792,7 @@ function printResume() {
   }
   setTimeout(() => {
     window.print();
-  }, 150);
+  }, 200);
 }
 
 // 13. 3-Step Hire Me / Collaboration Wizard
@@ -1517,4 +1517,31 @@ async function runSelectionSort() {
   }
   renderAlgoBars([], 0);
   algoSorting = false;
+}
+
+// 26. Footer IST Live Clock & Quick Phone Copy
+function updateFooterClock() {
+  const el = document.getElementById('footerIstClock');
+  if (!el) return;
+  try {
+    const timeStr = new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    }).format(new Date());
+    el.innerText = `IST: ${timeStr}`;
+  } catch (e) {}
+}
+updateFooterClock();
+setInterval(updateFooterClock, 30000);
+
+function copyPhoneNumber() {
+  navigator.clipboard.writeText('+919634350854');
+  const label = document.getElementById('copyPhoneText');
+  if (label) {
+    label.innerText = 'Copied ✓';
+    setTimeout(() => { label.innerText = 'Copy Phone'; }, 1800);
+  }
+  playTick(660);
 }

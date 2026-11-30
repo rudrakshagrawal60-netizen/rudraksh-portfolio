@@ -997,24 +997,29 @@
     </div>
   </section>
 
-  <!-- Proper Multi-Column Footer -->
+  <!-- 4-Column Footer -->
   <footer>
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-grid footer-grid-4">
         <div>
           <div class="brand-logo" style="margin-bottom:10px;">
             <span class="brand-badge">&lt;RA/&gt;</span>
             <span class="brand-name">Rudraksh<span class="brand-accent">AI</span></span>
           </div>
-          <p style="font-size:0.86rem;max-width:340px;">
-            B.Tech CSE (AI &amp; Data Science) student at GLA University, Mathura • Google Student Ambassador (GID: 15711).
+          <p style="font-size:0.85rem;max-width:320px;line-height:1.55;">
+            B.Tech CSE (AI &amp; Data Science) student at GLA University, Mathura • Google Student Ambassador (GID: 15711) • IMUN Campus Ambassador Intern.
           </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <span class="mini-tag">Aligarh • Mathura</span>
+            <span class="mini-tag" id="footerIstClock">IST: --:--</span>
+          </div>
         </div>
 
         <div>
           <strong style="color:#fff;font-size:0.9rem;">Explore</strong>
           <ul class="footer-links">
             <li><a href="#about">About &amp; GitHub</a></li>
+            <li><a href="#skills">Skills &amp; Radar</a></li>
             <li><a href="#projects">Projects (9)</a></li>
             <li><a href="#ai-sandbox">AI Job-Fit &amp; ML Lab</a></li>
             <li><a href="#creative-lab">3D &amp; 8D Audio Lab</a></li>
@@ -1027,8 +1032,25 @@
             <li><a href="https://github.com/rudrakshagrawal60-netizen" target="_blank">GitHub ↗</a></li>
             <li><a href="https://www.linkedin.com/in/rudraksh-agrawal-463a483b0" target="_blank">LinkedIn ↗</a></li>
             <li><a href="mailto:rudrakshagrawal60@gmail.com">rudrakshagrawal60@gmail.com</a></li>
-            <li><a href="#contact">Send Message / vCard</a></li>
+            <li><a href="tel:+919634350854">+91 9634350854</a></li>
           </ul>
+        </div>
+
+        <div class="footer-card-mini">
+          <div style="display:flex;align-items:center;gap:7px;font-size:0.78rem;font-weight:700;color:#34d399;margin-bottom:6px;">
+            <span class="pulse-dot-sm"></span>
+            <span>OPEN FOR INTERNSHIPS &amp; BUILDS</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-secondary);line-height:1.45;">
+            AI/ML, Data Science, Full-Stack SDE &amp; hackathon collaborations.
+          </p>
+          <div class="footer-action-row">
+            <button type="button" class="footer-mini-btn" onclick="copyPhoneNumber()">
+              <span id="copyPhoneText">Copy Phone</span>
+            </button>
+            <button type="button" class="footer-mini-btn" onclick="openResumeModal()">CV / PDF</button>
+            <button type="button" class="footer-mini-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top ↑</button>
+          </div>
         </div>
       </div>
 
@@ -1250,7 +1272,7 @@
         <button class="icon-btn" onclick="closeTerminalModal()" style="width:28px;height:28px;">✕</button>
       </div>
       <div class="terminal-body" id="terminalBody">
-        <div class="term-line">Welcome to RudrakshOS v5.8. Type <span style="color:var(--accent-2)">help</span> or try <span style="color:#34d399">matrix</span>, <span style="color:#f472b6">cyberpunk</span>, <span style="color:#fbbf24">sudo hire rudraksh</span>.</div>
+        <div class="term-line">Welcome to RudrakshOS v5.9. Type <span style="color:var(--accent-2)">help</span> or try <span style="color:#34d399">matrix</span>, <span style="color:#f472b6">cyberpunk</span>, <span style="color:#fbbf24">sudo hire rudraksh</span>.</div>
       </div>
       <form class="terminal-input-row" onsubmit="handleTerminalCommand(event)">
         <span style="color: var(--accent-2); font-weight: bold;">$</span>
