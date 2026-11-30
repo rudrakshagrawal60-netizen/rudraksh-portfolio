@@ -191,7 +191,72 @@ if (bgToggleBtn && bgVideo) {
   });
 }
 
-// 7. AI Job-Description Fit Analyzer Sandbox
+// 7. Interactive Engineering Competency Radar Canvas
+(function initSkillRadar() {
+  const rc = document.getElementById('radarCanvas');
+  if (!rc) return;
+  const rctx = rc.getContext('2d');
+  const labels = ['GenAI & Agents', 'Full-Stack Web', 'Data & ML', 'Java DSA', 'Cloud & 3D'];
+  const values = [0.92, 0.88, 0.89, 0.85, 0.82];
+  let pulse = 0;
+
+  rc.addEventListener('mousemove', () => { pulse = 1; });
+
+  function drawRadar() {
+    pulse *= 0.94;
+    const cx = rc.width / 2;
+    const cy = rc.height / 2 + 4;
+    const maxR = 68 + pulse * 4;
+    const n = labels.length;
+
+    rctx.clearRect(0, 0, rc.width, rc.height);
+
+    for (let ring = 1; ring <= 3; ring++) {
+      const r = (maxR * ring) / 3;
+      rctx.beginPath();
+      for (let i = 0; i < n; i++) {
+        const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        if (i === 0) rctx.moveTo(x, y);
+        else rctx.lineTo(x, y);
+      }
+      rctx.closePath();
+      rctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+      rctx.lineWidth = 1;
+      rctx.stroke();
+    }
+
+    rctx.beginPath();
+    rctx.font = '600 10px system-ui, sans-serif';
+    rctx.textAlign = 'center';
+    rctx.textBaseline = 'middle';
+
+    for (let i = 0; i < n; i++) {
+      const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+      const vx = cx + Math.cos(angle) * maxR * values[i];
+      const vy = cy + Math.sin(angle) * maxR * values[i];
+      if (i === 0) rctx.moveTo(vx, vy);
+      else rctx.lineTo(vx, vy);
+
+      const lx = cx + Math.cos(angle) * (maxR + 22);
+      const ly = cy + Math.sin(angle) * (maxR + 16);
+      rctx.fillStyle = '#cbd5e1';
+      rctx.fillText(labels[i], lx, ly);
+    }
+    rctx.closePath();
+    rctx.fillStyle = 'rgba(6, 182, 212, 0.24)';
+    rctx.fill();
+    rctx.strokeStyle = '#06b6d4';
+    rctx.lineWidth = 2;
+    rctx.stroke();
+
+    requestAnimationFrame(drawRadar);
+  }
+  drawRadar();
+})();
+
+// 8. AI Job-Description Fit Analyzer Sandbox
 function fillSampleJD() {
   document.getElementById('jdInput').value =
     'Seeking an AI/ML & Full-Stack Intern with hands-on experience in Python, Gemini API, JavaScript, Node.js, SQL, data pipelines, and cloud deployment on Vercel or Google Cloud.';
@@ -231,7 +296,7 @@ function analyzeJobFit() {
   playTick(640);
 }
 
-// 8. Interactive ML & IoT Live Telemetry Simulator
+// 9. Interactive ML & IoT Live Telemetry Simulator
 function updateMLSimulator() {
   const lat = Number(document.getElementById('latSlider')?.value || 120);
   const temp = Number(document.getElementById('tempSlider')?.value || 4);
@@ -288,7 +353,7 @@ function drawMLWave(lat, temp, risk) {
 }
 updateMLSimulator();
 
-// 9. Project Filtering, Live Search, Shortlist & Skill Highlighter
+// 10. Project Filtering, Live Search, Shortlist & Skill Highlighter
 const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
 const projectCards = document.querySelectorAll('.project-card');
 let activeCategoryFilter = 'all';
@@ -321,6 +386,13 @@ filterBtns.forEach(btn => {
   });
 });
 
+function updateShortlistUI() {
+  const countEl = document.getElementById('shortlistCount');
+  const copyBtn = document.getElementById('copyShortlistBtn');
+  if (countEl) countEl.innerText = shortlistedSet.size;
+  if (copyBtn) copyBtn.style.display = shortlistedSet.size > 0 ? 'inline-block' : 'none';
+}
+
 function toggleShortlist(key, btn) {
   if (shortlistedSet.has(key)) {
     shortlistedSet.delete(key);
@@ -331,8 +403,7 @@ function toggleShortlist(key, btn) {
     btn.classList.add('active');
     btn.closest('.project-card')?.classList.add('shortlisted');
   }
-  const countEl = document.getElementById('shortlistCount');
-  if (countEl) countEl.innerText = shortlistedSet.size;
+  updateShortlistUI();
   if (shortlistOnly) filterProjectsCombined();
   playTick(650);
 }
@@ -341,6 +412,21 @@ function toggleShortlistFilter() {
   shortlistOnly = !shortlistOnly;
   document.getElementById('shortlistFilterBtn')?.classList.toggle('active', shortlistOnly);
   filterProjectsCombined();
+}
+
+function copyShortlistedSummary() {
+  if (shortlistedSet.size === 0) return;
+  const lines = Array.from(shortlistedSet).map(k => {
+    const d = projectDetails[k];
+    return d ? `• ${d.title} [${d.tags.join(', ')}] — ${d.impact}` : '';
+  }).filter(Boolean);
+  navigator.clipboard.writeText(`Shortlisted Builds by Rudraksh Agrawal:\n${lines.join('\n')}`);
+  const btn = document.getElementById('copyShortlistBtn');
+  if (btn) {
+    const prev = btn.innerText;
+    btn.innerText = 'Copied ✓';
+    setTimeout(() => { btn.innerText = prev; }, 1600);
+  }
 }
 
 function highlightSkill(skillName) {
@@ -373,7 +459,7 @@ function resetSkillHighlight() {
   document.getElementById('projectFilterStatus').innerText = 'Search or filter projects, shortlist builds, or inspect system architecture.';
 }
 
-// 10. Code Playground Snippets
+// 11. Code Playground Snippets
 const codeSnippets = {
   java: `public class BinarySearch {
     public static int search(int[] nums, int target) {
@@ -425,7 +511,7 @@ function copyCodeSnippet() {
   setTimeout(() => { label.innerText = 'Copy Code'; }, 1800);
 }
 
-// 11. All 9 Project Case Studies + Interactive Node Flow + Copy Architecture
+// 12. All 9 Project Case Studies + Interactive Node Flow + Copy Architecture
 const projectDetails = {
   omnivoice: {
     category: 'Generative AI • Voice Interface',
@@ -709,7 +795,7 @@ function printResume() {
   }, 150);
 }
 
-// 12. 3-Step Hire Me / Collaboration Wizard
+// 13. 3-Step Hire Me / Collaboration Wizard
 const wizardState = {
   type: 'AI / ML Internship',
   stack: 'Gemini AI / Genkit / Python'
@@ -747,7 +833,7 @@ function applyWizardToForm() {
   document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
 }
 
-// 13. Interactive 3D Wireframe Terrain & 8D Spatial Audio Lab
+// 14. Interactive 3D Wireframe Terrain & 8D Spatial Audio Lab
 (function init3DScene() {
   const c3 = document.getElementById('scene3dCanvas');
   if (!c3) return;
@@ -866,7 +952,7 @@ function toggleSpatialAudio() {
   }, 60);
 }
 
-// 14. Matrix Easter Egg Controller
+// 15. Matrix Easter Egg Controller
 let matrixInterval = null;
 function toggleMatrixRain(enable) {
   const mCanvas = document.getElementById('matrix-canvas');
@@ -897,7 +983,7 @@ function toggleMatrixRain(enable) {
   }, 45);
 }
 
-// 15. Interactive Developer Terminal + Easter Eggs
+// 16. Interactive Developer Terminal + Easter Eggs
 const terminalModal = document.getElementById('terminalModal');
 const terminalBody = document.getElementById('terminalBody');
 const terminalInput = document.getElementById('terminalInput');
@@ -918,7 +1004,7 @@ function handleTerminalCommand(e) {
   terminalInput.value = '';
 
   const responses = {
-    help: 'Commands: whoami, projects, simulations, skills, hackathons, contact, resume, matrix, cyberpunk, sudo hire rudraksh, clear',
+    help: 'Commands: whoami, projects, simulations, skills, hackathons, contact, resume, algo, matrix, cyberpunk, sudo hire rudraksh, clear',
     whoami: 'Rudraksh Agrawal — B.Tech CSE (AI & DS) @ GLA University | Google Student Ambassador (GID: 15711)',
     projects: '1. OmniVoice AI\n2. Flipent Store\n3. Cloud Run GenAI Agent\n4. AI Crime Analytics\n5. Agri-Shield IoT\n6. 250K Telemetry SLA Predictor\n7. DSC Portal\n8. AuraSync & Budget App\n9. Apex Horizon (UE 5.8)',
     simulations: 'Forage Virtual Simulations: Tata iQ EDA & Delinquency Risk Profiling | Cyber Security Log Analysis | Python Financial Data Reconciliation',
@@ -929,6 +1015,11 @@ function handleTerminalCommand(e) {
   };
 
   if (cmd === 'clear') { terminalBody.innerHTML = ''; return; }
+  if (cmd === 'algo') {
+    closeTerminalModal();
+    openAlgoModal();
+    return;
+  }
   if (cmd === 'matrix') {
     toggleMatrixRain(true);
     appendTermLine('Matrix rain activated! Type "matrix off" to stop.', '#34d399');
@@ -976,7 +1067,7 @@ function appendTermLine(text, color = '#cbd5e1') {
   terminalBody.scrollTop = terminalBody.scrollHeight;
 }
 
-// 16. Command Palette (Ctrl + K)
+// 17. Command Palette (Ctrl + K)
 const cmdModal = document.getElementById('cmdModal');
 const cmdInput = document.getElementById('cmdInput');
 
@@ -1002,6 +1093,7 @@ document.addEventListener('keydown', (e) => {
     closeVCardModal();
     closeArticleModal();
     closeTerminalModal();
+    closeAlgoModal();
   }
 });
 
@@ -1017,6 +1109,7 @@ if (cmdInput) {
 function runCmd(action) {
   closeCmdModal();
   if (action.startsWith('#')) document.querySelector(action)?.scrollIntoView({ behavior: 'smooth' });
+  else if (action === 'algo') openAlgoModal();
   else if (action === 'hire') openHireWizardModal();
   else if (action === 'vcard') openVCardModal();
   else if (action === 'terminal') openTerminalModal();
@@ -1024,7 +1117,7 @@ function runCmd(action) {
   else if (action === 'resume') openResumeModal();
 }
 
-// 17. Guestbook Reactions
+// 18. Guestbook Reactions
 const defaultCounts = { rocket: 24, fire: 19, bulb: 15, code: 21 };
 const savedCounts = JSON.parse(localStorage.getItem('rudraksh_reactions') || 'null') || defaultCounts;
 Object.keys(savedCounts).forEach(k => {
@@ -1040,7 +1133,7 @@ function addReaction(type) {
   playTick(700);
 }
 
-// 18. Copy Email & Contact Form with Visitor Confirmation Email
+// 19. Copy Email & Contact Form with Visitor Confirmation Email
 function copyEmail() {
   navigator.clipboard.writeText('rudrakshagrawal60@gmail.com');
   const btn = document.getElementById('copyBtnText');
@@ -1104,7 +1197,7 @@ async function handleContactSubmit(e) {
   }
 }
 
-// 19. Gemini Serverless AI Assistant + Recruiter Mode + Smart Fallback
+// 20. Gemini Serverless AI Assistant + Recruiter Mode + Smart Fallback
 let recruiterMode = false;
 
 function toggleRecruiterMode() {
@@ -1190,7 +1283,7 @@ function appendAIMsg(text, sender) {
   return div;
 }
 
-// 20. 3D Subtle Tilt Effect
+// 21. 3D Subtle Tilt Effect
 document.querySelectorAll('.tilt-card').forEach(card => {
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();
@@ -1203,7 +1296,7 @@ document.querySelectorAll('.tilt-card').forEach(card => {
   });
 });
 
-// 21. Scroll Reveal (Guaranteed Visible on Scroll) & Particle Canvas
+// 22. Scroll Reveal (Guaranteed Visible on Scroll) & Particle Canvas
 const revealItems = document.querySelectorAll('.reveal');
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -1287,3 +1380,141 @@ function animateParticles() {
 
 initParticles();
 animateParticles();
+
+// 23. Interactive Cursor Spotlight
+document.addEventListener('mousemove', (e) => {
+  const spot = document.getElementById('cursorSpotlight');
+  if (spot) {
+    spot.style.setProperty('--mx', `${e.clientX}px`);
+    spot.style.setProperty('--my', `${e.clientY}px`);
+  }
+}, { passive: true });
+
+// 24. Zen Focus Mode & Ambient Lo-Fi Synth Pad
+function toggleZenMode() {
+  const active = document.body.classList.toggle('zen-mode');
+  const btn = document.getElementById('zenBtn');
+  if (btn) btn.classList.toggle('active', active);
+}
+
+let lofiActive = false;
+let lofiCtx = null;
+let lofiTimer = null;
+
+function toggleLofiSynth() {
+  const btn = document.getElementById('lofiBtn');
+  if (lofiActive) {
+    lofiActive = false;
+    clearInterval(lofiTimer);
+    if (btn) {
+      btn.classList.remove('active');
+      btn.innerText = '🎧 Lo-Fi Synth';
+    }
+    return;
+  }
+
+  lofiActive = true;
+  if (btn) {
+    btn.classList.add('active');
+    btn.innerText = '⏸ Stop Synth';
+  }
+
+  if (!lofiCtx) lofiCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const chords = [
+    [261.63, 329.63, 392.00, 493.88],
+    [220.00, 261.63, 329.63, 392.00],
+    [174.61, 220.00, 261.63, 349.23],
+    [196.00, 246.94, 293.66, 392.00]
+  ];
+  let step = 0;
+
+  const playChord = () => {
+    if (!lofiActive) return;
+    const now = lofiCtx.currentTime;
+    chords[step % chords.length].forEach(freq => {
+      const osc = lofiCtx.createOscillator();
+      const gain = lofiCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.018, now + 0.4);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+      osc.connect(gain);
+      gain.connect(lofiCtx.destination);
+      osc.start(now);
+      osc.stop(now + 2.5);
+    });
+    step++;
+  };
+
+  playChord();
+  lofiTimer = setInterval(playChord, 2600);
+}
+
+// 25. Live DSA Sorting Visualizer
+let algoValues = [];
+let algoSorting = false;
+
+function resetAlgoBars() {
+  if (algoSorting) return;
+  const box = document.getElementById('algoBars');
+  if (!box) return;
+  algoValues = Array.from({ length: 18 }, () => Math.floor(Math.random() * 75) + 15);
+  renderAlgoBars();
+}
+
+function renderAlgoBars(activeIdx = [], sortedFrom = 999) {
+  const box = document.getElementById('algoBars');
+  if (!box) return;
+  box.innerHTML = algoValues.map((val, i) => {
+    const cls = activeIdx.includes(i) ? 'active' : (i >= sortedFrom ? 'sorted' : '');
+    return `<div class="algo-bar ${cls}" style="height:${val}%"></div>`;
+  }).join('');
+}
+
+function openAlgoModal() {
+  document.getElementById('algoModal')?.classList.add('open');
+  resetAlgoBars();
+  playTick(600);
+}
+
+function closeAlgoModal() {
+  algoSorting = false;
+  document.getElementById('algoModal')?.classList.remove('open');
+}
+
+async function runBubbleSort() {
+  if (algoSorting) return;
+  algoSorting = true;
+  const n = algoValues.length;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n - i - 1; j++) {
+      if (!algoSorting) return;
+      renderAlgoBars([j, j + 1], n - i);
+      await new Promise(r => setTimeout(r, 45));
+      if (algoValues[j] > algoValues[j + 1]) {
+        [algoValues[j], algoValues[j + 1]] = [algoValues[j + 1], algoValues[j]];
+      }
+    }
+  }
+  renderAlgoBars([], 0);
+  algoSorting = false;
+}
+
+async function runSelectionSort() {
+  if (algoSorting) return;
+  algoSorting = true;
+  const n = algoValues.length;
+  for (let i = 0; i < n; i++) {
+    let minIdx = i;
+    for (let j = i + 1; j < n; j++) {
+      if (!algoSorting) return;
+      renderAlgoBars([minIdx, j]);
+      await new Promise(r => setTimeout(r, 45));
+      if (algoValues[j] < algoValues[minIdx]) minIdx = j;
+    }
+    [algoValues[i], algoValues[minIdx]] = [algoValues[minIdx], algoValues[i]];
+  }
+  renderAlgoBars([], 0);
+  algoSorting = false;
+}

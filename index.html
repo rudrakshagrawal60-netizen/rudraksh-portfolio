@@ -11,6 +11,7 @@
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor-spotlight" id="cursorSpotlight"></div>
   <canvas id="matrix-canvas"></canvas>
 
   <video id="bg-video" muted loop playsinline preload="none">
@@ -281,8 +282,8 @@
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag">Technical Stack</span>
-        <h2 class="section-title">Skills &amp; Technologies</h2>
-        <p class="section-subtitle">Click any skill pill below to highlight matching projects in the showcase.</p>
+        <h2 class="section-title">Skills, Technologies &amp; Competency Radar</h2>
+        <p class="section-subtitle">Click any skill pill to highlight matching projects, or inspect the interactive domain radar.</p>
       </div>
 
       <div class="skills-grid">
@@ -332,6 +333,25 @@
           </div>
         </div>
       </div>
+
+      <div class="glass-card about-box reveal" style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:center;">
+        <div>
+          <span class="section-tag" style="margin-bottom:4px;">Domain Balance</span>
+          <h3 style="font-size:1.15rem;margin-bottom:8px;">Interactive Engineering Radar</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:12px;">
+            Hover over the radar to pulse domain metrics across GenAI/Agents, Full-Stack Web, Data/ML Pipelines, Java DSA, and Cloud/3D.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="mini-tag">GenAI &amp; Agents: 92%</span>
+            <span class="mini-tag">Full-Stack Web: 88%</span>
+            <span class="mini-tag">Data &amp; ML: 89%</span>
+            <span class="mini-tag">Java DSA: 85%</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;">
+          <canvas id="radarCanvas" width="280" height="220" style="max-width:100%;"></canvas>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -353,6 +373,7 @@
           <button class="filter-btn" data-filter="data">Data &amp; ML</button>
           <button class="filter-btn" data-filter="3d">3D &amp; Game Dev</button>
           <button class="filter-btn" id="shortlistFilterBtn" onclick="toggleShortlistFilter()">Shortlisted (<span id="shortlistCount">0</span>)</button>
+          <button class="filter-btn" id="copyShortlistBtn" style="display:none;" onclick="copyShortlistedSummary()">Copy Shortlist</button>
           <button class="filter-btn" id="resetHighlightBtn" style="display:none;background:var(--accent-2);color:#06080f;" onclick="resetSkillHighlight()">Clear Skill Filter ✕</button>
         </div>
       </div>
@@ -1229,7 +1250,7 @@
         <button class="icon-btn" onclick="closeTerminalModal()" style="width:28px;height:28px;">✕</button>
       </div>
       <div class="terminal-body" id="terminalBody">
-        <div class="term-line">Welcome to RudrakshOS v5.6. Type <span style="color:var(--accent-2)">help</span> or try <span style="color:#34d399">matrix</span>, <span style="color:#f472b6">cyberpunk</span>, <span style="color:#fbbf24">sudo hire rudraksh</span>.</div>
+        <div class="term-line">Welcome to RudrakshOS v5.8. Type <span style="color:var(--accent-2)">help</span> or try <span style="color:#34d399">matrix</span>, <span style="color:#f472b6">cyberpunk</span>, <span style="color:#fbbf24">sudo hire rudraksh</span>.</div>
       </div>
       <form class="terminal-input-row" onsubmit="handleTerminalCommand(event)">
         <span style="color: var(--accent-2); font-weight: bold;">$</span>
@@ -1245,6 +1266,7 @@
         <button class="icon-btn" onclick="closeCmdModal()" style="width: 30px; height: 30px;">✕</button>
       </div>
       <div class="cmd-list">
+        <div class="cmd-item" onclick="runCmd('algo')">Open Live DSA Sorting Visualizer</div>
         <div class="cmd-item" onclick="runCmd('#ai-sandbox')">Open AI Job-Fit Analyzer &amp; ML Simulator</div>
         <div class="cmd-item" onclick="runCmd('#projects')">Explore All 9 Projects &amp; Architectures</div>
         <div class="cmd-item" onclick="runCmd('#experience')">Forage Virtual Simulations &amp; Engineering Notes</div>
@@ -1255,6 +1277,33 @@
         <div class="cmd-item" onclick="runCmd('resume')">Download 1-Page Executive PDF</div>
       </div>
     </div>
+  </div>
+
+  <!-- Live DSA Sorting Visualizer Modal -->
+  <div class="modal-backdrop" id="algoModal">
+    <div class="glass-card modal-box" style="max-width: 540px;">
+      <button class="modal-close" onclick="closeAlgoModal()">✕</button>
+      <span class="section-tag">Interactive Algorithms</span>
+      <h3 style="font-size: 1.35rem; margin-bottom: 6px;">Live DSA Sorting Visualizer</h3>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">
+        Watch array comparisons and swaps animate in real time.
+      </p>
+      <div class="algo-bars" id="algoBars"></div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px;">
+        <button type="button" class="btn-secondary" style="padding: 8px 14px; font-size: 0.82rem;" onclick="resetAlgoBars()">Shuffle Array</button>
+        <button type="button" class="btn-primary" style="padding: 8px 14px; font-size: 0.82rem;" onclick="runBubbleSort()">Run Bubble Sort</button>
+        <button type="button" class="btn-primary" style="padding: 8px 14px; font-size: 0.82rem;" onclick="runSelectionSort()">Run Selection Sort</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cursor Spotlight & Floating Focus Dock -->
+  <div class="cursor-spotlight" id="cursorSpotlight"></div>
+
+  <div class="focus-dock" aria-label="Ambient Controls">
+    <button type="button" class="dock-btn" id="lofiBtn" onclick="toggleLofiSynth()">🎧 Lo-Fi Synth</button>
+    <button type="button" class="dock-btn" id="zenBtn" onclick="toggleZenMode()">🌙 Zen Mode</button>
+    <button type="button" class="dock-btn" onclick="openAlgoModal()">⚡ DSA Lab</button>
   </div>
 
   <!-- Floating AI Portfolio Assistant -->
