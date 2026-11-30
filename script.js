@@ -109,7 +109,7 @@ if (soundToggleBtn) {
         container.innerHTML = repos.slice(0, 4).map(r => `
           <a href="${r.html_url}" target="_blank" class="repo-mini-card">
             <strong style="color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${r.name}</strong>
-            <span style="color:var(--accent-2); font-size:0.7rem;">${r.language || 'Code'} • ★ ${r.stargazers_count}</span>
+            <span style="color:var(--accent-2); font-size:0.72rem;">${r.language || 'Code'} • ★ ${r.stargazers_count}</span>
           </a>
         `).join('');
       }
@@ -288,22 +288,60 @@ function drawMLWave(lat, temp, risk) {
 }
 updateMLSimulator();
 
-// 9. Project Filtering & Skill Highlighter
+// 9. Project Filtering, Live Search, Shortlist & Skill Highlighter
 const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
 const projectCards = document.querySelectorAll('.project-card');
+let activeCategoryFilter = 'all';
+let shortlistOnly = false;
+const shortlistedSet = new Set();
+
+function filterProjectsCombined() {
+  const query = (document.getElementById('projectSearchInput')?.value || '').trim().toLowerCase();
+  projectCards.forEach(card => {
+    const cat = card.dataset.category || '';
+    const key = card.dataset.key || '';
+    const text = card.innerText.toLowerCase();
+    const matchesCat = activeCategoryFilter === 'all' || cat.includes(activeCategoryFilter);
+    const matchesSearch = !query || text.includes(query);
+    const matchesShort = !shortlistOnly || shortlistedSet.has(key);
+    card.style.display = (matchesCat && matchesSearch && matchesShort) ? 'flex' : 'none';
+  });
+}
 
 filterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
     resetSkillHighlight();
+    shortlistOnly = false;
+    document.getElementById('shortlistFilterBtn')?.classList.remove('active');
     filterBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    const filter = btn.dataset.filter;
-    projectCards.forEach(card => {
-      card.style.display = (filter === 'all' || card.dataset.category.includes(filter)) ? 'flex' : 'none';
-    });
+    activeCategoryFilter = btn.dataset.filter;
+    filterProjectsCombined();
     playTick(480);
   });
 });
+
+function toggleShortlist(key, btn) {
+  if (shortlistedSet.has(key)) {
+    shortlistedSet.delete(key);
+    btn.classList.remove('active');
+    btn.closest('.project-card')?.classList.remove('shortlisted');
+  } else {
+    shortlistedSet.add(key);
+    btn.classList.add('active');
+    btn.closest('.project-card')?.classList.add('shortlisted');
+  }
+  const countEl = document.getElementById('shortlistCount');
+  if (countEl) countEl.innerText = shortlistedSet.size;
+  if (shortlistOnly) filterProjectsCombined();
+  playTick(650);
+}
+
+function toggleShortlistFilter() {
+  shortlistOnly = !shortlistOnly;
+  document.getElementById('shortlistFilterBtn')?.classList.toggle('active', shortlistOnly);
+  filterProjectsCombined();
+}
 
 function highlightSkill(skillName) {
   document.querySelectorAll('.skill-tag').forEach(t => {
@@ -332,7 +370,7 @@ function resetSkillHighlight() {
   document.querySelectorAll('.skill-tag').forEach(t => t.classList.remove('selected'));
   projectCards.forEach(card => card.classList.remove('highlighted', 'dimmed'));
   document.getElementById('resetHighlightBtn').style.display = 'none';
-  document.getElementById('projectFilterStatus').innerText = 'Filter by domain or click "View System Architecture" to inspect visual data flows.';
+  document.getElementById('projectFilterStatus').innerText = 'Search or filter projects, shortlist builds, or inspect system architecture.';
 }
 
 // 10. Code Playground Snippets
@@ -387,7 +425,7 @@ function copyCodeSnippet() {
   setTimeout(() => { label.innerText = 'Copy Code'; }, 1800);
 }
 
-// 11. All 9 Project Case Studies + Visual Architecture Flow + Copy Architecture
+// 11. All 9 Project Case Studies + Interactive Node Flow + Copy Architecture
 const projectDetails = {
   omnivoice: {
     category: 'Generative AI • Voice Interface',
@@ -495,6 +533,13 @@ function copyArchSummary() {
   }
 }
 
+function selectArchNode(el, stepName, idx) {
+  document.querySelectorAll('.arch-node').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  const detailEl = document.getElementById('modalStepDetail');
+  if (detailEl) detailEl.innerText = `Stage ${idx + 1}: ${stepName} — handles structured data handoff in this pipeline.`;
+}
+
 function openProjectModal(key) {
   const data = projectDetails[key];
   if (!data) return;
@@ -507,10 +552,15 @@ function openProjectModal(key) {
 
   activeArchSummary = `${data.title} (${data.category})\nFlow: ${data.flow.join(' -> ')}\nArchitecture: ${data.arch}\nImpact: ${data.impact}`;
 
+  const stepDetailEl = document.getElementById('modalStepDetail');
+  if (stepDetailEl && data.flow?.length) {
+    stepDetailEl.innerText = `Stage 1: ${data.flow[0]} — click any node to inspect.`;
+  }
+
   const flowEl = document.getElementById('modalArchFlow');
   if (flowEl && data.flow) {
     flowEl.innerHTML = data.flow.map((step, i) =>
-      `<div class="arch-node">${step}</div>${i < data.flow.length - 1 ? '<span class="arch-arrow">→</span>' : ''}`
+      `<button type="button" class="arch-node ${i === 0 ? 'active' : ''}" onclick="selectArchNode(this, '${step.replace(/'/g, "\\'")}', ${i})">${step}</button>${i < data.flow.length - 1 ? '<span class="arch-arrow">→</span>' : ''}`
     ).join('');
   }
 
