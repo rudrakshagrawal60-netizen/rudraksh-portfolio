@@ -1,0 +1,107 @@
+/* Portfolio V3 */
+.v3-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.v3-card {
+  padding: clamp(18px, 3vw, 28px);
+  min-width: 0;
+  align-self: start;
+}
+.v3-card h3 { margin-bottom: 12px; }
+.v3-card p, .v3-small {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+.v3-small { font-size: .82rem; }
+.v3-link { display: inline-block; color: var(--accent-2); margin: 10px 8px 0 0; }
+.v3-form { display: grid; gap: 9px; margin: 14px 0; }
+.v3-form input:not([type="checkbox"]), #ultronOutput {
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--text-primary);
+  background: rgba(100, 116, 139, .12);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  font: inherit;
+}
+.v3-check { display: flex; align-items: start; gap: 8px; font-size: .86rem; }
+.v3-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.v3-chips button {
+  padding: 7px 11px;
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  color: var(--text-primary);
+  border-radius: 20px;
+  cursor: pointer;
+}
+.v3-chat {
+  max-height: 260px;
+  overflow: auto;
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.v3-message {
+  padding: 10px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.v3-message.user { border-color: var(--accent-1); }
+#ultronPreview, .v3-video video {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+#ultronOutput { font-family: monospace; resize: vertical; margin: 8px 0; }
+.v3-entry { padding: 10px 0; border-bottom: 1px solid var(--glass-border); }
+.v3-video { margin: 12px 0; }
+[hidden] { display: none !important; }
+body.recruiter-view #creative,
+body.recruiter-view .focus-dock,
+body.recruiter-view .cursor-spotlight,
+body.recruiter-view #matrix-canvas,
+body.recruiter-view #particle-canvas,
+body.recruiter-view .bg-glow,
+body.recruiter-view #bg-video,
+body.recruiter-view .video-overlay { display: none !important; }
+body.recruiter-view .nav-links a[href="#creative"] { display: none; }
+body.recruiter-view *, body.recruiter-view *::before, body.recruiter-view *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+}
+body.recruiter-view .reveal { opacity: 1 !important; transform: none !important; }
+@media (max-width: 760px) {
+  .v3-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media (max-width: 1200px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 24px;
+    background: #101524;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .nav-links.open { display: flex; }
+  .mobile-toggle { display: block; }
+}
+@media (max-width: 480px) {
+  .nav-actions .popover-wrap,
+  #tourBtn, #terminalBtn, #cmdOpenBtn { display: none; }
+}

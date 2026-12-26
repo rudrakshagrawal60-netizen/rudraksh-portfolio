@@ -1,4 +1,4 @@
-// script.js - Interactive Portfolio Logic
+// script.js - Interactive Portfolio Logic & Auto Multi-Color Theme Cycler
 
 (function () {
   const scrollProgress = document.getElementById('scrollProgress');
@@ -6,6 +6,43 @@
   const navLinks = document.querySelectorAll('#navLinks a');
   const mobileToggle = document.getElementById('mobileToggle');
   const navLinksList = document.getElementById('navLinks');
+
+  // Automatic Multi-Color Background Theme Cycler
+  const autoThemes = [
+    { a1: '#6366f1', a2: '#06b6d4', a3: '#a855f7', bg: '#06080f' },
+    { a1: '#ec4899', a2: '#8b5cf6', a3: '#38bdf8', bg: '#090611' },
+    { a1: '#10b981', a2: '#06b6d4', a3: '#3b82f6', bg: '#050b0e' },
+    { a1: '#f59e0b', a2: '#f43f5e', a3: '#a855f7', bg: '#0c0709' },
+    { a1: '#3b82f6', a2: '#14b8a6', a3: '#eab308', bg: '#050811' },
+  ];
+
+  let currentThemeIdx = 0;
+  const glowOneEl = document.querySelector('.glow-1');
+  const glowTwoEl = document.querySelector('.glow-2');
+  const glowThreeEl = document.querySelector('.glow-3');
+
+  function applyAutoTheme(index) {
+    const theme = autoThemes[index % autoThemes.length];
+    const rootStyle = document.documentElement.style;
+
+    rootStyle.setProperty('--accent-1', theme.a1);
+    rootStyle.setProperty('--accent-2', theme.a2);
+    rootStyle.setProperty('--accent-3', theme.a3);
+
+    if (!document.body.classList.contains('high-contrast')) {
+      rootStyle.setProperty('--bg-dark', theme.bg);
+    }
+
+    if (glowOneEl) glowOneEl.style.background = theme.a1;
+    if (glowTwoEl) glowTwoEl.style.background = theme.a2;
+    if (glowThreeEl) glowThreeEl.style.background = theme.a3;
+  }
+
+  applyAutoTheme(0);
+  setInterval(() => {
+    currentThemeIdx = (currentThemeIdx + 1) % autoThemes.length;
+    applyAutoTheme(currentThemeIdx);
+  }, 4500);
 
   // Scroll Progress, Active Nav & Spotlight
   window.addEventListener('scroll', () => {
@@ -186,6 +223,7 @@
       const active = document.body.classList.contains('high-contrast');
       contrastToggle.textContent = active ? 'On' : 'Off';
       contrastToggle.classList.toggle('active', active);
+      applyAutoTheme(currentThemeIdx);
     });
   }
 
@@ -193,6 +231,8 @@
   const typingEl = document.getElementById('typingText');
   const roles = [
     'Google Student Ambassador',
+    'E-Summit Campus Ambassador',
+    'Head Class Representative',
     'Full-Stack & AI Builder',
     'Data & ML Enthusiast',
     '3D & Creative Technologist',
@@ -225,7 +265,7 @@
   // Role Lens Filter
   const heroRoleDesc = document.getElementById('heroRoleDesc');
   const lensDescriptions = {
-    all: 'Engineering scalable full-stack web apps, voice-enabled Gemini AI assistants, 250K-record ML pipelines, and interactive 3D worlds. Google Student Ambassador & Campus Ambassador Intern at GLA University, Mathura.',
+    all: 'Engineering scalable full-stack web apps, voice-enabled Gemini AI assistants, 250K-record ML pipelines, and interactive 3D worlds. Google Student Ambassador, E-Summit IIT Roorkee Campus Ambassador, and Head CR at GLA University, Mathura.',
     ai: 'Building multimodal & agentic AI workflows with Gemini API, Firebase Genkit, and Kaggle autonomous coding competitions.',
     fullstack: 'Crafting responsive web interfaces, REST/Node backends, SQL/SQLite schemas, and cloud deployments on Vercel & Cloud Run.',
     data: 'Analyzing 250K+ operational records, SLA breach prediction, IoT cold-chain telemetry, and Python/SQL pipelines.',
@@ -242,18 +282,6 @@
       filterProjects(lens, document.getElementById('projectSearch')?.value || '');
     });
   });
-
-  // Heatmap Generator
-  const heatmapGrid = document.getElementById('heatmapGrid');
-  if (heatmapGrid) {
-    const levels = ['', 'hm-1', 'hm-2', 'hm-3', 'hm-4'];
-    for (let i = 0; i < 88; i++) {
-      const cell = document.createElement('div');
-      const lvl = levels[Math.floor(Math.random() * levels.length)];
-      cell.className = `hm-cell ${lvl}`.trim();
-      heatmapGrid.appendChild(cell);
-    }
-  }
 
   // Skill Tag Highlighting
   document.querySelectorAll('.skill-tag').forEach((tag) => {
@@ -324,6 +352,18 @@
   let comparedKeys = [];
 
   const projectDetails = {
+    ultron: {
+      title: 'ULTRON MARK LVII',
+      subtitle: 'Screenshot-to-Code AI Prototype',
+      desc: 'An experiment in translating interface screenshots into web code with AI assistance.',
+      stack: 'Gemini API, Web Development',
+      highlights: 'Prototype exploring image input, model responses and generated code review.',
+      flow: [
+        { node: 'Screenshot', detail: 'Provide an image of the interface to reproduce.' },
+        { node: 'AI Request', detail: 'Send the image and generation instructions to the model.' },
+        { node: 'Code Review', detail: 'Inspect and refine the generated web code.' },
+      ],
+    },
     omnivoice: {
       title: 'OmniVoice Assistant',
       subtitle: 'Voice & Multimodal AI Assistant',
@@ -753,7 +793,7 @@
         'BEGIN:VCARD',
         'VERSION:3.0',
         'FN:Rudraksh Agrawal',
-        'TITLE:B.Tech CSE (AI & DS) | Google Student Ambassador',
+        'TITLE:B.Tech CSE (AI & DS) | AI & Full-Stack Developer',
         'EMAIL:rudrakshagrawal60@gmail.com',
         'END:VCARD',
       ].join('\n');
@@ -771,12 +811,42 @@
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
   if (contactForm && formStatus) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const hp = contactForm.querySelector('.hp-field');
-      if (hp && hp.value.trim() !== '') return;
-      formStatus.textContent = 'Message prepared! You can also email rudrakshagrawal60@gmail.com directly.';
-      contactForm.reset();
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(contactForm);
+      if (data.get('website')) return;
+      const payload = {
+        name: String(data.get('name') || ''),
+        email: String(data.get('email') || ''),
+        message: String(data.get('message') || ''),
+        website: ''
+      };
+      const button = document.getElementById('contactSubmitBtn');
+      if (button?.disabled) return;
+      if (button) button.disabled = true;
+      formStatus.textContent = 'Sending…';
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(12000)
+        });
+        if (!response.ok) throw new Error('Delivery unavailable');
+        formStatus.textContent = 'Message submitted successfully.';
+        contactForm.reset();
+      } catch (_) {
+        const subject = encodeURIComponent('Portfolio inquiry from ' + payload.name);
+        const body = encodeURIComponent(payload.message + '\n\nFrom: ' + payload.name + '\nEmail: ' + payload.email);
+        const link = document.createElement('a');
+        link.href = 'mailto:rudrakshagrawal60@gmail.com?subject=' + subject + '&body=' + body;
+        link.textContent = 'Open email draft';
+        formStatus.replaceChildren(
+          document.createTextNode('Delivery could not be confirmed. Check before sending again. '), link
+        );
+      } finally {
+        if (button) button.disabled = false;
+      }
     });
   }
 
@@ -1031,11 +1101,11 @@
     const q = question.toLowerCase();
     let ans = 'Rudraksh builds full-stack web apps, Gemini AI agents, and 250K+ record analytics pipelines.';
     if (q.includes('project')) {
-      ans = 'Key builds include OmniVoice Assistant, Flipent E-Commerce, Agri Cold-Chain Monitor, 250K Telemetry & SLA Predictor, and Cloud Run AI Agent.';
+      ans = 'Key builds include ULTRON MARK LVII, OmniVoice Assistant, Flipent E-Commerce, Agri Cold-Chain Monitor, the 250K Telemetry & SLA Predictor, and Cloud Run AI Agent. Visit Projects for case studies.';
     } else if (q.includes('skill') || q.includes('stack')) {
       ans = 'Core stack: Python, JavaScript, Java, C, SQL, Gemini API, Node.js, Scikit-learn, Google Cloud Run, and Vercel.';
     } else if (q.includes('gsa') || q.includes('ambassador') || q.includes('role')) {
-      ans = 'Rudraksh serves as a Google Student Ambassador (GID: 15711), Section AJ Class Representative at GLA University, and IMUN Campus Ambassador Intern.';
+      ans = 'Rudraksh serves as a Google Student Ambassador (GID: 15711), E-Summit IIT Roorkee Campus Ambassador, Head Class Representative for Section AJ at GLA University, and IMUN Campus Ambassador Intern.';
     }
     if (recruiterMode) {
       ans = `[Recruiter Summary] ${ans} Open to AI/ML, data, and full-stack internships.`;

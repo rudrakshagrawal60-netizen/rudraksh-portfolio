@@ -1,0 +1,57 @@
+/* Portfolio V2 additions */
+.v2-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.v2-card {
+  padding: clamp(18px, 3vw, 28px);
+  min-width: 0;
+}
+.v2-card h3 { margin-bottom: 14px; }
+.v2-card p, .v2-note {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-size: .9rem;
+}
+.v2-card a, .v2-note a { color: var(--accent-2); }
+.v2-entry {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+.v2-entry:last-child { border-bottom: 0; }
+.v2-entry p { margin: 4px 0; }
+.v2-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.v2-stats[hidden] { display: none; }
+.v2-stat, .v2-repo, .v2-document {
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 12px;
+}
+.v2-stat strong { display: block; font-size: 1.3rem; }
+.v2-stat span { color: var(--text-secondary); font-size: .78rem; }
+.v2-repos, #certificateGallery {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+.v2-repo a, .v2-document a { overflow-wrap: anywhere; }
+.v2-document img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.v2-download { display: inline-block; margin: 14px 8px 10px 0; }
+.v2-note { margin-top: 10px; }
+@media (max-width: 760px) {
+  .v2-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}

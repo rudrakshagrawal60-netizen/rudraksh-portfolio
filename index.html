@@ -4,16 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RudrakshAI | Rudraksh Agrawal</title>
+  <meta name="description" content="Rudraksh Agrawal’s AI, full-stack and data science portfolio." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/portfolio-icon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="v2.css" />
+  <link rel="stylesheet" href="v3.css" />
+  <link rel="stylesheet" href="v4.css" />
+  <link rel="stylesheet" href="scroll-effects.css" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
   <div class="cursor-spotlight" id="cursorSpotlight"></div>
   <canvas id="matrix-canvas"></canvas>
-  <video id="bg-video" muted loop playsinline></video>
+  <video id="bg-video" class="active" src="assets/bg-video.mp4" muted autoplay loop playsinline aria-hidden="true"></video>
   <div class="video-overlay"></div>
   <canvas id="particle-canvas"></canvas>
   <div class="bg-glow glow-1"></div>
@@ -34,6 +41,8 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#ai-lab">AI Lab</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#showcase">Showcase</a></li>
+        <li><a href="#v3-workspace">Workspace</a></li>
         <li><a href="#creative">Creative</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -96,6 +105,7 @@
             <a href="#projects" class="btn-primary">Explore Projects</a>
             <button class="btn-secondary" id="openResumeBtn" type="button">Interactive Resume / PDF</button>
             <button class="btn-secondary" id="pitchBtn" type="button">15s Recruiter Pitch</button>
+            <a class="btn-secondary" href="#recruiterWorkspace">Recruiter View</a>
             <a href="#contact" class="btn-secondary">Hire / Collaborate</a>
           </div>
 
@@ -109,7 +119,7 @@
 
         <div class="glass-card hero-card reveal">
           <div class="profile-header">
-            <div class="avatar-circle">RA</div>
+            <img class="profile-img" src="assets/profile.jpg" alt="Rudraksh Agrawal" />
             <div>
               <h3 style="font-size: 1.08rem;">Rudraksh Agrawal</h3>
               <p style="font-size: 0.8rem; color: var(--text-secondary);">GLA University, Mathura (2025–2029)</p>
@@ -168,11 +178,19 @@
               </div>
             </div>
             <div class="role-item">
+              <div class="role-icon">ES</div>
+              <div>
+                <div class="role-title">Campus Ambassador — E-Summit IIT Roorkee</div>
+                <div class="role-org">E-Summit 2027 • Cohort Ambassador</div>
+                <div class="role-desc">Completed all five onboarding tasks and supported student outreach for E-Summit competitions and registrations. <a href="https://esummit.in" target="_blank" rel="noopener noreferrer">Visit E-Summit ↗</a></div>
+              </div>
+            </div>
+            <div class="role-item">
               <div class="role-icon">CR</div>
               <div>
-                <div class="role-title">Class Representative (Section AJ)</div>
+                <div class="role-title">Head Class Representative (Section AJ)</div>
                 <div class="role-org">GLA University, Mathura</div>
-                <div class="role-desc">Coordinating schedules, attendance reporting, academic updates, and peer announcements.</div>
+                <div class="role-desc">Coordinating with fellow CRs on schedules, attendance reporting, academic updates, and peer announcements.</div>
               </div>
             </div>
             <div class="role-item">
@@ -244,7 +262,7 @@
                 <span style="color: var(--text-secondary); font-size: 0.75rem;">Data Eng &amp; Predictive ML</span>
               </a>
             </div>
-            <div class="heatmap-grid" id="heatmapGrid" style="margin-top: 14px;"></div>
+            <p class="v2-note">See <a href="#showcase">Showcase</a> for live public GitHub activity.</p>
           </div>
 
           <div class="glass-card about-box reveal">
@@ -339,6 +357,29 @@
         </div>
 
         <div class="projects-grid" id="projectsGrid">
+          <!-- ULTRON MARK LVII -->
+          <article class="glass-card project-card reveal" data-project="ultron" data-cat="ai fullstack" data-tags="ultron screenshot code gemini python javascript agent">
+            <div>
+              <div class="project-banner banner-1">
+                <div class="banner-top">
+                  <span>AI DEVELOPMENT PROTOTYPE</span>
+                  <div class="banner-links">
+                    <a href="https://github.com/rudrakshagrawal60-netizen/ULTRON-MARK-LVII" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                  </div>
+                </div>
+                <div class="ui-preview-strip"><span class="ui-pill">Screenshot</span><span class="ui-pill">Code Generation</span></div>
+              </div>
+              <h3 class="project-title">ULTRON MARK LVII</h3>
+              <p class="project-desc">Screenshot-to-code project exploring AI-assisted generation of web interfaces.</p>
+              <div class="project-tech"><span>Gemini API</span><span>Web Development</span><span>AI Prototype</span></div>
+            </div>
+            <div class="project-actions-row">
+              <button class="case-study-btn" data-open-project="ultron" type="button">Case Study</button>
+              <button class="compare-btn" data-compare="ultron" type="button">Compare</button>
+              <button class="shortlist-btn" data-shortlist="ultron" type="button" title="Shortlist" aria-label="Shortlist ULTRON">★</button>
+            </div>
+          </article>
+
           <!-- OmniVoice -->
           <article class="glass-card project-card reveal" data-project="omnivoice" data-cat="ai fullstack" data-tags="gemini python js voice assistant">
             <div>
@@ -524,6 +565,51 @@
       </div>
     </section>
 
+<!-- Place inside <main>, after Projects and before the AI Lab section. -->
+<section id="scroll-story" class="scroll-story">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-story-hi="प्रोजेक्ट यात्रा">Project Journey</span>
+      <h2 class="section-title" data-story-hi="मेरे प्रोजेक्ट कैसे बनते हैं">How My Projects Come Together</h2>
+      <p class="section-subtitle" data-story-hi="नीचे स्क्रॉल करके हर चरण देखें।">Scroll down to explore each stage.</p>
+    </div>
+    <div class="scroll-story-grid">
+      <div class="glass-card scroll-story-panel" data-stage="0" aria-hidden="true">
+        <div class="scroll-story-art">
+          <span class="scroll-story-ring"></span>
+          <span class="scroll-story-ring"></span>
+          <span class="scroll-story-ring"></span>
+        </div>
+        <h3 id="scrollStageTitle">Discover</h3>
+        <p id="scrollStageText">Identify the problem and the people who will use the project.</p>
+        <div class="scroll-story-progress"><span></span></div>
+      </div>
+      <div class="scroll-story-steps">
+        <article class="scroll-story-step is-active">
+          <span class="scroll-story-number">01</span>
+          <h3 data-story-hi="समस्या समझना">Discover</h3>
+          <p data-story-hi="समस्या और प्रोजेक्ट इस्तेमाल करने वाले लोगों को समझना।">Identify the problem and the people who will use the project.</p>
+        </article>
+        <article class="scroll-story-step">
+          <span class="scroll-story-number">02</span>
+          <h3 data-story-hi="निर्माण">Build</h3>
+          <p data-story-hi="ULTRON और OmniVoice जैसे प्रोजेक्ट के इंटरफ़ेस और AI वर्कफ़्लो बनाना।">Build interfaces and AI workflows for projects such as ULTRON and OmniVoice.</p>
+        </article>
+        <article class="scroll-story-step">
+          <span class="scroll-story-number">03</span>
+          <h3 data-story-hi="डिप्लॉयमेंट">Deploy</h3>
+          <p data-story-hi="वेब प्रोजेक्ट को डिप्लॉय करके उनके लाइव URL जाँचना।">Deploy web projects and check their public URLs.</p>
+        </article>
+        <article class="scroll-story-step">
+          <span class="scroll-story-number">04</span>
+          <h3 data-story-hi="समीक्षा">Review</h3>
+          <p data-story-hi="डेमो, केस स्टडी और फ़ीडबैक के आधार पर प्रोजेक्ट सुधारना।">Improve projects through demos, case studies and feedback.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
     <!-- AI Lab & Code Playground -->
     <section id="ai-lab">
       <div class="container">
@@ -644,6 +730,14 @@
               <div class="timeline-item">
                 <div class="timeline-dot"></div>
                 <div class="glass-card timeline-content">
+                  <span class="timeline-date">DEC 2026</span>
+                  <h4 style="margin: 4px 0;">E-Summit IIT Roorkee Campus Ambassador</h4>
+                  <p style="font-size: 0.84rem; color: var(--text-secondary);">Completed all five tasks and received confirmation of a place in the E-Summit 2027 ambassador cohort.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="glass-card timeline-content">
                   <span class="timeline-date">NOV 2026</span>
                   <h4 style="margin: 4px 0;">Google Student Ambassador &amp; IMUN Intern</h4>
                   <p style="font-size: 0.84rem; color: var(--text-secondary);">
@@ -679,6 +773,14 @@
           <div class="reveal">
             <h3 style="margin-bottom: 16px;">Highlights &amp; Profiles</h3>
             <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px;">
+              <div class="glass-card ach-card">
+                <div class="ach-badge">ES</div>
+                <div style="flex: 1;">
+                  <h4>E-Summit IIT Roorkee Campus Ambassador</h4>
+                  <p>Five tasks completed • E-Summit 2027 cohort confirmed.</p>
+                </div>
+                <span class="verify-pill">Confirmed</span>
+              </div>
               <div class="glass-card ach-card">
                 <div class="ach-badge">01</div>
                 <div style="flex: 1;">
@@ -729,6 +831,148 @@
         </div>
       </div>
     </section>
+
+    <!-- Portfolio showcase -->
+    <section id="showcase">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Portfolio V2</span>
+          <h2 class="section-title">Leadership &amp; <span class="gradient-text">Credentials</span></h2>
+          <p class="section-subtitle">Campus roles, public GitHub activity and downloadable career information.</p>
+        </div>
+        <div class="v2-grid">
+          <article class="glass-card v2-card">
+            <h3>Ambassador Hub</h3>
+            <div class="v2-entry"><strong>E-Summit IIT Roorkee</strong><p>Campus Ambassador · E-Summit 2027 cohort confirmed after five tasks.</p><a href="https://esummit.in" target="_blank" rel="noopener noreferrer">E-Summit website ↗</a></div>
+            <div class="v2-entry"><strong>Google Student Ambassador</strong><p>Campus technology advocacy and student engagement.</p></div>
+            <div class="v2-entry"><strong>IMUN Campus Ambassador Intern</strong><p>Student outreach and social media coordination.</p></div>
+            <div class="v2-entry"><strong>Head Class Representative</strong><p>Section AJ, GLA University · Academic coordination with fellow CRs.</p></div>
+          </article>
+          <article class="glass-card v2-card">
+            <h3>GitHub Activity</h3>
+            <p id="githubStatus" role="status">Loading public GitHub data…</p>
+            <div class="v2-stats" id="githubStats" hidden></div>
+            <div id="githubRepos" class="v2-repos"></div>
+            <a href="https://github.com/rudrakshagrawal60-netizen" target="_blank" rel="noopener noreferrer">Open GitHub profile ↗</a>
+          </article>
+          <article class="glass-card v2-card">
+            <h3>Certificate Gallery</h3>
+            <p>Credentials and offer letters shared with permission.</p>
+            <div id="certificateGallery"></div>
+            <p class="v2-note" id="certificateNote">Add your public certificate files in assets and configure v2.js to display them here.</p>
+          </article>
+          <article class="glass-card v2-card">
+            <h3>Resume</h3>
+            <p>Download a one-page resume with projects, skills, education and leadership experience.</p>
+            <a class="btn-primary v2-download" href="assets/Rudraksh_Agrawal_Resume.pdf" download>Download Resume PDF</a>
+            <button class="btn-secondary" id="v2ResumeBtn" type="button">View interactive resume</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio V3 workspace -->
+    <section id="v3-workspace" class="v3-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Portfolio V3</span>
+          <h2 class="section-title">Recruiter &amp; <span class="gradient-text">AI Workspace</span></h2>
+          <p class="section-subtitle">Explore selected work, ask about my experience, and try the ULTRON prototype.</p>
+        </div>
+        <div class="v3-grid">
+          <article class="glass-card v3-card" id="recruiterWorkspace">
+            <h3>Recruiter View</h3>
+            <p>Focus the portfolio on projects, skills, experience and the resume.</p>
+            <button class="btn-secondary" id="recruiterViewToggle" type="button" aria-pressed="false">Enable recruiter view</button>
+            <a class="v3-link" href="assets/Rudraksh_Agrawal_Resume.pdf" download>Download resume PDF</a>
+          </article>
+          <article class="glass-card v3-card" id="portfolioAgent">
+            <h3>Portfolio Assistant</h3>
+            <p>Ask about my projects, skills, education or leadership.</p>
+            <div class="v3-chips" id="agentSuggestions">
+              <button type="button" data-question="What AI projects has Rudraksh built?">AI projects</button>
+              <button type="button" data-question="What are his leadership roles?">Leadership</button>
+              <button type="button" data-question="What skills does he have?">Skills</button>
+            </div>
+            <div class="v3-chat" id="agentMessages" role="log" aria-live="polite"></div>
+            <form id="agentForm" class="v3-form">
+              <label for="agentQuestion">Your question</label>
+              <input id="agentQuestion" maxlength="500" required placeholder="Ask about this portfolio" />
+              <label class="v3-check"><input type="checkbox" id="agentLive" /> Use Gemini with an access code</label>
+              <label for="agentCode" id="agentCodeLabel" hidden>Access code</label>
+              <input id="agentCode" type="password" autocomplete="off" maxlength="256" hidden />
+              <button class="btn-primary" type="submit" id="agentSend">Ask</button>
+            </form>
+            <p class="v3-small">Local answers work without a key. Live mode sends your question to Gemini.</p>
+          </article>
+          <article class="glass-card v3-card" id="ultronDemo">
+            <h3>ULTRON Screenshot to Code</h3>
+            <p>Upload a PNG or JPEG interface screenshot to generate a starter HTML page.</p>
+            <form id="ultronForm" class="v3-form">
+              <label for="ultronImage">Screenshot</label>
+              <input type="file" id="ultronImage" accept="image/png,image/jpeg" required />
+              <img id="ultronPreview" alt="Selected screenshot preview" hidden />
+              <label for="ultronCode">Demo access code</label>
+              <input type="password" id="ultronCode" autocomplete="off" maxlength="256" required />
+              <label class="v3-check"><input type="checkbox" id="ultronConsent" required /> I agree to send this image to Gemini.</label>
+              <button class="btn-primary" id="ultronSend" type="submit">Generate HTML</button>
+            </form>
+            <p class="v3-small">Use a non-sensitive screenshot. Maximum upload size 2 MB.</p>
+            <p id="ultronStatus" role="status"></p>
+            <div id="ultronResult" hidden>
+              <label for="ultronOutput">Generated code</label>
+              <textarea id="ultronOutput" rows="10" readonly></textarea>
+              <button class="btn-secondary" id="copyUltron" type="button">Copy code</button>
+              <button class="btn-secondary" id="downloadUltron" type="button">Download HTML</button>
+            </div>
+          </article>
+          <article class="glass-card v3-card">
+            <h3>Achievement Vault</h3>
+            <div class="v3-entry"><strong>E-Summit IIT Roorkee</strong><p>Campus Ambassador · 2027 cohort confirmed.</p></div>
+            <div class="v3-entry"><strong>Google Cloud Gen AI Academy</strong><p>Cohort 1 Hackathon.</p></div>
+            <div class="v3-entry"><strong>Head Class Representative</strong><p>Section AJ · GLA University.</p></div>
+            <a class="v3-link" href="#showcase">Open certificate gallery</a>
+          </article>
+          <article class="glass-card v3-card">
+            <h3>Project Video Showcase</h3>
+            <p>Watch project walkthroughs when videos are available.</p>
+            <div id="v3Videos"></div>
+            <p class="v3-small" id="videoEmpty">No videos have been added yet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<!-- Portfolio V4 -->
+<section id="v4-tools">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Portfolio V4</span>
+      <h2 class="section-title" data-v4-i18n="toolsTitle">Project <span class="gradient-text">Tools</span></h2>
+      <p class="section-subtitle" data-v4-i18n="toolsSubtitle">Check deployment responses and explore project architecture.</p>
+    </div>
+    <div class="v4-toolbar">
+      <button type="button" class="v4-button" data-v4-language>हिन्दी</button>
+    </div>
+    <div class="v4-grid">
+      <article class="glass-card v4-card">
+        <h3 data-v4-i18n="statusTitle">Live Project Status</h3>
+        <p data-v4-i18n="statusDescription">Check the latest HTTP response from the configured project URLs.</p>
+        <button type="button" id="v4Refresh" class="v4-button" data-v4-i18n="refresh">Refresh status</button>
+        <div id="v4StatusList" aria-live="polite"></div>
+        <p id="v4StatusTime" class="v4-note" role="status"></p>
+      </article>
+      <article class="glass-card v4-card">
+        <h3 data-v4-i18n="architectureTitle">Interactive Architecture Viewer</h3>
+        <p data-v4-i18n="architectureDescription">Select a project and a stage to explore its conceptual flow.</p>
+        <label for="v4Project" data-v4-i18n="projectLabel">Project</label>
+        <select id="v4Project" class="v4-select"></select>
+        <div id="v4Steps" class="v4-steps"></div>
+        <div id="v4Detail" class="v4-detail" aria-live="polite"></div>
+      </article>
+    </div>
+  </div>
+</section>
 
     <!-- Creative Lab Section -->
     <section id="creative">
@@ -858,6 +1102,7 @@
             <li><a href="#projects">Projects</a></li>
             <li><a href="#ai-lab">AI Lab</a></li>
             <li><a href="#experience">Experience</a></li>
+            <li><a href="#showcase">Showcase</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
@@ -984,7 +1229,7 @@
         </div>
         <div class="res-block">
           <h4>SUMMARY</h4>
-          <p>Computer Science student specializing in AI &amp; Data Science, building full-stack applications, voice/agentic AI tools, data pipelines, and interactive software. Google Student Ambassador (GID: 15711) and Section AJ Class Representative.</p>
+          <p>Computer Science student specializing in AI &amp; Data Science, building full-stack applications, voice/agentic AI tools, data pipelines, and interactive software. Google Student Ambassador (GID: 15711), E-Summit IIT Roorkee Campus Ambassador, and Head Class Representative for Section AJ.</p>
         </div>
         <div class="res-block">
           <h4>TECHNICAL SKILLS</h4>
@@ -1052,6 +1297,7 @@
         <div class="cmd-item" data-target="#about"><span>Go to About</span><span>Section</span></div>
         <div class="cmd-item" data-target="#projects"><span>Go to Projects</span><span>Section</span></div>
         <div class="cmd-item" data-target="#ai-lab"><span>Go to AI Lab</span><span>Section</span></div>
+        <div class="cmd-item" data-target="#showcase"><span>Go to Showcase</span><span>Section</span></div>
         <div class="cmd-item" data-target="#contact"><span>Go to Contact</span><span>Section</span></div>
         <div class="cmd-item" data-action="resume"><span>Open Resume</span><span>Modal</span></div>
         <div class="cmd-item" data-action="terminal"><span>Open Terminal</span><span>Modal</span></div>
@@ -1061,5 +1307,9 @@
 
   <script src="script.js"></script>
   <script src="audio.js"></script>
+  <script src="v2.js"></script>
+  <script src="v3.js"></script>
+  <script src="v4.js"></script>
+  <script src="scroll-effects.js"></script>
 </body>
 </html>
