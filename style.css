@@ -2631,3 +2631,78 @@ body.high-contrast {
     margin: 0 0 3pt !important;
   }
 }
+
+/* Resume readable print layout v2 */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+
+  #resumeModal.open #printableResume {
+    font-family: Arial, sans-serif !important;
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+    padding: 0 !important;
+    color: #172033 !important;
+  }
+
+  #resumeModal.open #printableResume .res-header {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 12pt !important;
+    padding-bottom: 12pt !important;
+    margin-bottom: 12pt !important;
+    border-bottom: 2pt solid #0369a1 !important;
+  }
+
+  #resumeModal.open #printableResume h2 {
+    font-size: 24pt !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    margin-bottom: 5pt !important;
+  }
+
+  #resumeModal.open #printableResume .res-sub {
+    font-size: 11pt !important;
+    color: #0369a1 !important;
+    line-height: 1.4 !important;
+  }
+
+  #resumeModal.open #printableResume .res-contact {
+    font-size: 10pt !important;
+    line-height: 1.5 !important;
+    color: #334155 !important;
+    text-align: right !important;
+    gap: 3pt !important;
+  }
+
+  #resumeModal.open #printableResume .res-block {
+    padding: 10pt 0 !important;
+    margin: 0 !important;
+    border-bottom: 0.7pt solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+
+  #resumeModal.open #printableResume .res-block h4 {
+    font-size: 13pt !important;
+    font-weight: 700 !important;
+    letter-spacing: 1pt !important;
+    color: #0369a1 !important;
+    margin-bottom: 6pt !important;
+  }
+
+  #resumeModal.open #printableResume .res-block p {
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+    color: #172033 !important;
+    margin: 0 0 5pt !important;
+  }
+
+  #resumeModal.open #printableResume strong {
+    font-weight: 700 !important;
+  }
+}
