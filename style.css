@@ -2436,3 +2436,95 @@ body.high-contrast {
     display: flex;
     flex-wrap: wrap;
 }
+
+/* Responsive portfolio navbar spacing */
+.nav-inner.container {
+    max-width: 1800px;
+    width: 100%;
+    padding: 0 24px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.nav-inner .brand-logo {
+    flex-shrink: 0;
+    white-space: nowrap;
+    gap: 10px;
+}
+
+.nav-inner .nav-actions {
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+.nav-inner .nav-links a {
+    white-space: nowrap;
+}
+
+@media (min-width: 1651px) {
+    .nav-inner .nav-links {
+        display: flex;
+        position: static;
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(10px, 0.85vw, 16px);
+        padding: 0;
+    }
+
+    .nav-inner .nav-links li {
+        flex: 0 0 auto;
+    }
+
+    .nav-inner .mobile-toggle {
+        display: none;
+    }
+}
+
+@media (max-width: 1650px) {
+    .nav-inner .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        max-height: 70vh;
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 20px 24px;
+        background: #101524;
+    }
+
+    .nav-inner .nav-links.open {
+        display: flex;
+    }
+
+    .nav-inner .mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 680px) {
+    .nav-inner.container {
+        padding: 0 10px;
+        gap: 8px;
+    }
+
+    .nav-inner .nav-actions {
+        gap: 5px;
+    }
+}
+
+@media (max-width: 380px) {
+    .nav-inner .brand-badge {
+        display: none;
+    }
+}
