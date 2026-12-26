@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-26T15:30:04.043Z",
+  "scope": "Limited pattern scan of Git-visible text files up to 512 KiB and local vercel.json header keys. Not a security audit.",
+  "checkedFiles": 75,
+  "skippedFiles": 8,
+  "findings": [],
+  "headerChecks": [
+    {
+      "header": "content-security-policy",
+      "configured": true
+    },
+    {
+      "header": "x-content-type-options",
+      "configured": true
+    },
+    {
+      "header": "x-frame-options",
+      "configured": true
+    },
+    {
+      "header": "referrer-policy",
+      "configured": true
+    }
+  ]
+}
