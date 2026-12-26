@@ -1,0 +1,10 @@
+#px3-timeline .px3-timeline-list {
+  border-left: 2px solid #334155; padding-left: 22px; margin: 20px 0 0 7px;
+}
+#px3-timeline .px3-timeline-entry { position: relative; }
+#px3-timeline .px3-timeline-entry::before {
+  content: ""; position: absolute; left: -31px; top: 23px;
+  width: 14px; height: 14px; border: 2px solid #0f172a;
+  border-radius: 50%; background: #22d3ee;
+}
+#px3-timeline .px3-timeline-entry h4 { margin: 4px 0; color: #a5f3fc; }

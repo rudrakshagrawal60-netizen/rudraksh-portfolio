@@ -1,0 +1,14 @@
+#portfolio-extras .px-demo-tabs, #portfolio-extras .px-demo-actions {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0;
+}
+#portfolio-extras .px-demo-tabs button[aria-pressed="true"] {
+  border-color: #22d3ee; color: #a5f3fc; background: #164e63;
+}
+#portfolio-extras #px-demo-video {
+  display: block; width: 100%; max-height: 440px; margin: 14px 0;
+  border-radius: 12px; background: #020617;
+}
+#portfolio-extras #px-demo-video[hidden] { display: none !important; }
+#portfolio-extras .px-file-label { display: block; margin-top: 14px; }
+#portfolio-extras #px-local-video { max-width: 100%; margin: 8px 0; color: #cbd5e1; }
+#portfolio-extras .px-note { font-size: .85rem; }

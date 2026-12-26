@@ -1,0 +1,65 @@
+#about .about-profile-card {
+  display: grid;
+  grid-template-columns: minmax(130px, 210px) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 38px);
+  align-items: start;
+  margin: 0 0 24px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid rgba(100, 116, 139, .45);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(30, 41, 59, .88), rgba(15, 23, 42, .86));
+}
+#about .about-profile-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid rgba(34, 211, 238, .55);
+  border-radius: 18px;
+}
+#about .about-profile-label {
+  margin: 0 0 6px;
+  color: #67e8f9;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+#about .about-profile-copy h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: #f8fafc;
+}
+#about .about-profile-copy > p:not(.about-profile-label) {
+  margin: 0 0 12px;
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+#about .about-profile-skills, #about .about-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+#about .about-profile-skills span {
+  padding: 4px 10px;
+  border: 1px solid #475569;
+  border-radius: 999px;
+  color: #a5f3fc;
+  font-size: .8rem;
+}
+#about .about-profile-links a {
+  padding: 8px 14px;
+  border: 1px solid #475569;
+  border-radius: 10px;
+  color: #f8fafc;
+  background: #1e293b;
+  text-decoration: none;
+}
+#about .about-profile-links a:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  #about .about-profile-card { grid-template-columns: 1fr; }
+  #about .about-profile-card img { max-width: 180px; }
+}

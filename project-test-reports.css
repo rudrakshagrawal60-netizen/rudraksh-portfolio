@@ -1,0 +1,10 @@
+#plab-test-reports .plab-report-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 10px;
+  margin: 14px 0;
+}
+#plab-test-reports .plab-report-grid > div {
+  padding: 12px; border: 1px solid #334155; border-radius: 10px; background: #1e293b;
+}
+#plab-test-reports .plab-report-grid strong { display: block; font-size: 1.4rem; color: #a5f3fc; }
+#plab-test-reports .plab-report-grid span { color: #cbd5e1; font-size: .85rem; }
+#plab-test-reports #plab-report-status { margin-top: 12px; overflow-wrap: anywhere; }

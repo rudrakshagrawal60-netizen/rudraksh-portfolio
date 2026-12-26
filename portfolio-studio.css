@@ -1,0 +1,28 @@
+.ps-studio { padding: 60px 20px; color: #e8edf8; scroll-margin-top: 80px; }
+.ps-studio .ps-wrap { max-width: 1120px; margin: 0 auto; }
+.ps-studio h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 6px 0; }
+.ps-studio h3, .ps-studio h4 { margin: 0 0 10px; color: #f3f6ff; }
+.ps-studio p, .ps-studio small { line-height: 1.55; }
+.ps-studio .ps-kicker { color: #67e8f9; text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; }
+.ps-studio .ps-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+.ps-studio .ps-nav a, .ps-studio a { color: #8cddff; }
+.ps-studio .ps-nav a { border: 1px solid #38506b; border-radius: 20px; padding: 8px 14px; text-decoration: none; }
+.ps-studio .ps-panel { background: rgba(15, 23, 40, .96); border: 1px solid #34465f; border-radius: 20px; padding: clamp(16px, 3vw, 28px); margin: 20px 0; scroll-margin-top: 90px; }
+.ps-studio .ps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 14px; }
+.ps-studio .ps-card { background: #19243a; border: 1px solid #34465f; border-radius: 14px; padding: 16px; overflow-wrap: anywhere; }
+.ps-studio label { display: block; margin: 10px 0; font-size: .95rem; }
+.ps-studio input:not([type=checkbox]), .ps-studio select, .ps-studio textarea {
+  box-sizing: border-box; display: block; width: 100%; color: #eef4ff; background: #10182a;
+  border: 1px solid #465b75; border-radius: 8px; padding: 10px; margin-top: 5px; font: inherit;
+}
+.ps-studio button { background: #67d4fa; color: #071522; border: 0; border-radius: 9px; padding: 10px 15px; font: inherit; font-weight: 700; cursor: pointer; }
+.ps-studio button:disabled { opacity: .6; cursor: wait; }
+.ps-studio :focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+.ps-studio .ps-check { display: flex; align-items: center; gap: 8px; }
+.ps-studio .ps-output { color: #6ee7b7; font-weight: 700; }
+.ps-studio .ps-warning { color: #fda4af; font-weight: 700; }
+.ps-studio .ps-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; padding: 0; list-style-position: inside; }
+.ps-studio .ps-flow li { background: #19243a; border: 1px solid #34465f; border-radius: 12px; padding: 14px; }
+.ps-studio .ps-question { color: #8cddff; font-weight: 700; }
+.ps-studio #ps-feedback { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ps-studio [hidden] { display: none !important; }

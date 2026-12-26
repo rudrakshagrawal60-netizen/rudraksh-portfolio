@@ -1,0 +1,35 @@
+.plab {
+  padding: clamp(42px, 7vw, 90px) 20px;
+  color: var(--text-primary, #f8fafc);
+  scroll-margin-top: 90px;
+}
+.plab .plab-wrap { max-width: 1120px; margin: 0 auto; }
+.plab h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; margin: 6px 0 10px; }
+.plab h3 { font-size: 1.3rem; margin: 0 0 10px; }
+.plab p { color: var(--text-secondary, #aab8cc); line-height: 1.6; }
+.plab .plab-kicker { color: #67e8f9; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.plab .plab-card {
+  margin-top: 18px; padding: clamp(16px, 3vw, 28px);
+  background: rgba(15,23,42,.86); border: 1px solid #334155; border-radius: 18px;
+}
+.plab .plab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+.plab button, .plab select, .plab input[type="number"] {
+  padding: 8px 12px; border: 1px solid #475569; border-radius: 9px;
+  background: #1e293b; color: #f8fafc; font: inherit;
+}
+.plab button { cursor: pointer; }
+.plab button:disabled { opacity: .55; cursor: default; }
+.plab :focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+.plab [hidden] { display: none !important; }
+.plab .plab-visual { min-height: 190px; display: grid; place-content: center; margin: 16px 0; }
+.plab .plab-visual svg { width: min(100%, 420px); height: auto; display: block; }
+.plab .plab-bars { display: flex; align-items: end; justify-content: center; gap: 8px; min-height: 160px; }
+.plab .plab-bar {
+  display: grid; place-items: end center; width: clamp(28px, 7vw, 65px);
+  padding-bottom: 4px; border-radius: 7px 7px 0 0; background: #6366f1; color: white; font-weight: 700;
+}
+.plab .plab-bar.active { background: #b45309; }
+.plab .plab-bar.sorted { background: #0f766e; }
+.plab .plab-stack > div { padding: 7px 14px; margin: 5px 0; border-radius: 8px; background: #1e3a5f; }
+.plab .plab-step-label { display: flex; align-items: center; gap: 10px; }
+.plab input[type="range"] { flex: 1; min-width: 0; accent-color: #06b6d4; }

@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-26T14:30:44.276Z",
+  "scope": "Node test files under tests/",
+  "testFiles": 1,
+  "status": "passed",
+  "counts": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  }
+}

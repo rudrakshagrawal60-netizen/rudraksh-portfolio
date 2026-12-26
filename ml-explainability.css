@@ -1,0 +1,20 @@
+#plab-ml-explain .plab-controls { align-items: end; gap: 16px; }
+#plab-ml-explain .plab-controls label { display: grid; gap: 4px; min-width: 130px; flex: 1; }
+#plab-ml-explain output { color: #67e8f9; font-weight: 700; }
+#plab-ml-explain #plab-ex-result {
+  padding: 12px; border-radius: 10px; color: #cffafe; background: #163244; margin: 14px 0;
+}
+#plab-ml-explain .plab-term {
+  display: grid; grid-template-columns: minmax(75px, 120px) minmax(60px, 1fr) 70px;
+  align-items: center; gap: 10px; margin: 10px 0; font-size: .9rem;
+}
+#plab-ml-explain .plab-term-track {
+  position: relative; height: 16px; border-radius: 5px; background: #1e293b;
+}
+#plab-ml-explain .plab-term-track::after {
+  content: ""; position: absolute; left: 50%; height: 100%; border-left: 1px solid #94a3b8;
+}
+#plab-ml-explain .plab-term-track span { position: absolute; height: 100%; border-radius: 4px; }
+#plab-ml-explain .plab-term-track .positive { background: #0d9488; }
+#plab-ml-explain .plab-term-track .negative { background: #8b5cf6; }
+#plab-ml-explain #plab-ex-equation { margin: 14px 0; overflow-wrap: anywhere; }

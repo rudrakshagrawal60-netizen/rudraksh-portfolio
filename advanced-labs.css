@@ -1,0 +1,45 @@
+.adv-lab {
+  padding: clamp(42px, 7vw, 90px) 20px;
+  color: var(--text-primary, #f8fafc);
+  scroll-margin-top: 90px;
+}
+.adv-lab .adv-wrap { max-width: 1120px; margin: 0 auto; }
+.adv-lab h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; margin: 6px 0 10px; }
+.adv-lab h3 { font-size: 1.1rem; margin: 0 0 8px; }
+.adv-lab p { color: var(--text-secondary, #aab8cc); line-height: 1.65; }
+.adv-lab .adv-kicker { color: #67e8f9; text-transform: uppercase; font-size: .78rem; font-weight: 700; letter-spacing: .1em; }
+.adv-lab .adv-card {
+  padding: clamp(16px, 3vw, 28px); margin-top: 18px; border-radius: 18px;
+  border: 1px solid #334155; background: rgba(15,23,42,.86);
+}
+.adv-lab .adv-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0; }
+.adv-lab button, .adv-lab select {
+  padding: 8px 12px; border: 1px solid #475569; border-radius: 9px;
+  background: #1e293b; color: #f8fafc; font: inherit;
+}
+.adv-lab button { cursor: pointer; }
+.adv-lab button:disabled { opacity: .55; cursor: default; }
+.adv-lab :focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+.adv-lab [hidden] { display: none !important; }
+.adv-lab .adv-check { display: flex; align-items: center; gap: 6px; }
+.adv-lab .adv-log { padding-left: 24px; }
+.adv-lab .adv-log li, .adv-lab #adv-review-results li { margin: 6px 0; overflow-wrap: anywhere; }
+.adv-lab pre {
+  padding: 14px; border: 1px solid #334155; border-radius: 10px;
+  background: #020617; color: #e2e8f0; overflow: auto; max-height: 360px;
+  font: .82rem/1.55 ui-monospace, Consolas, monospace; white-space: pre;
+}
+.adv-lab .adv-range-grid, .adv-lab .adv-result-grid, .adv-lab .adv-code-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px; margin: 14px 0;
+}
+.adv-lab .adv-range-grid label { display: grid; gap: 6px; }
+.adv-lab output { color: #67e8f9; font-weight: 700; }
+.adv-lab input { accent-color: #06b6d4; }
+.adv-lab .adv-metric-card { padding: 14px; border: 1px solid #334155; border-radius: 12px; background: #1e293b; }
+.adv-lab dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; }
+.adv-lab dt { color: #cbd5e1; }
+.adv-lab dd { color: #a5f3fc; font-weight: 700; }
+.adv-lab .adv-code-grid > div { min-width: 0; }
+.adv-lab .adv-pass { color: #5eead4; }
+.adv-lab .adv-fail { color: #fda4af; }
