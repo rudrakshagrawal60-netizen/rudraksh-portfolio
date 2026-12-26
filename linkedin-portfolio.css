@@ -1,0 +1,17 @@
+.linkedin-portfolio { padding: 52px 20px; color: #e8edf8; }
+.linkedin-portfolio .li-wrap { max-width: 1100px; margin: 0 auto; background: #121b2d; border: 1px solid #344860; border-radius: 18px; padding: 24px; }
+.linkedin-portfolio .li-kicker { color: #67e8f9; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; }
+.linkedin-portfolio h2 { margin: 5px 0; }
+.linkedin-portfolio p { margin: 10px 0; }
+.linkedin-portfolio .li-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.linkedin-portfolio button { background: #0a66c2; color: white; border: 0; border-radius: 9px; padding: 10px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.linkedin-portfolio button:disabled { opacity: .6; cursor: not-allowed; }
+.linkedin-portfolio label { display: block; margin: 12px 0; }
+.linkedin-portfolio input:not([type=checkbox]) { display: block; width: min(100%, 450px); padding: 9px; background: #0b1425; color: white; border: 1px solid #455c78; border-radius: 8px; }
+.linkedin-portfolio .li-check { display: flex; gap: 8px; align-items: center; }
+.linkedin-portfolio [hidden] { display: none !important; }
+.linkedin-portfolio code { overflow-wrap: anywhere; }
+.linkedin-portfolio :focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+@media print { .linkedin-portfolio { display: none !important; } }
+.linkedin-portfolio fieldset { border: 1px solid #455c78; border-radius: 10px; padding: 14px; margin: 14px 0; }
+.linkedin-portfolio pre { max-height: 260px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
