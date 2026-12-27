@@ -21,7 +21,7 @@
                                         },
                                         {
                                             "key":  "Content-Security-Policy",
-                                            "value":  "default-src \u0027self\u0027; script-src \u0027self\u0027 \u0027unsafe-inline\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; font-src \u0027self\u0027 https://fonts.gstatic.com; img-src \u0027self\u0027 data: https:; media-src \u0027self\u0027 https:; connect-src \u0027self\u0027 https://api.github.com https://generativelanguage.googleapis.com https://api.web3forms.com; frame-ancestors \u0027none\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027"
+                                            "value":  "default-src \u0027self\u0027; script-src \u0027self\u0027 \u0027unsafe-inline\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; font-src \u0027self\u0027 https://fonts.gstatic.com; img-src \u0027self\u0027 data: https:; media-src \u0027self\u0027 https: blob:; connect-src \u0027self\u0027 https://api.github.com https://generativelanguage.googleapis.com https://api.web3forms.com; frame-ancestors \u0027none\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027"
                                         }
                                     ]
                     }
